@@ -43,24 +43,6 @@
   </script>
 
   <style>
-    /* Kestabilan Skrin: Tiada seret kiri/kanan, tiada anjakan bar skrol, tiada auto-zoom telefon */
-    html {
-      scrollbar-gutter: stable;
-      overflow-x: hidden;
-    }
-    body {
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
-    }
-    #teacher-scroll-body {
-      scrollbar-gutter: stable;
-    }
-    @media screen and (max-width: 640px) {
-      input, select, textarea {
-        font-size: 16px !important;
-      }
-    }
-
     /* Corak Geometri Islam Halus untuk Latar Belakang Rasmi */
     .islamic-pattern {
       background-color: #0B2C6B;
@@ -397,7 +379,7 @@
     </section>
 
     <!-- Bahagian Paparan Slip Keputusan (Muat Dalam 1 Skrin untuk Screenshot) -->
-    <section id="slip-section" class="hidden space-y-2.5 max-w-2xl mx-auto w-full">
+    <section id="slip-section" class="hidden space-y-2">
 
       <!-- Bar Tindakan Teratur (Grid Seimbang 4 Butang) -->
       <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
@@ -420,7 +402,7 @@
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
           </svg>
-          <span>Print Slip (A5)</span>
+          <span>Cetak A5</span>
         </button>
 
         <button
@@ -715,7 +697,7 @@
         </div>
         <div>
           <h4 class="text-base font-extrabold text-royal-900">Pengesahan Akses Guru (Privasi)</h4>
-          <p class="text-xs text-slate-500 mt-1">Sila masukkan akses guru untuk meneruskan.</p>
+          <p class="text-xs text-slate-500 mt-1">Masukkan No. Kad Pengenalan Guru berdaftar atau kod akses untuk mengurus rekod murid dan maklumat sekolah.</p>
         </div>
 
         <form onsubmit="verifyTeacherPin(event)" class="w-full max-w-xs mx-auto space-y-3">
@@ -725,7 +707,7 @@
             inputmode="numeric"
             maxlength="20"
             autocomplete="off"
-            placeholder="Kod Akses Guru"
+            placeholder="No. Kad Pengenalan / Kod Akses"
             class="w-full px-4 py-3 text-center text-base sm:text-lg font-extrabold tracking-wider border-2 border-slate-300 rounded-xl focus:outline-none focus:border-royal-900"
           />
           <button
@@ -772,8 +754,8 @@
                 <p class="font-extrabold text-royal-900 text-xs sm:text-sm">Papan Pemuka Prestasi Markah</p>
                 <p class="text-[11px] text-slate-500">Analisis keseluruhan &amp; pecahan mengikut tahun / kelas.</p>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-                <select id="dash-filter-year" onchange="onDashYearChange()" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-royal-900">
+              <div class="grid grid-cols-2 gap-1.5 w-full sm:w-auto">
+                <select id="dash-filter-year" onchange="onDashYearChange()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-royal-900">
                   <option value="">Semua Tahun</option>
                   <option value="1">Tahun 1</option>
                   <option value="2">Tahun 2</option>
@@ -781,15 +763,9 @@
                   <option value="4">Tahun 4</option>
                   <option value="5">Tahun 5</option>
                 </select>
-                <select id="dash-filter-class" onchange="renderTeacherDashboard()" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700">
+                <select id="dash-filter-class" onchange="renderTeacherDashboard()" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700">
                   <option value="">Semua Kelas</option>
                 </select>
-                <button type="button" onclick="openDashboardReportPrint()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-                  </svg>
-                  <span>Print Papan Pemuka</span>
-                </button>
               </div>
             </div>
 
@@ -1060,7 +1036,7 @@
 
           <!-- Sub-tab 3: Senarai Rekod Murid (Mesra Telefon & Sticky Carian) -->
           <div id="gpanel-manage" class="hidden space-y-2.5 text-xs">
-            <div class="sticky top-0 z-10 bg-white px-3 pt-2.5 pb-2.5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+            <div class="sticky -top-3 sm:-top-6 z-10 bg-white px-3 pt-2.5 pb-2.5 rounded-xl border border-slate-200 shadow-sm space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <p class="font-extrabold text-royal-900">Senarai Rekod (<span id="manage-count">0</span> Murid)</p>
                 <button
@@ -1108,10 +1084,10 @@
                 <span id="manage-summary-title" class="font-extrabold text-royal-900 text-xs uppercase">Ringkasan Peperiksaan (Semua Kelas)</span>
                 <div class="flex flex-wrap items-center gap-1.5">
                   <button type="button" onclick="openClassReportPrint('filtered')" class="px-2.5 py-1.5 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-bold text-[11px] shadow-sm transition">
-                    Print Kelas Dipilih
+                    Cetak Kelas Dipilih
                   </button>
                   <button type="button" onclick="openClassReportPrint('all')" class="px-2.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-600 text-royal-950 font-extrabold text-[11px] shadow-sm transition">
-                    Print Data Keseluruhan
+                    Cetak Data Keseluruhan
                   </button>
                 </div>
               </div>
@@ -1290,7 +1266,7 @@
   </div>
 
   <!-- PAPARAN LAPORAN CETAKAN MENGIKUT KELAS / DATA KESELURUHAN (A4) -->
-  <div id="print-class-report" class="hidden fixed inset-0 z-[60] bg-slate-100 overflow-y-auto overflow-x-hidden p-2.5 sm:p-6">
+  <div id="print-class-report" class="hidden fixed inset-0 z-[60] bg-slate-100 overflow-y-auto p-3 sm:p-6">
     <div class="no-print max-w-6xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 id="report-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Laporan Keputusan Peperiksaan KAFA</h3>
@@ -1305,13 +1281,13 @@
         </button>
       </div>
     </div>
-    <div id="report-content-root" class="max-w-6xl mx-auto w-full min-w-0 space-y-5 bg-white p-3 sm:p-6 rounded-2xl shadow overflow-hidden print:shadow-none print:p-0 print:max-w-none">
+    <div id="report-content-root" class="max-w-6xl mx-auto space-y-6 bg-white p-4 sm:p-6 rounded-2xl shadow print:shadow-none print:p-0 print:max-w-none">
       <!-- Dijana secara dinamik oleh JS -->
     </div>
   </div>
 
   <!-- PAPARAN CETAKAN SLIP PELAJAR PUKAL / INDIVIDU (A5) -->
-  <div id="print-bulk-slips" class="hidden fixed inset-0 z-[65] bg-slate-200 overflow-y-auto overflow-x-hidden p-2.5 sm:p-6">
+  <div id="print-bulk-slips" class="hidden fixed inset-0 z-[65] bg-slate-200 overflow-y-auto p-3 sm:p-6">
     <div class="no-print max-w-3xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 id="bulk-slip-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Pratonton Cetakan Slip Pelajar</h3>
@@ -9219,7 +9195,7 @@
 
       const slipSection = document.getElementById('slip-section');
       slipSection.classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function backToSearch() {
@@ -9237,9 +9213,9 @@
       const inp = document.getElementById('input-mykid');
       if (inp) {
         inp.value = '';
-        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) inp.focus();
+        inp.focus();
       }
-      window.scrollTo({ top: 0, behavior: 'auto' });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function toggleA5Preview() {
@@ -9543,14 +9519,9 @@
                 </div>
                 <span class="text-[10.5px] text-slate-500">${item.stu.kelas} • ${item.perf.totalMarks}/700 (${item.perf.percentage.toFixed(1)}%) • ${item.perf.gradeSummaryStr}</span>
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" onclick="previewFromManage('${item.stu.mykid}')" class="px-2.5 py-1 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-[11px]">
-                  Lihat
-                </button>
-                <button type="button" onclick="printSingleStudentSlip('${item.stu.mykid}')" class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-800 font-bold hover:bg-sky-100 text-[11px]">
-                  Print
-                </button>
-              </div>
+              <button type="button" onclick="previewFromManage('${item.stu.mykid}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-[11px]">
+                Lihat
+              </button>
             </div>
           `).join('');
       }
@@ -9591,222 +9562,12 @@
       }
     }
 
-    function openDashboardReportPrint() {
-      const yr = document.getElementById('dash-filter-year')?.value || '';
-      const cls = (document.getElementById('dash-filter-class')?.value || '').toUpperCase();
-      const scopeLabel = cls ? cls : (yr ? `TAHUN ${yr}` : 'KESELURUHAN SEKOLAH');
-
-      const root = document.getElementById('report-content-root');
-      const toolbarTitle = document.getElementById('report-toolbar-title');
-      if (!root) return;
-      if (toolbarTitle) toolbarTitle.textContent = `Laporan Papan Pemuka Prestasi: ${scopeLabel}`;
-
-      const kpiStudents = document.getElementById('dash-kpi-students')?.textContent || '0';
-      const kpiClasses = document.getElementById('dash-kpi-classes')?.textContent || '';
-      const kpiPassPct = document.getElementById('dash-kpi-pass-pct')?.textContent || '0%';
-      const kpiPassCnt = document.getElementById('dash-kpi-pass-cnt')?.textContent || '';
-      const kpiAvgPct = document.getElementById('dash-kpi-avg-pct')?.textContent || '0%';
-      const kpiAvgScore = document.getElementById('dash-kpi-avg-score')?.textContent || '';
-      const kpiCemerlang = document.getElementById('dash-kpi-cemerlang')?.textContent || '0';
-      const kpiFailTh = document.getElementById('dash-kpi-fail-th')?.textContent || '';
-
-      const filtered = studentsData.filter(s => {
-        const k = (s.kelas || '').toUpperCase();
-        if (cls && k !== cls) return false;
-        if (yr && !k.startsWith(yr + ' ')) return false;
-        return true;
-      });
-
-      const subjStats = KAFA_SUBJECTS.map(name => ({ name, sum: 0, count: 0, pass: 0, gradeA: 0 }));
-      const activeClasses = new Set();
-      const scored = filtered.map(stu => {
-        activeClasses.add((stu.kelas || '').toUpperCase());
-        const p = perfCache.get(stu.mykid) || computeStudentPerformance(stu);
-        p.evaluated.forEach((ev, idx) => {
-          if (!ev.isAbsent) {
-            subjStats[idx].sum += ev.numeric;
-            subjStats[idx].count++;
-            if (ev.numeric >= 40) subjStats[idx].pass++;
-            if (ev.grade === 'A') subjStats[idx].gradeA++;
-          }
-        });
-        return { stu, perf: p };
-      });
-
-      const subjRows = subjStats.map((st, idx) => {
-        const avg = st.count ? (st.sum / st.count).toFixed(1) : '0.0';
-        const pRate = st.count ? ((st.pass / st.count) * 100).toFixed(1) : '0.0';
-        return `
-          <tr class="${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-bold">${idx + 1}. ${st.name}</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-extrabold text-royal-900">${avg}%</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-bold text-emerald-700">${pRate}%</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-bold">${st.gradeA}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const orderedClasses = Array.from(new Set([...SCHOOL_CLASSES, ...Array.from(activeClasses)])).filter(c => activeClasses.has(c));
-      const clsCards = orderedClasses.map(c => {
-        const cList = scored.filter(x => (x.stu.kelas || '').toUpperCase() === c);
-        let cPass = 0, cFail = 0, cSum = 0, cAct = 0;
-        cList.forEach(x => {
-          if (x.perf.gradeCounts.TH === KAFA_SUBJECTS.length) {
-            cFail++;
-          } else {
-            cAct++;
-            cSum += x.perf.percentage;
-            if (x.perf.percentage >= 40) cPass++;
-            else cFail++;
-          }
-        });
-        const cPassPct = cList.length ? ((cPass / cList.length) * 100).toFixed(1) : '0.0';
-        const cAvg = cAct ? (cSum / cAct).toFixed(1) : '0.0';
-        return `
-          <div class="p-2.5 rounded-xl border border-slate-300 bg-slate-50/70 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-extrabold text-royal-900 text-xs">${c}</span>
-              <span class="text-[11px] font-bold text-slate-600">${cList.length} murid</span>
-            </div>
-            <p class="text-[11px] text-slate-700 font-semibold break-words">Guru: ${getClassTeacher(c)}</p>
-            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
-              <div class="bg-white rounded p-1 border border-emerald-200">
-                <span class="block text-slate-500">Lulus</span>
-                <span class="font-extrabold text-emerald-700">${cPass} (${cPassPct}%)</span>
-              </div>
-              <div class="bg-white rounded p-1 border border-rose-200">
-                <span class="block text-slate-500">Gagal/TH</span>
-                <span class="font-extrabold text-rose-700">${cFail}</span>
-              </div>
-              <div class="bg-white rounded p-1 border border-royal-200">
-                <span class="block text-slate-500">Purata</span>
-                <span class="font-extrabold text-royal-900">${cAvg}%</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const clsRows = orderedClasses.map((c, idx) => {
-        const cList = scored.filter(x => (x.stu.kelas || '').toUpperCase() === c);
-        let cPass = 0, cFail = 0, cSum = 0, cAct = 0;
-        cList.forEach(x => {
-          if (x.perf.gradeCounts.TH === KAFA_SUBJECTS.length) {
-            cFail++;
-          } else {
-            cAct++;
-            cSum += x.perf.percentage;
-            if (x.perf.percentage >= 40) cPass++;
-            else cFail++;
-          }
-        });
-        const cPassPct = cList.length ? ((cPass / cList.length) * 100).toFixed(1) : '0.0';
-        const cAvg = cAct ? (cSum / cAct).toFixed(1) : '0.0';
-        return `
-          <tr class="${idx % 2 === 1 ? 'bg-slate-50' : 'bg-white'}">
-            <td class="border border-slate-300 px-2 py-1.5 font-extrabold text-royal-900">${c}</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-xs">${getClassTeacher(c)}</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-bold">${cList.length}</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-bold text-emerald-700">${cPass} (${cPassPct}%)</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-bold text-rose-700">${cFail}</td>
-            <td class="border border-slate-300 px-2 py-1.5 text-center font-extrabold">${cAvg}%</td>
-          </tr>
-        `;
-      }).join('');
-
-      const nowStr = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
-      root.innerHTML = `
-        <div class="space-y-4">
-          <div class="border-b-2 border-royal-900 pb-2 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="text-base font-extrabold text-royal-900 uppercase">${schoolInfo.schoolName}</h4>
-              <p class="text-xs font-semibold text-slate-600">LAPORAN PAPAN PEMUKA PRESTASI PEPERIKSAAN • ${scopeLabel}</p>
-            </div>
-            <div class="text-right text-[11px] text-slate-500">
-              <p>Kod JAKIM: ${schoolInfo.kodJakim} • Kod Pusat: ${schoolInfo.kodPusat}</p>
-              <p>Tarikh Cetak: ${nowStr}</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-            <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Jumlah Murid</p>
-              <p class="text-base font-extrabold text-royal-900">${kpiStudents}</p>
-              <p class="text-[10px] text-slate-600">${kpiClasses}</p>
-            </div>
-            <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Kadar Lulus</p>
-              <p class="text-base font-extrabold text-emerald-700">${kpiPassPct}</p>
-              <p class="text-[10px] text-slate-600">${kpiPassCnt}</p>
-            </div>
-            <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Purata Markah</p>
-              <p class="text-base font-extrabold text-royal-900">${kpiAvgPct}</p>
-              <p class="text-[10px] text-slate-600">${kpiAvgScore}</p>
-            </div>
-            <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50">
-              <p class="text-[10px] font-bold text-slate-500 uppercase">Cemerlang (≥80%)</p>
-              <p class="text-base font-extrabold text-sky-800">${kpiCemerlang}</p>
-              <p class="text-[10px] text-slate-600">${kpiFailTh}</p>
-            </div>
-          </div>
-
-          <div>
-            <h5 class="text-xs font-extrabold text-royal-900 uppercase mb-1.5">Prestasi Mengikut 7 Subjek KAFA</h5>
-            <div class="w-full overflow-x-auto">
-              <table class="w-full border-collapse text-[11px] sm:text-xs">
-                <thead>
-                  <tr class="bg-royal-900 text-white">
-                    <th class="border border-royal-800 px-1.5 sm:px-2 py-1.5 text-left">MATA PELAJARAN</th>
-                    <th class="border border-royal-800 px-1.5 sm:px-2 py-1.5 text-center">PURATA</th>
-                    <th class="border border-royal-800 px-1.5 sm:px-2 py-1.5 text-center">LULUS</th>
-                    <th class="border border-royal-800 px-1.5 sm:px-2 py-1.5 text-center">GRED A</th>
-                  </tr>
-                </thead>
-                <tbody>${subjRows}</tbody>
-              </table>
-            </div>
-          </div>
-
-          <div>
-            <h5 class="text-xs font-extrabold text-royal-900 uppercase mb-1.5">Ringkasan Mengikut Kelas</h5>
-            <!-- Paparan Kad Kemas Untuk Telefon -->
-            <div class="sm:hidden print:hidden space-y-2">${clsCards}</div>
-            <!-- Paparan Jadual Untuk Komputer & Cetakan -->
-            <div class="hidden sm:block print:block w-full overflow-x-auto">
-              <table class="w-full border-collapse text-xs">
-                <thead>
-                  <tr class="bg-royal-900 text-white">
-                    <th class="border border-royal-800 px-2 py-1.5 text-left">KELAS</th>
-                    <th class="border border-royal-800 px-2 py-1.5 text-left">GURU KELAS</th>
-                    <th class="border border-royal-800 px-2 py-1.5 text-center">MURID</th>
-                    <th class="border border-royal-800 px-2 py-1.5 text-center">LULUS</th>
-                    <th class="border border-royal-800 px-2 py-1.5 text-center">BELUM LULUS / TH</th>
-                    <th class="border border-royal-800 px-2 py-1.5 text-center">PURATA (%)</th>
-                  </tr>
-                </thead>
-                <tbody>${clsRows}</tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-300 flex items-center justify-between text-[11px] text-slate-600">
-            <span>Disahkan oleh: <strong>${schoolInfo.ketuaGuru}</strong> (Ketua Guru KAFA)</span>
-            <span>${schoolInfo.penyelaras}</span>
-          </div>
-        </div>
-      `;
-
-      document.body.classList.add('printing-class-report');
-      document.getElementById('print-class-report').classList.remove('hidden');
-    }
-
     function openTeacherModal() {
       document.getElementById('teacher-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
       const pinView = document.getElementById('teacher-pin-view');
       if (pinView && !pinView.classList.contains('hidden')) {
-        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) document.getElementById('teacher-pin-input').focus();
+        document.getElementById('teacher-pin-input').focus();
       }
     }
 
@@ -10511,7 +10272,7 @@
       `).join('');
 
       return `
-        <div class="bulk-slip-page w-full max-w-2xl bg-white islamic-watermark border-2 border-royal-900 rounded-xl shadow-lg p-2.5 sm:p-5 mx-auto">
+        <div class="bulk-slip-page a5-paper-frame bg-white islamic-watermark border-2 border-royal-900 rounded-xl shadow-lg p-3 sm:p-4 mx-auto">
           <div class="border border-gold-500/70 p-2.5 sm:p-3 rounded-lg">
             <div class="flex items-center justify-between gap-2 pb-1.5 border-b-2 border-royal-900">
               <div class="slip-crest-box w-12 h-14 shrink-0">

@@ -202,10 +202,43 @@
         page-break-before: always;
         break-before: page;
       }
+
+      /* Mod Cetakan Slip Pelajar Pukal (1 Slip = 1 Halaman A5) */
+      body.printing-bulk-slips #app-main,
+      body.printing-bulk-slips #slip-section,
+      body.printing-bulk-slips #teacher-modal,
+      body.printing-bulk-slips #print-class-report {
+        display: none !important;
+      }
+      body.printing-bulk-slips #print-bulk-slips {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+      body.printing-bulk-slips .bulk-slip-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 3mm 3.5mm !important;
+        box-shadow: none !important;
+        border: 1.2pt solid #0B2C6B !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.printing-bulk-slips .bulk-slip-page:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- Notifikasi Toast (Menggantikan alert()) -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -634,11 +667,11 @@
     <p id="footer-ketua-line" class="text-slate-400 mt-1">Ketua Guru KAFA: USTAZAH ASMAA BINTI SHAFIE • Peperiksaan Akhir Tahun Sesi 2026</p>
   </footer>
 
-  <!-- MODAL PANEL GURU / IMPORT DATA (STABIL & MESRA TELEFON) -->
-  <div id="teacher-modal" class="no-print hidden fixed inset-0 z-50 bg-royal-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
-    <div class="bg-white w-full max-w-2xl h-[92dvh] sm:h-[86vh] flex flex-col rounded-2xl shadow-2xl border border-gold-500/40 overflow-hidden">
-      <!-- Kepala Modal (Tetap di atas) -->
-      <div class="shrink-0 bg-royal-900 text-white px-4 py-3 flex items-center justify-between gap-2 border-b-2 border-gold-500">
+  <!-- PAPARAN PENUH SKRIN PANEL GURU / IMPORT DATA (TIADA SERET KIRI KANAN) -->
+  <div id="teacher-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-100 flex flex-col overflow-x-hidden">
+    <div class="bg-white w-full h-full flex flex-col overflow-hidden">
+      <!-- Kepala Panel (Tetap di atas, penuh lebar) -->
+      <div class="shrink-0 bg-royal-900 text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-2 border-b-2 border-gold-500">
         <div class="min-w-0">
           <h3 class="text-sm sm:text-base font-extrabold text-gold-400 truncate">Panel Guru &amp; Pengurusan Data</h3>
           <p id="modal-school-subtitle" class="text-[11px] text-slate-200 truncate">KAFA Sekolah Kebangsaan Sungai Soi</p>
@@ -688,27 +721,30 @@
 
       <!-- Papan Pemuka Guru (4 Tab Berasingan & Mesra Telefon) -->
       <div id="teacher-dashboard-view" class="hidden flex-1 min-h-0 flex flex-col">
-        <!-- Tab Navigasi Guru (5 Butang Seimbang & Mesra Telefon) -->
-        <div class="shrink-0 grid grid-cols-5 border-b border-slate-200 bg-slate-100 p-1 gap-1">
-          <button type="button" id="gtab-dashboard" onclick="switchTeacherTab('dashboard')" class="py-2 px-1 text-[10px] sm:text-xs font-extrabold rounded-lg bg-royal-900 text-white shadow-sm transition text-center leading-tight">
+        <!-- Tab Navigasi Guru (5 Butang Seimbang & Penuh Skrin) -->
+        <div class="shrink-0 border-b border-slate-200 bg-slate-100 px-2 sm:px-6 py-1.5">
+          <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 sm:gap-2">
+          <button type="button" id="gtab-dashboard" onclick="switchTeacherTab('dashboard')" class="min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-extrabold rounded-lg bg-royal-900 text-white shadow-sm transition text-center leading-tight">
             Papan Pemuka
           </button>
-          <button type="button" id="gtab-import" onclick="switchTeacherTab('import')" class="py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
+          <button type="button" id="gtab-import" onclick="switchTeacherTab('import')" class="min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
             Import Data
           </button>
-          <button type="button" id="gtab-manual" onclick="switchTeacherTab('manual')" class="py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
+          <button type="button" id="gtab-manual" onclick="switchTeacherTab('manual')" class="min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
             Tambah Murid
           </button>
-          <button type="button" id="gtab-manage" onclick="switchTeacherTab('manage')" class="py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
+          <button type="button" id="gtab-manage" onclick="switchTeacherTab('manage')" class="min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
             Senarai Rekod
           </button>
-          <button type="button" id="gtab-school" onclick="switchTeacherTab('school')" class="py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
+          <button type="button" id="gtab-school" onclick="switchTeacherTab('school')" class="min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight">
             Logo &amp; Sekolah
           </button>
+          </div>
         </div>
 
-        <!-- Kawasan Kandungan Tunggal Boleh Tatal (Tiada Tatalan Bertindih) -->
-        <div id="teacher-scroll-body" class="flex-1 min-h-0 overflow-y-auto overscroll-contain p-3.5 sm:p-5 space-y-4" style="-webkit-overflow-scrolling: touch;">
+        <!-- Kawasan Kandungan Penuh Skrin (Tatalan Menegak Sahaja, Tiada Seret Kiri/Kanan) -->
+        <div id="teacher-scroll-body" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-slate-50/60 p-3 sm:p-6" style="-webkit-overflow-scrolling: touch;">
+          <div class="max-w-6xl mx-auto w-full space-y-4">
 
           <!-- Sub-tab 0: Papan Pemuka Data Markah & Analisis Peperiksaan -->
           <div id="gpanel-dashboard" class="space-y-3.5 text-xs">
@@ -1000,7 +1036,7 @@
 
           <!-- Sub-tab 3: Senarai Rekod Murid (Mesra Telefon & Sticky Carian) -->
           <div id="gpanel-manage" class="hidden space-y-2.5 text-xs">
-            <div class="sticky -top-4 sm:-top-5 z-10 bg-white pt-1 pb-2.5 border-b border-slate-200 space-y-2">
+            <div class="sticky -top-3 sm:-top-6 z-10 bg-white px-3 pt-2.5 pb-2.5 rounded-xl border border-slate-200 shadow-sm space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <p class="font-extrabold text-royal-900">Senarai Rekod (<span id="manage-count">0</span> Murid)</p>
                 <button
@@ -1017,7 +1053,7 @@
                   <input
                     type="text"
                     id="manage-search-input"
-                    oninput="renderManageStudentList()"
+                    oninput="debouncedManageSearch()"
                     placeholder="Cari Nama Murid atau No. MyKid..."
                     class="w-full pl-3 pr-8 py-2.5 text-xs font-semibold border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900"
                   />
@@ -1072,6 +1108,31 @@
                   <span class="block text-[9px] font-bold text-slate-500 uppercase">Purata Markah</span>
                   <span id="mcs-avg" class="text-xs font-extrabold text-royal-900">0.0%</span>
                 </div>
+              </div>
+            </div>
+
+            <!-- Bar Select, Pindah Kelas & Cetak Slip Pukal -->
+            <div class="bg-gold-50 border border-gold-300 rounded-xl p-2.5 space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="inline-flex items-center gap-2 cursor-pointer font-bold text-royal-900">
+                  <input type="checkbox" id="manage-select-all" onchange="toggleSelectAllManage(this)" class="w-4 h-4 rounded border-slate-300 text-royal-900" />
+                  <span>Pilih Semua</span>
+                  <span id="manage-selected-count" class="px-2 py-0.5 rounded-full bg-royal-900 text-gold-400 text-[10px] font-extrabold">0 dipilih</span>
+                </label>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="openBulkSlipPrint('selected')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-[11px] shadow-sm transition">
+                    Print Slip Dipilih (Pukal)
+                  </button>
+                  <button type="button" onclick="openBulkSlipPrint('filtered')" class="px-2.5 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-[11px] shadow-sm transition">
+                    Print Semua Slip Senarai
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-gold-300/60">
+                <select id="manage-move-target-class" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-royal-900"></select>
+                <button type="button" onclick="moveSelectedStudentsClass()" class="px-3 py-1.5 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition">
+                  Pindah Kelas
+                </button>
               </div>
             </div>
 
@@ -1165,8 +1226,40 @@
                 Simpan Logo &amp; Maklumat Sekolah
               </button>
             </form>
+
+            <!-- Borang Guru Kelas Mengikut Kelas (Boleh Edit) -->
+            <form onsubmit="handleSaveClassTeachers(event)" class="p-3.5 rounded-xl bg-white border border-slate-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-extrabold text-royal-900 text-sm">Guru Kelas Mengikut Kelas (Boleh Edit)</p>
+                  <p class="text-[11px] text-slate-500">Perubahan nama guru akan dikemas kini automatik pada slip murid &amp; laporan kelas.</p>
+                </div>
+                <button type="button" onclick="resetClassTeachers()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
+                  Pulih Guru Asal
+                </button>
+              </div>
+              <!-- Tambah Kelas & Guru Baharu -->
+              <div class="p-3 rounded-xl bg-royal-50 border border-royal-200 space-y-2">
+                <p class="font-extrabold text-royal-900 text-xs">Tambah Kelas &amp; Guru Baharu</p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input type="text" id="new-class-name" placeholder="Nama Kelas (cth: 1 HANAFI)" class="sm:col-span-4 px-2.5 py-2 border border-slate-300 rounded-lg font-semibold uppercase text-xs bg-white focus:outline-none focus:border-royal-900" />
+                  <input type="text" id="new-class-teacher" placeholder="Nama Guru Kelas (cth: USTAZAH AMINAH)" class="sm:col-span-5 px-2.5 py-2 border border-slate-300 rounded-lg font-semibold uppercase text-xs bg-white focus:outline-none focus:border-royal-900" />
+                  <button type="button" onclick="handleAddNewClassAndTeacher()" class="sm:col-span-3 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition">
+                    + Tambah Kelas &amp; Guru
+                  </button>
+                </div>
+              </div>
+
+              <div id="class-teachers-editor" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Dijana secara dinamik oleh JS -->
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                Simpan Senarai Guru Kelas
+              </button>
+            </form>
           </div>
 
+          </div>
         </div>
       </div>
     </div>
@@ -1189,6 +1282,27 @@
       </div>
     </div>
     <div id="report-content-root" class="max-w-6xl mx-auto space-y-6 bg-white p-4 sm:p-6 rounded-2xl shadow print:shadow-none print:p-0 print:max-w-none">
+      <!-- Dijana secara dinamik oleh JS -->
+    </div>
+  </div>
+
+  <!-- PAPARAN CETAKAN SLIP PELAJAR PUKAL / INDIVIDU (A5) -->
+  <div id="print-bulk-slips" class="hidden fixed inset-0 z-[65] bg-slate-200 overflow-y-auto p-3 sm:p-6">
+    <div class="no-print max-w-3xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 id="bulk-slip-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Pratonton Cetakan Slip Pelajar</h3>
+        <p class="text-xs text-slate-500">Setiap slip disusun 1 murid per halaman A5 (sedia untuk cetak atau simpan PDF).</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow transition">
+          Cetak / Simpan PDF (A5)
+        </button>
+        <button type="button" onclick="closeBulkSlipPrint()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+          Tutup
+        </button>
+      </div>
+    </div>
+    <div id="bulk-slip-pages-root" class="max-w-3xl mx-auto space-y-5 print:space-y-0 print:max-w-none">
       <!-- Dijana secara dinamik oleh JS -->
     </div>
   </div>
@@ -1229,6 +1343,26 @@
       portalTitle: 'SEMAKAN KEPUTUSAN PEPERIKSAAN KAFA SKeSS'
     };
     let schoolInfo = { ...DEFAULT_SCHOOL_INFO };
+
+    const STORAGE_KEY_CLASS_TEACHERS = 'kafa_skss_2026_class_teachers_v1';
+    const DEFAULT_CLASS_TEACHERS = {
+      '1 SYAFIE': 'FARAH WAHIDAH BINTI ABDUL RAZAK',
+      '2 SYAFIE': 'ASMAA BINTI SHAFIE',
+      '2 HANAFI': 'HALIAH UMIRAH BT HAMILUDIN',
+      '2 HAMBALI': 'NOR IDAYU BINTI MUSA',
+      '3 SYAFIE': 'NORIDA BINTI ISMAIL',
+      '3 HANAFI': 'FARAH WAHIDAH BINTI ABDUL RAZAK',
+      '3 HAMBALI': 'ASMAA BINTI SHAFIE',
+      '4 SYAFIE': 'NURULHUSNA FARHANA BINTI MOHD AMZAN',
+      '4 HANAFI': 'AIN NADHIRAH BINTI ROSDI',
+      '4 MALIKI': 'NUR AIN AQILAH BINTI MOHD JIZAT',
+      '4 HAMBALI': "MAZZAITUL 'AMIRAH BINTI MOHD NAZRI",
+      '5 SYAFIE': 'HALIAH UMIRAH BT HAMILUDIN',
+      '5 HANAFI': 'ROHAIZAN BINT ZAINUDDIN',
+      '5 MALIKI': 'NURUL NAJIHAH BINTI MT AZIZI',
+      '5 HAMBALI': 'NOR IDAYU BINTI MUSA'
+    };
+    let classTeachers = { ...DEFAULT_CLASS_TEACHERS };
 
     // Senarai 16 Kelas Rasmi KAFA SK Sungai Soi
     const SCHOOL_CLASSES = [
@@ -8441,10 +8575,82 @@
   }
 ];
 
-    // Keadaan Global Aplikasi
+    // Keadaan Global Aplikasi & Cache Prestasi O(1)
     let studentsData = [];
+    let studentByMyKidMap = new Map();
+    let perfCache = new Map();
+    let rankCache = new Map();
     let currentSelectedStudent = null;
     let isA5PreviewMode = false;
+    let manageSearchTimer = null;
+
+    function debouncedManageSearch() {
+      if (manageSearchTimer) clearTimeout(manageSearchTimer);
+      manageSearchTimer = setTimeout(() => renderManageStudentList(), 120);
+    }
+
+    function rebuildPerformanceCache() {
+      studentByMyKidMap = new Map();
+      perfCache = new Map();
+      rankCache = new Map();
+
+      const extractDarjah = (kelasStr) => {
+        const match = String(kelasStr || '').trim().match(/^(\d+)/);
+        return match ? match[1] : String(kelasStr || '').trim();
+      };
+
+      const classGroups = new Map();
+      const darjahGroups = new Map();
+
+      studentsData.forEach(stu => {
+        const cleanIc = String(stu.mykid || '').replace(/[^0-9]/g, '');
+        if (cleanIc) studentByMyKidMap.set(cleanIc, stu);
+
+        const perf = computeStudentPerformance(stu);
+        perfCache.set(stu.mykid, perf);
+
+        const clsKey = (stu.kelas || '').trim().toUpperCase();
+        const drjKey = extractDarjah(stu.kelas);
+        if (!classGroups.has(clsKey)) classGroups.set(clsKey, []);
+        if (!darjahGroups.has(drjKey)) darjahGroups.set(drjKey, []);
+        classGroups.get(clsKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === KAFA_SUBJECTS.length });
+        darjahGroups.get(drjKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === KAFA_SUBJECTS.length });
+      });
+
+      const assignGroupRanks = (groupMap) => {
+        const posMap = new Map();
+        groupMap.forEach((peers) => {
+          const sorted = [...peers].sort((a, b) => b.total - a.total);
+          let lastTotal = null;
+          let lastRank = 0;
+          sorted.forEach((p, idx) => {
+            if (p.isAllTH) {
+              posMap.set(p.mykid, { pos: null, totalPeers: peers.length });
+            } else {
+              const rank = (p.total === lastTotal) ? lastRank : (idx + 1);
+              lastTotal = p.total;
+              lastRank = rank;
+              posMap.set(p.mykid, { pos: rank, totalPeers: peers.length });
+            }
+          });
+        });
+        return posMap;
+      };
+
+      const clsPosMap = assignGroupRanks(classGroups);
+      const drjPosMap = assignGroupRanks(darjahGroups);
+
+      studentsData.forEach(stu => {
+        const c = clsPosMap.get(stu.mykid) || { pos: 1, totalPeers: 1 };
+        const d = drjPosMap.get(stu.mykid) || { pos: 1, totalPeers: 1 };
+        rankCache.set(stu.mykid, {
+          classPos: c.pos,
+          darjahPos: d.pos,
+          classRank: c.pos === null ? `TH / ${c.totalPeers}` : `${c.pos} / ${c.totalPeers}`,
+          darjahRank: d.pos === null ? `TH / ${d.totalPeers}` : `${d.pos} / ${d.totalPeers}`
+        });
+      });
+    }
 
     /**
      * =========================================================================
@@ -8453,6 +8659,7 @@
      */
     window.addEventListener('DOMContentLoaded', () => {
       loadSchoolInfoFromStorage();
+      loadClassTeachersFromStorage();
       loadStudentsFromStorage();
       applySchoolInfoToUI();
       renderSchoolLogos();
@@ -8468,6 +8675,7 @@
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
             studentsData = parsed;
+            syncStudentsClassTeachers();
             sortStudentsData();
             return;
           }
@@ -8476,7 +8684,128 @@
         console.warn('Gagal membaca localStorage, menggunakan data lalai:', e);
       }
       studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      syncStudentsClassTeachers();
       saveStudentsToStorage();
+    }
+
+    function loadClassTeachersFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CLASS_TEACHERS);
+        if (saved) {
+          classTeachers = { ...DEFAULT_CLASS_TEACHERS, ...JSON.parse(saved) };
+        } else {
+          classTeachers = { ...DEFAULT_CLASS_TEACHERS };
+        }
+      } catch (e) {
+        classTeachers = { ...DEFAULT_CLASS_TEACHERS };
+      }
+    }
+
+    function getClassTeacher(kelas) {
+      const k = String(kelas || '').trim().toUpperCase();
+      return classTeachers[k] || `GURU KELAS ${k}`;
+    }
+
+    function syncStudentsClassTeachers() {
+      studentsData.forEach(s => {
+        const k = String(s.kelas || '').trim().toUpperCase();
+        if (classTeachers[k]) {
+          s.guruKelas = classTeachers[k];
+        }
+      });
+    }
+
+    function renderClassTeachersEditor() {
+      const container = document.getElementById('class-teachers-editor');
+      if (!container) return;
+      const allClasses = Array.from(new Set([...SCHOOL_CLASSES, ...Object.keys(classTeachers)])).filter(Boolean);
+      container.innerHTML = allClasses.map(cls => {
+        const val = (classTeachers[cls] || '').replace(/"/g, '&quot;');
+        const stuCount = studentsData.filter(s => (s.kelas || '').trim().toUpperCase() === cls).length;
+        const canDelete = stuCount === 0 && !SCHOOL_CLASSES.includes(cls);
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <label class="text-[11px] font-extrabold text-royal-900">${cls} <span class="text-[10px] font-semibold text-slate-500">(${stuCount} murid)</span></label>
+              ${canDelete ? `<button type="button" onclick="deleteClassEntry('${cls}')" class="text-[10px] font-bold text-rose-600 hover:text-rose-800 px-1.5 py-0.5 rounded bg-rose-50">Padam</button>` : ''}
+            </div>
+            <input type="text" data-ct-class="${cls}" value="${val}" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold uppercase text-xs bg-white focus:outline-none focus:border-royal-900" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function handleAddNewClassAndTeacher() {
+      const clsInp = document.getElementById('new-class-name');
+      const guruInp = document.getElementById('new-class-teacher');
+      const newCls = (clsInp ? clsInp.value : '').trim().toUpperCase();
+      const newGuru = (guruInp ? guruInp.value : '').trim().toUpperCase();
+
+      if (!newCls) {
+        showToast('Sila masukkan Nama Kelas baharu (cth: 1 HANAFI).', 'warning');
+        if (clsInp) clsInp.focus();
+        return;
+      }
+      if (!newGuru) {
+        showToast('Sila masukkan Nama Guru Kelas bagi kelas tersebut.', 'warning');
+        if (guruInp) guruInp.focus();
+        return;
+      }
+
+      classTeachers[newCls] = newGuru;
+      try {
+        localStorage.setItem(STORAGE_KEY_CLASS_TEACHERS, JSON.stringify(classTeachers));
+      } catch (err) {}
+
+      if (clsInp) clsInp.value = '';
+      if (guruInp) guruInp.value = '';
+
+      syncStudentsClassTeachers();
+      populateClassDropdowns();
+      renderClassTeachersEditor();
+      if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+      showToast(`Kelas "${newCls}" bersama guru "${newGuru}" berjaya ditambah!`, 'success');
+    }
+
+    function deleteClassEntry(cls) {
+      delete classTeachers[cls];
+      try {
+        localStorage.setItem(STORAGE_KEY_CLASS_TEACHERS, JSON.stringify(classTeachers));
+      } catch (err) {}
+      populateClassDropdowns();
+      renderClassTeachersEditor();
+      showToast(`Kelas "${cls}" telah dipadam.`, 'info');
+    }
+
+    function handleSaveClassTeachers(e) {
+      e.preventDefault();
+      const inputs = document.querySelectorAll('#class-teachers-editor input[data-ct-class]');
+      inputs.forEach(inp => {
+        const cls = inp.getAttribute('data-ct-class');
+        const val = inp.value.trim().toUpperCase();
+        if (cls && val) {
+          classTeachers[cls] = val;
+        }
+      });
+      try {
+        localStorage.setItem(STORAGE_KEY_CLASS_TEACHERS, JSON.stringify(classTeachers));
+      } catch (err) {}
+      syncStudentsClassTeachers();
+      saveStudentsToStorage();
+      renderManageStudentList();
+      showToast('Senarai Guru Kelas berjaya disimpan & dikemas kini!', 'success');
+    }
+
+    function resetClassTeachers() {
+      classTeachers = { ...DEFAULT_CLASS_TEACHERS };
+      try {
+        localStorage.removeItem(STORAGE_KEY_CLASS_TEACHERS);
+      } catch (e) {}
+      renderClassTeachersEditor();
+      syncStudentsClassTeachers();
+      saveStudentsToStorage();
+      renderManageStudentList();
+      showToast('Senarai asal Guru Kelas dipulihkan.', 'success');
     }
 
     function sortStudentsData() {
@@ -8493,6 +8822,7 @@
         if (tb !== ta) return tb - ta;
         return (a.nama || '').localeCompare(b.nama || '');
       });
+      rebuildPerformanceCache();
     }
 
     function saveStudentsToStorage() {
@@ -8626,6 +8956,9 @@
     }
 
     function computeRankings(targetStudent) {
+      if (targetStudent && rankCache.has(targetStudent.mykid)) {
+        return rankCache.get(targetStudent.mykid);
+      }
       const extractDarjah = (kelasStr) => {
         const match = String(kelasStr || '').trim().match(/^(\d+)/);
         return match ? match[1] : String(kelasStr || '').trim();
@@ -8690,8 +9023,8 @@
     function populateClassDropdowns() {
       const manualClass = document.getElementById('m-kelas');
 
-      // Gabungkan senarai kelas rasmi + sebarang kelas tambahan daripada import CSV
-      const allClassesSet = new Set(SCHOOL_CLASSES);
+      // Gabungkan senarai kelas rasmi + kelas guru + kelas tambahan daripada import/manual
+      const allClassesSet = new Set([...SCHOOL_CLASSES, ...Object.keys(classTeachers || {})]);
       studentsData.forEach(s => {
         if (s.kelas) allClassesSet.add(s.kelas.trim().toUpperCase());
       });
@@ -8723,6 +9056,19 @@
         if (prevDashCls) dashClassFilter.value = prevDashCls;
       }
 
+      const moveTarget = document.getElementById('manage-move-target-class');
+      if (moveTarget) {
+        const prevMove = moveTarget.value;
+        moveTarget.innerHTML = '';
+        classList.forEach(cls => {
+          const opt = document.createElement('option');
+          opt.value = cls;
+          opt.textContent = `Pindah ke: ${cls}`;
+          moveTarget.appendChild(opt);
+        });
+        if (prevMove) moveTarget.value = prevMove;
+      }
+
       const manageFilter = document.getElementById('manage-filter-class');
       if (manageFilter) {
         const prevFilter = manageFilter.value;
@@ -8750,7 +9096,7 @@
         return;
       }
 
-      const found = studentsData.find(s => String(s.mykid).replace(/[^0-9]/g, '') === query);
+      const found = studentByMyKidMap.get(query) || studentsData.find(s => String(s.mykid).replace(/[^0-9]/g, '') === query);
       if (!found) {
         showToast(`Tiada rekod murid ditemui bagi No. MyKid "${query}". Sila semak semula nombor MyKid / KP murid.`, 'error');
         return;
@@ -9061,6 +9407,19 @@
     }
 
     function jumpToClassManage(clsName) {
+      const moveTarget = document.getElementById('manage-move-target-class');
+      if (moveTarget) {
+        const prevMove = moveTarget.value;
+        moveTarget.innerHTML = '';
+        classList.forEach(cls => {
+          const opt = document.createElement('option');
+          opt.value = cls;
+          opt.textContent = `Pindah ke: ${cls}`;
+          moveTarget.appendChild(opt);
+        });
+        if (prevMove) moveTarget.value = prevMove;
+      }
+
       const manageFilter = document.getElementById('manage-filter-class');
       if (manageFilter) manageFilter.value = clsName;
       switchTeacherTab('manage');
@@ -9251,10 +9610,10 @@
         const panel = document.getElementById(`gpanel-${t}`);
         if (!btn || !panel) return;
         if (t === tabName) {
-          btn.className = 'py-2 px-1 text-[10px] sm:text-xs font-extrabold rounded-lg bg-royal-900 text-white shadow-sm transition text-center leading-tight';
+          btn.className = 'min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-extrabold rounded-lg bg-royal-900 text-white shadow-sm transition text-center leading-tight';
           panel.classList.remove('hidden');
         } else {
-          btn.className = 'py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight';
+          btn.className = 'min-w-0 break-words py-2 px-1 text-[10px] sm:text-xs font-bold rounded-lg text-slate-700 hover:bg-white transition text-center leading-tight';
           panel.classList.add('hidden');
         }
       });
@@ -9264,6 +9623,7 @@
       if (tabName === 'manage') renderManageStudentList();
       if (tabName === 'school') {
         populateSchoolInfoForm();
+        renderClassTeachersEditor();
         renderSchoolLogos();
       }
     }
@@ -9792,42 +10152,338 @@
       setMcs('mcs-fail', failCnt);
       setMcs('mcs-avg', `${avgPct}%`);
 
-      container.innerHTML = '';
       if (list.length === 0) {
         container.innerHTML = '<div class="p-4 text-center text-slate-500 font-semibold">Tiada rekod murid yang sepadan dengan carian anda.</div>';
+        const selAll = document.getElementById('manage-select-all');
+        if (selAll) selAll.checked = false;
+        updateSelectedCount();
         return;
       }
-      list.forEach(stu => {
-        const perf = computeStudentPerformance(stu);
-        const ranks = computeRankings(stu);
+
+      container.innerHTML = list.map(stu => {
+        const perf = perfCache.get(stu.mykid) || computeStudentPerformance(stu);
+        const ranks = rankCache.get(stu.mykid) || computeRankings(stu);
         const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
         const statusTxt = isTH ? 'TH' : (perf.percentage >= 40 ? 'LULUS' : 'BELUM LULUS');
         const statusCls = isTH ? 'bg-slate-100 text-slate-700' : (perf.percentage >= 40 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800');
 
-        const row = document.createElement('div');
-        row.className = 'p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50';
-        row.innerHTML = `
-          <div class="min-w-0">
-            <div class="flex items-start gap-1.5">
-              <span class="inline-block px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 text-[10px] font-extrabold shrink-0 mt-0.5">#${ranks.classPos || '-'}</span>
-              <p class="font-bold text-slate-900 break-words leading-snug">${stu.nama}</p>
+        return `
+          <div class="p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50">
+            <div class="flex items-start gap-2.5 min-w-0">
+              <input type="checkbox" class="manage-stu-checkbox mt-1 w-4 h-4 rounded border-slate-300 text-royal-900 shrink-0" data-mykid="${stu.mykid}" onchange="updateSelectedCount()" />
+              <div class="min-w-0">
+                <div class="flex items-start gap-1.5">
+                  <span class="inline-block px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 text-[10px] font-extrabold shrink-0 mt-0.5">#${ranks.classPos || '-'}</span>
+                  <p class="font-bold text-slate-900 break-words leading-snug">${stu.nama}</p>
+                </div>
+                <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${formatMyKidDisplay(stu.mykid)} • <span class="font-bold text-royal-900">${stu.kelas}</span> • ${perf.totalMarks}/700 (${perf.percentage.toFixed(1)}%) • ${perf.gradeSummaryStr} • Tahun: ${ranks.darjahRank} <span class="inline-block px-1.5 py-0.5 rounded font-bold ${statusCls}">${statusTxt}</span></p>
+              </div>
             </div>
-            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${formatMyKidDisplay(stu.mykid)} • <span class="font-bold text-royal-900">${stu.kelas}</span> • ${perf.totalMarks}/700 (${perf.percentage.toFixed(1)}%) • ${perf.gradeSummaryStr} • Tahun: ${ranks.darjahRank} <span class="inline-block px-1.5 py-0.5 rounded font-bold ${statusCls}">${statusTxt}</span></p>
-          </div>
-          <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="previewFromManage('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-center">
-              Lihat
-            </button>
-            <button type="button" onclick="editStudentRecord('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-amber-50 text-amber-800 font-bold hover:bg-amber-100 text-center">
-              Edit
-            </button>
-            <button type="button" onclick="deleteStudentRecord('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100 text-center">
-              Padam
-            </button>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0 pl-6 sm:pl-0">
+              <button type="button" onclick="previewFromManage('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-center text-[11px]">
+                Lihat
+              </button>
+              <button type="button" onclick="printSingleStudentSlip('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-sky-50 text-sky-800 font-bold hover:bg-sky-100 text-center text-[11px]">
+                Print
+              </button>
+              <button type="button" onclick="quickMoveSingleStudent('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-emerald-50 text-emerald-800 font-bold hover:bg-emerald-100 text-center text-[11px]">
+                Pindah
+              </button>
+              <button type="button" onclick="editStudentRecord('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-amber-50 text-amber-800 font-bold hover:bg-amber-100 text-center text-[11px]">
+                Edit
+              </button>
+              <button type="button" onclick="deleteStudentRecord('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-rose-50 text-rose-700 font-bold hover:bg-rose-100 text-center text-[11px]">
+                Padam
+              </button>
+            </div>
           </div>
         `;
-        container.appendChild(row);
+      }).join('');
+      const selAll = document.getElementById('manage-select-all');
+      if (selAll) selAll.checked = false;
+      updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const checked = document.querySelectorAll('#manage-student-list .manage-stu-checkbox:checked');
+      const all = document.querySelectorAll('#manage-student-list .manage-stu-checkbox');
+      const badge = document.getElementById('manage-selected-count');
+      if (badge) badge.textContent = `${checked.length} dipilih`;
+      const selAll = document.getElementById('manage-select-all');
+      if (selAll) selAll.checked = all.length > 0 && checked.length === all.length;
+    }
+
+    function toggleSelectAllManage(checkbox) {
+      const boxes = document.querySelectorAll('#manage-student-list .manage-stu-checkbox');
+      boxes.forEach(b => { b.checked = checkbox.checked; });
+      updateSelectedCount();
+    }
+
+    function quickMoveSingleStudent(mykid) {
+      const targetClass = (document.getElementById('manage-move-target-class')?.value || '').toUpperCase();
+      if (!targetClass) {
+        showToast('Sila pilih kelas sasaran pada dropdown Pindah Kelas di atas.', 'warning');
+        return;
+      }
+      const stu = studentsData.find(s => s.mykid === mykid);
+      if (!stu) return;
+      if (stu.kelas.toUpperCase() === targetClass) {
+        const boxes = document.querySelectorAll('#manage-student-list .manage-stu-checkbox');
+        boxes.forEach(b => { b.checked = (b.getAttribute('data-mykid') === mykid); });
+        updateSelectedCount();
+        showToast(`"${stu.nama}" sudah berada dalam ${targetClass}. Pilih kelas baharu pada dropdown Pindah Kelas di atas.`, 'info');
+        return;
+      }
+      stu.kelas = targetClass;
+      stu.guruKelas = getClassTeacher(targetClass);
+      saveStudentsToStorage();
+      renderManageStudentList();
+      showToast(`"${stu.nama}" berjaya dipindahkan ke ${targetClass}!`, 'success');
+    }
+
+    function buildOfficialSlipCardHtml(student) {
+      const perf = computeStudentPerformance(student);
+      const ranks = computeRankings(student);
+      const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+      const isLulus = !isTH && perf.percentage >= 40;
+      const statusText = isTH ? 'TIDAK HADIR' : (isLulus ? 'LULUS' : 'BELUM LULUS');
+      const statusClass = isTH ? 'text-slate-600' : (isLulus ? 'text-emerald-700' : 'text-rose-700');
+      const tahunMatch = String(student.kelas || '').trim().match(/^(\d+)/);
+      const tahunLabel = tahunMatch ? `Tahun ${tahunMatch[1]}: ` : '';
+
+      let customLogoUrl = null;
+      try { customLogoUrl = localStorage.getItem(STORAGE_KEY_LOGO); } catch (e) {}
+      const logoSrc = customLogoUrl || OFFICIAL_SCHOOL_LOGO_SRC;
+      const nowStr = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      const guruName = student.guruKelas || getClassTeacher(student.kelas);
+      const ulasanJawi = student.customUlasanJawi || perf.overallTier.ulasanJawi;
+      const ulasanRumi = student.customUlasanRumi || perf.overallTier.ulasanRumi;
+
+      const subjectRows = perf.evaluated.map((item, idx) => `
+        <tr class="${idx % 2 === 1 ? 'bg-slate-50/90' : 'bg-white'} border border-slate-300">
+          <td class="py-1 px-1.5 text-center font-bold text-slate-600 border-r border-slate-300">${item.bil}</td>
+          <td class="py-1 px-2 font-bold text-slate-900 border-r border-slate-300">${item.subject}</td>
+          <td class="py-1 px-1.5 text-center font-extrabold text-royal-950 border-r border-slate-300">${item.displayMark}</td>
+          <td class="py-1 px-1.5 text-center font-black text-royal-900 border-r border-slate-300">${item.grade}</td>
+          <td class="py-1 px-1.5 text-center">
+            <span class="inline-block px-1.5 py-0.5 rounded text-[9.5px] font-bold border leading-none ${item.badgeClass}">${item.tahap}</span>
+          </td>
+        </tr>
+      `).join('');
+
+      return `
+        <div class="bulk-slip-page a5-paper-frame bg-white islamic-watermark border-2 border-royal-900 rounded-xl shadow-lg p-3 sm:p-4 mx-auto">
+          <div class="border border-gold-500/70 p-2.5 sm:p-3 rounded-lg">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b-2 border-royal-900">
+              <div class="slip-crest-box w-12 h-14 shrink-0">
+                <img src="${logoSrc}" alt="Logo Sekolah" class="w-full h-full object-contain rounded-lg bg-white" />
+              </div>
+              <div class="flex-1 text-center min-w-0">
+                <p class="slip-jawi-title font-jawi text-base font-bold text-royal-900 leading-tight" dir="rtl" lang="ms-Arab">${schoolInfo.schoolJawi}</p>
+                <h2 class="slip-header-title text-xs sm:text-sm font-extrabold text-royal-900 uppercase leading-tight">${schoolInfo.schoolName}</h2>
+                <p class="slip-sub-text text-[9px] font-bold text-slate-600 uppercase leading-tight">${schoolInfo.address} • JAKIM: ${schoolInfo.kodJakim} • PUSAT: ${schoolInfo.kodPusat}</p>
+                <div class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded text-[9px] font-extrabold tracking-wide">${schoolInfo.portalTitle} (2026)</div>
+              </div>
+              <div class="flex flex-col items-center justify-center w-11 h-13 rounded-lg border border-royal-900/20 bg-royal-50/70 p-1 text-center shrink-0">
+                <span class="text-[8px] font-extrabold text-royal-900 leading-tight">KAFA</span>
+                <span class="text-[10px] font-black text-gold-600">2026</span>
+                <span class="text-[7px] font-bold text-slate-600 leading-tight">SKeSS</span>
+              </div>
+            </div>
+
+            <div class="slip-meta-grid grid grid-cols-2 gap-1.5 my-2 text-[10px]">
+              <div class="slip-meta-cell slip-meta-full col-span-2 bg-slate-50 border border-slate-300 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Nama Murid</span>
+                <span class="block font-extrabold text-slate-900 uppercase break-words mt-0.5">${student.nama}</span>
+              </div>
+              <div class="slip-meta-cell bg-white border border-slate-300 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">No. MyKid / KP</span>
+                <span class="block font-bold text-slate-800 mt-0.5">${formatMyKidDisplay(student.mykid)}</span>
+              </div>
+              <div class="slip-meta-cell bg-white border border-slate-300 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Tahun / Kelas</span>
+                <span class="block font-extrabold text-royal-900 mt-0.5">${student.kelas}</span>
+              </div>
+              <div class="slip-meta-cell bg-slate-50 border border-slate-300 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Guru Kelas</span>
+                <span class="block font-bold text-slate-800 uppercase break-words mt-0.5">${guruName}</span>
+              </div>
+              <div class="slip-meta-cell bg-slate-50 border border-slate-300 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Status Keputusan</span>
+                <span class="block font-extrabold ${statusClass} uppercase mt-0.5">${statusText}</span>
+              </div>
+              <div class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Kedudukan Kelas</span>
+                <span class="block font-extrabold text-royal-900 mt-0.5">${ranks.classRank}</span>
+              </div>
+              <div class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded px-2 py-1">
+                <span class="block text-[8px] font-bold text-royal-900 uppercase leading-none">Kedudukan Tahun</span>
+                <span class="block font-extrabold text-royal-900 mt-0.5">${tahunLabel}${ranks.darjahRank}</span>
+              </div>
+            </div>
+
+            <table class="slip-marks-table w-full border-collapse mb-1.5 text-[10px]">
+              <thead>
+                <tr class="bg-royal-900 text-white border border-royal-900">
+                  <th class="py-1 px-1.5 text-center font-bold border-r border-royal-700">BIL</th>
+                  <th class="py-1 px-2 text-left font-bold border-r border-royal-700">MATA PELAJARAN</th>
+                  <th class="py-1 px-1.5 text-center font-bold border-r border-royal-700">MARKAH</th>
+                  <th class="py-1 px-1.5 text-center font-bold border-r border-royal-700">GRED</th>
+                  <th class="py-1 px-1.5 text-center font-bold">TAHAP</th>
+                </tr>
+              </thead>
+              <tbody>${subjectRows}</tbody>
+            </table>
+
+            <div class="slip-summary-grid grid grid-cols-5 gap-1 mb-1.5">
+              <div class="slip-summary-box bg-royal-50 border border-royal-900/25 rounded p-1 text-center">
+                <p class="slip-summary-label text-[8px] font-bold text-slate-500 uppercase">Jumlah</p>
+                <p class="slip-summary-val text-[11px] font-extrabold text-royal-900">${perf.totalMarks} / ${perf.maxMarks}</p>
+              </div>
+              <div class="slip-summary-box bg-royal-50 border border-royal-900/25 rounded p-1 text-center">
+                <p class="slip-summary-label text-[8px] font-bold text-slate-500 uppercase">Peratus</p>
+                <p class="slip-summary-val text-[11px] font-extrabold text-royal-900">${perf.percentage.toFixed(2)}%</p>
+              </div>
+              <div class="slip-summary-box bg-gold-50 border border-gold-500/40 rounded p-1 text-center">
+                <p class="slip-summary-label text-[8px] font-bold text-slate-500 uppercase">Gred</p>
+                <p class="slip-summary-val text-[11px] font-extrabold text-royal-950">${perf.gradeSummaryStr}</p>
+              </div>
+              <div class="slip-summary-box bg-royal-50 border border-royal-900/25 rounded p-1 text-center">
+                <p class="slip-summary-label text-[8px] font-bold text-slate-500 uppercase">Ked. Kelas</p>
+                <p class="slip-summary-val text-[11px] font-extrabold text-royal-900">${ranks.classRank}</p>
+              </div>
+              <div class="slip-summary-box bg-royal-50 border border-royal-900/25 rounded p-1 text-center">
+                <p class="slip-summary-label text-[8px] font-bold text-slate-500 uppercase">Ked. Tahun</p>
+                <p class="slip-summary-val text-[11px] font-extrabold text-royal-900">${ranks.darjahRank}</p>
+              </div>
+            </div>
+
+            <div class="slip-ulasan-box bg-slate-50 border border-slate-300 rounded p-1.5 mb-2">
+              <div class="flex items-center justify-between mb-0.5">
+                <span class="text-[9.5px] font-extrabold text-royal-900 uppercase">Ulasan Guru:</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-royal-900 text-gold-400">${perf.overallTier.tahap.toUpperCase()} (${perf.overallTier.jawiTahap})</span>
+              </div>
+              <p class="slip-ulasan-jawi font-jawi text-sm font-bold text-royal-950 text-right leading-snug" dir="rtl" lang="ms-Arab">${ulasanJawi}</p>
+              <p class="slip-ulasan-rumi text-[10px] text-slate-600 italic leading-tight mt-0.5">"${ulasanRumi}"</p>
+            </div>
+
+            <div class="slip-sign-grid grid grid-cols-3 gap-2 pt-1.5 border-t border-slate-300 text-center text-[9.5px]">
+              <div class="slip-sign-box flex flex-col justify-between">
+                <p class="font-semibold text-slate-600">Disediakan oleh:</p>
+                <div class="slip-sign-space h-10 flex items-end justify-center"><div class="w-4/5 border-b border-dotted border-slate-500"></div></div>
+                <div class="mt-1">
+                  <p class="font-extrabold text-slate-900 uppercase leading-tight">${guruName}</p>
+                  <p class="text-[8.5px] text-slate-600 leading-tight">Guru Kelas ${student.kelas}</p>
+                </div>
+              </div>
+              <div class="slip-sign-box flex flex-col justify-between relative">
+                <p class="font-semibold text-slate-600">Disahkan oleh:</p>
+                <div class="slip-sign-space h-10 flex items-center justify-center relative">
+                  <div class="slip-stamp-circle w-12 h-12 rounded-full border border-royal-800/40 text-royal-900/50 flex flex-col items-center justify-center text-[5px] font-extrabold leading-tight uppercase -rotate-6">
+                    <span>KAFA</span><span>SK SUNGAI SOI</span><span>25150 KUANTAN</span>
+                  </div>
+                  <div class="absolute bottom-0 w-4/5 border-b border-dotted border-slate-500"></div>
+                </div>
+                <div class="mt-1">
+                  <p class="font-extrabold text-royal-900 uppercase leading-tight">${schoolInfo.ketuaGuru}</p>
+                  <p class="text-[8.5px] font-semibold text-slate-700 leading-tight">Ketua Guru KAFA</p>
+                </div>
+              </div>
+              <div class="slip-sign-box flex flex-col justify-between">
+                <p class="font-semibold text-slate-600">Diterima oleh:</p>
+                <div class="slip-sign-space h-10 flex items-end justify-center"><div class="w-4/5 border-b border-dotted border-slate-500"></div></div>
+                <div class="mt-1">
+                  <p class="font-extrabold text-slate-900 uppercase leading-tight">IBU BAPA / PENJAGA</p>
+                  <p class="text-[8.5px] text-slate-600 leading-tight">Tarikh: ....................</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="slip-footer-note mt-2 pt-1 border-t border-slate-200 flex items-center justify-between text-[8.5px] text-slate-500">
+              <span>${schoolInfo.portalTitle} • KOD JAKIM: ${schoolInfo.kodJakim}</span>
+              <span>Tarikh Cetak: ${nowStr}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function printSingleStudentSlip(mykid) {
+      const stu = studentsData.find(s => s.mykid === mykid);
+      if (!stu) return;
+      const root = document.getElementById('bulk-slip-pages-root');
+      const titleEl = document.getElementById('bulk-slip-toolbar-title');
+      if (!root) return;
+      if (titleEl) titleEl.textContent = `Cetak Slip Individu: ${stu.nama} (${stu.kelas})`;
+      root.innerHTML = buildOfficialSlipCardHtml(stu);
+      document.body.classList.add('printing-bulk-slips');
+      document.getElementById('print-bulk-slips').classList.remove('hidden');
+    }
+
+    function openBulkSlipPrint(mode) {
+      let targets = [];
+      if (mode === 'selected') {
+        const checked = Array.from(document.querySelectorAll('#manage-student-list .manage-stu-checkbox:checked'));
+        if (checked.length === 0) {
+          showToast('Sila tanda (select) sekurang-kurangnya seorang murid untuk dicetak secara pukal.', 'warning');
+          return;
+        }
+        const mykids = new Set(checked.map(b => b.getAttribute('data-mykid')));
+        targets = studentsData.filter(s => mykids.has(s.mykid));
+      } else {
+        const searchQuery = (document.getElementById('manage-search-input')?.value || '').trim().toUpperCase();
+        const searchDigits = searchQuery.replace(/[^0-9]/g, '');
+        const filterCls = (document.getElementById('manage-filter-class')?.value || '').toUpperCase();
+        targets = studentsData.filter(s => {
+          if (filterCls && s.kelas.toUpperCase() !== filterCls) return false;
+          if (!searchQuery) return true;
+          return (s.nama || '').toUpperCase().includes(searchQuery) || (searchDigits.length > 0 && (s.mykid || '').includes(searchDigits));
+        });
+      }
+
+      if (targets.length === 0) {
+        showToast('Tiada rekod murid untuk dicetak.', 'warning');
+        return;
+      }
+
+      const root = document.getElementById('bulk-slip-pages-root');
+      const titleEl = document.getElementById('bulk-slip-toolbar-title');
+      if (!root) return;
+      if (titleEl) titleEl.textContent = `Cetakan Slip Pukal: ${targets.length} Murid (1 Halaman A5 / Murid)`;
+      root.innerHTML = targets.map(stu => buildOfficialSlipCardHtml(stu)).join('');
+      document.body.classList.add('printing-bulk-slips');
+      document.getElementById('print-bulk-slips').classList.remove('hidden');
+    }
+
+    function closeBulkSlipPrint() {
+      document.body.classList.remove('printing-bulk-slips');
+      const el = document.getElementById('print-bulk-slips');
+      if (el) el.classList.add('hidden');
+    }
+
+    function moveSelectedStudentsClass() {
+      const checked = Array.from(document.querySelectorAll('#manage-student-list .manage-stu-checkbox:checked'));
+      if (checked.length === 0) {
+        showToast('Sila tanda (select) sekurang-kurangnya seorang murid untuk dipindahkan.', 'warning');
+        return;
+      }
+      const targetClass = (document.getElementById('manage-move-target-class')?.value || '').toUpperCase();
+      if (!targetClass) {
+        showToast('Sila pilih kelas sasaran.', 'warning');
+        return;
+      }
+      const mykids = new Set(checked.map(b => b.getAttribute('data-mykid')));
+      let movedCount = 0;
+      studentsData.forEach(stu => {
+        if (mykids.has(stu.mykid)) {
+          stu.kelas = targetClass;
+          stu.guruKelas = getClassTeacher(targetClass);
+          movedCount++;
+        }
       });
+      saveStudentsToStorage();
+      renderManageStudentList();
+      showToast(`Berjaya memindahkan ${movedCount} murid ke kelas ${targetClass}!`, 'success');
     }
 
     function openClassReportPrint(scope) {
@@ -9979,6 +10635,7 @@
 
     function resetToDefaultSampleData() {
       studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      syncStudentsClassTeachers();
       saveStudentsToStorage();
       renderManageStudentList();
       showToast(`Semua data asal sekolah (${studentsData.length} murid) telah dipulihkan.`, 'success');
@@ -10036,6 +10693,28 @@
         setTimeout(() => toast.remove(), 300);
       }, 4200);
     }
+
+    // Segerak automatik antara tab pelayar apabila data dikemas kini
+    window.addEventListener('storage', (evt) => {
+      if (evt.key === STORAGE_KEY_STUDENTS) {
+        loadStudentsFromStorage();
+        populateClassDropdowns();
+        updateRecordCountBadge();
+        if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+        renderManageStudentList();
+      } else if (evt.key === STORAGE_KEY_SCHOOL) {
+        loadSchoolInfoFromStorage();
+        applySchoolInfoToUI();
+      } else if (evt.key === STORAGE_KEY_LOGO) {
+        renderSchoolLogos();
+      } else if (evt.key === STORAGE_KEY_CLASS_TEACHERS) {
+        loadClassTeachersFromStorage();
+        syncStudentsClassTeachers();
+        rebuildPerformanceCache();
+        renderClassTeachersEditor();
+        renderManageStudentList();
+      }
+    });
   </script>
 </body>
 </html>

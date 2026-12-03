@@ -747,10 +747,10 @@
 
       <!-- Papan Pemuka Guru (4 Tab Berasingan & Mesra Telefon) -->
       <div id="teacher-dashboard-view" class="hidden flex-1 min-h-0 flex flex-col">
-        <!-- Bar Pilihan & Simpanan Rekod Peperiksaan (Tersusun Kemas & Responsif) -->
-        <div class="shrink-0 bg-royal-950 text-white px-3 sm:px-6 py-2.5 border-b border-gold-500/40">
-          <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
-            <div class="flex items-center gap-2 w-full lg:flex-1 min-w-0">
+        <!-- Bar Pilihan & Simpanan Rekod Peperiksaan (Ringkas & Tanpa Butang Berulang) -->
+        <div class="shrink-0 bg-royal-950 text-white px-3 sm:px-6 py-2 border-b border-gold-500/40">
+          <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div class="flex items-center gap-2 w-full sm:flex-1 min-w-0">
               <span class="text-[11px] font-extrabold text-gold-400 uppercase shrink-0">Rekod Exam:</span>
               <select
                 id="teacher-exam-select"
@@ -758,21 +758,12 @@
                 class="flex-1 min-w-0 w-full px-2.5 py-1.5 rounded-lg bg-royal-900 text-white border border-gold-500/50 text-xs font-bold truncate focus:outline-none focus:border-gold-400"
               ></select>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 w-full lg:w-auto shrink-0">
-              <button type="button" onclick="toggleNewExamPanel()" class="px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
-                + Tambah Exam
+            <div class="grid grid-cols-2 gap-1.5 w-full sm:w-auto shrink-0">
+              <button type="button" onclick="manualSaveCurrentExam()" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-royal-950 text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
+                Simpan Rekod
               </button>
-              <button type="button" onclick="openEditExamPanel()" class="px-2.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
-                Edit Exam
-              </button>
-              <button type="button" onclick="manualSaveCurrentExam()" class="px-2.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-royal-950 text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
-                Simpan Exam
-              </button>
-              <button type="button" onclick="exportAllExamsBackup()" class="px-2.5 py-2 rounded-lg bg-royal-800 hover:bg-royal-700 text-gold-200 border border-gold-500/30 text-[11px] font-bold transition text-center whitespace-nowrap" title="Muat turun salinan semua rekod peperiksaan (JSON)">
+              <button type="button" onclick="exportAllExamsBackup()" class="px-3 py-1.5 rounded-lg bg-royal-800 hover:bg-royal-700 text-gold-200 border border-gold-500/30 text-[11px] font-bold transition text-center whitespace-nowrap" title="Muat turun salinan semua rekod peperiksaan (JSON)">
                 Eksport Semua
-              </button>
-              <button type="button" id="btn-delete-exam" onclick="deleteActiveExamSession()" class="col-span-2 sm:col-span-1 px-2.5 py-2 rounded-lg bg-rose-800/80 hover:bg-rose-700 text-white text-[11px] font-bold transition text-center whitespace-nowrap" title="Padam rekod peperiksaan yang sedang dipilih">
-                Padam Exam
               </button>
             </div>
           </div>
@@ -887,10 +878,10 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p class="font-extrabold text-royal-900 text-xs sm:text-sm">Senarai Rekod Peperiksaan &amp; Jumlah Murid</p>
-                  <p class="text-[11px] text-slate-600">Semua rekod peperiksaan disimpan berasingan. Tambah exam seterusnya tanpa memadam data exam sebelumnya.</p>
+                  <p class="text-[11px] text-slate-600">Setiap exam disimpan berasingan tanpa memadam rekod sebelumnya.</p>
                 </div>
                 <button type="button" onclick="openAddNextExamFlow()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition shrink-0">
-                  + Tambah Data Exam Seterusnya
+                  + Tambah Exam
                 </button>
               </div>
               <div id="exam-sessions-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
@@ -1306,8 +1297,8 @@
               <div class="flex items-center gap-3">
                 <div id="pahang-logo-preview" class="w-14 h-16 shrink-0 bg-white rounded-xl border border-slate-300 p-1 flex items-center justify-center overflow-hidden"></div>
                 <div class="min-w-0">
-                  <p class="font-extrabold text-royal-900 text-sm">Jata Negeri Pahang</p>
-                  <p class="text-[11px] text-slate-600 mt-0.5">Muat naik imej Jata Negeri Pahang pilihan anda atau kekalkan jata vektor terbina dalam.</p>
+                  <p class="font-extrabold text-royal-900 text-sm">Logo Kanan Slip PDF</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5">Muat naik imej logo kanan pilihan anda atau kekalkan imej asal terbina dalam.</p>
                 </div>
               </div>
               <div class="flex flex-col sm:flex-row sm:items-center gap-2">
@@ -1323,7 +1314,7 @@
                   onclick="resetCustomPahangLogo()"
                   class="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 shrink-0"
                 >
-                  Guna Jata Asal
+                  Guna Imej Asal
                 </button>
               </div>
             </div>
@@ -8963,13 +8954,6 @@
         });
       });
 
-      const delBtn = document.getElementById('btn-delete-exam');
-      if (delBtn) {
-        delBtn.disabled = examSessions.length <= 1;
-        delBtn.classList.toggle('opacity-50', examSessions.length <= 1);
-        delBtn.classList.toggle('cursor-not-allowed', examSessions.length <= 1);
-      }
-
       const slipBanner = document.getElementById('slip-portal-title');
       if (slipBanner && typeof schoolInfo !== 'undefined') {
         slipBanner.textContent = `${schoolInfo.portalTitle} • ${getActiveExamTitle().toUpperCase()}`;
@@ -9012,23 +8996,20 @@
                 : `<button type="button" onclick="switchActiveExam('${ex.id}')" class="px-2 py-0.5 rounded-lg bg-white border border-royal-300 hover:bg-royal-900 hover:text-white text-royal-900 text-[10px] font-extrabold shrink-0 transition">Pilih</button>`
               }
             </div>
-            <div class="grid grid-cols-2 gap-1 pt-1 border-t border-slate-200/80">
-              <button type="button" onclick="openImportForExam('${ex.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-gold-50 text-royal-900 text-[10px] font-bold transition text-center">
-                + Import Data
+            <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-slate-200/80">
+              <button type="button" onclick="openImportForExam('${ex.id}')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-gold-50 text-royal-900 text-[10.5px] font-bold transition text-center">
+                Import
               </button>
-              <button type="button" onclick="openManualForExam('${ex.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-emerald-50 text-emerald-800 text-[10px] font-bold transition text-center">
-                + Tambah Murid
-              </button>
-              <button type="button" onclick="openEditExamPanel('${ex.id}')" class="px-2 py-1 rounded bg-sky-50 border border-sky-200 hover:bg-sky-100 text-sky-800 text-[10px] font-bold transition text-center">
-                Edit Exam
+              <button type="button" onclick="openEditExamPanel('${ex.id}')" class="px-2 py-1.5 rounded-lg bg-sky-50 border border-sky-200 hover:bg-sky-100 text-sky-800 text-[10.5px] font-bold transition text-center">
+                Edit
               </button>
               ${isPendingDel
                 ? `<div class="flex gap-1">
-                     <button type="button" onclick="confirmDeleteExamById('${ex.id}')" class="flex-1 px-1.5 py-1 rounded bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold text-center">Sahkan</button>
-                     <button type="button" onclick="cancelDeleteExam()" class="flex-1 px-1.5 py-1 rounded bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold text-center">Batal</button>
+                     <button type="button" onclick="confirmDeleteExamById('${ex.id}')" class="flex-1 px-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold text-center">Ya</button>
+                     <button type="button" onclick="cancelDeleteExam()" class="flex-1 px-1 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold text-center">Tidak</button>
                    </div>`
-                : `<button type="button" onclick="requestDeleteExamById('${ex.id}')" ${canDelete ? '' : 'disabled'} class="px-2 py-1 rounded bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[10px] font-bold transition text-center ${canDelete ? '' : 'opacity-45 cursor-not-allowed'}">
-                     Padam Exam
+                : `<button type="button" onclick="requestDeleteExamById('${ex.id}')" ${canDelete ? '' : 'disabled'} class="px-2 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[10.5px] font-bold transition text-center ${canDelete ? '' : 'opacity-45 cursor-not-allowed'}">
+                     Padam
                    </button>`
               }
             </div>
@@ -9790,11 +9771,11 @@
       const pahangSrc = customPahangUrl || OFFICIAL_PAHANG_CREST_SRC;
       const slipPahangSlot = document.getElementById('slip-pahang-slot');
       if (slipPahangSlot) {
-        slipPahangSlot.innerHTML = `<img src="${pahangSrc}" alt="Jata Negeri Pahang" class="w-full h-full object-contain rounded-lg bg-white" onerror="resetCustomPahangLogo()" />`;
+        slipPahangSlot.innerHTML = `<img src="${pahangSrc}" alt="Logo Kanan Slip" class="w-full h-full object-contain rounded-lg bg-white" onerror="resetCustomPahangLogo()" />`;
       }
       const pahangPreviewSlot = document.getElementById('pahang-logo-preview');
       if (pahangPreviewSlot) {
-        pahangPreviewSlot.innerHTML = `<img src="${pahangSrc}" alt="Pratonton Jata Negeri Pahang" class="w-full h-full object-contain" />`;
+        pahangPreviewSlot.innerHTML = `<img src="${pahangSrc}" alt="Pratonton Logo Kanan" class="w-full h-full object-contain" />`;
       }
     }
 
@@ -11511,7 +11492,7 @@
                 <div class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded-md text-[7.5px] sm:text-[9px] font-extrabold tracking-wide leading-tight">${schoolInfo.portalTitle} • ${getActiveExamTitle().toUpperCase()}</div>
               </div>
               <div class="slip-crest-box w-12 h-14 sm:w-15 sm:h-15 shrink-0 flex items-center justify-center">
-                <img src="${pahangLogoSrc}" alt="Jata Negeri Pahang" class="w-full h-full object-contain rounded-lg bg-white" />
+                <img src="${pahangLogoSrc}" alt="Logo Kanan Slip" class="w-full h-full object-contain rounded-lg bg-white" />
               </div>
             </div>
 
@@ -11891,7 +11872,7 @@
         try {
           localStorage.setItem(STORAGE_KEY_PAHANG_LOGO, evt.target.result);
           renderSchoolLogos();
-          showToast('Jata Negeri Pahang berjaya dikemas kini.', 'success');
+          showToast('Logo kanan slip berjaya dikemas kini.', 'success');
         } catch (err) {
           showToast('Saiz imej terlalu besar untuk disimpan dalam pelayar.', 'error');
         }
@@ -11904,7 +11885,7 @@
         localStorage.removeItem(STORAGE_KEY_PAHANG_LOGO);
       } catch (e) {}
       renderSchoolLogos();
-      showToast('Jata Negeri Pahang asal dipulihkan.', 'success');
+      showToast('Logo kanan asal dipulihkan.', 'success');
     }
 
     /**

@@ -43,14 +43,13 @@
   </script>
 
   <style>
-    /* Kestabilan Skrin: Tiada seret kiri/kanan, tiada anjakan bar skrol, tiada auto-zoom telefon */
+    /* Kestabilan Skrin: Tatalan menegak lancar tanpa seretan kiri/kanan */
     html {
       scrollbar-gutter: stable;
-      overflow-x: hidden;
+      overflow-y: auto;
     }
     body {
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      overflow-x: clip;
     }
     #teacher-scroll-body {
       scrollbar-gutter: stable;
@@ -166,10 +165,10 @@
       }
 
       .slip-crest-box { width: 13mm !important; height: 15mm !important; }
-      .slip-jawi-title { font-size: 12.5pt !important; line-height: 1.35 !important; }
-      .slip-header-title { font-size: 10.5pt !important; line-height: 1.2 !important; }
-      .slip-sub-text { font-size: 7pt !important; line-height: 1.2 !important; }
-      .slip-banner-pill { padding: 2px 8px !important; font-size: 7.5pt !important; margin-top: 2px !important; }
+      .slip-jawi-title { font-size: 11pt !important; line-height: 1.25 !important; }
+      .slip-header-title { font-size: 9pt !important; line-height: 1.15 !important; }
+      .slip-sub-text { font-size: 6.5pt !important; line-height: 1.15 !important; }
+      .slip-banner-pill { padding: 2px 7px !important; font-size: 6.8pt !important; margin-top: 2px !important; }
 
       .slip-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px !important; margin-top: 4px !important; margin-bottom: 4px !important; }
       .slip-meta-cell { padding: 2px 4px !important; font-size: 7.2pt !important; line-height: 1.25 !important; }
@@ -256,7 +255,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-hidden">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-clip">
 
   <!-- Notifikasi Toast (Menggantikan alert()) -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -314,9 +313,8 @@
             25150 KUANTAN, PAHANG DARUL MAKMUR
           </p>
           <div class="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-bold text-gold-100">
-            <span id="hero-kod-jakim" class="px-2.5 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD KAFA JAKIM: CBA4104</span>
-            <span id="hero-kod-pusat" class="px-2.5 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD PUSAT: C04075</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">TAHUN 1 – TAHUN 5 (7 SUBJEK)</span>
+            <span id="hero-kod-jakim" class="px-2.5 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD SEKOLAH: CBA4104</span>
+            <span id="hero-kod-pusat" class="px-2.5 py-0.5 rounded-full bg-royal-950/70 border border-gold-400/40">KOD PUSAT UPKK: C04075</span>
           </div>
 
           <!-- Lencana Tajuk Sistem -->
@@ -350,6 +348,23 @@
       <div class="p-4 sm:p-6">
         <!-- Carian No. MyKid / KP Sahaja -->
         <form id="panel-search-ic" onsubmit="handleSearchByIC(event)" class="space-y-4">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="parent-exam-select" class="block text-sm font-bold text-royal-900">
+                Pilih Jenis Peperiksaan &amp; Tahun
+              </label>
+              <span id="parent-exam-count-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-royal-100 text-royal-900 border border-royal-200 text-xs font-extrabold">
+                Jumlah Murid: 446
+              </span>
+            </div>
+            <select
+              id="parent-exam-select"
+              onchange="switchActiveExam(this.value)"
+              class="w-full px-3.5 py-3 text-sm sm:text-base font-bold text-royal-950 bg-royal-50/70 border-2 border-royal-200 rounded-xl focus:outline-none focus:border-royal-900 transition"
+            >
+              <!-- Dijana secara dinamik oleh JS -->
+            </select>
+          </div>
           <div>
             <label for="input-mykid" class="block text-sm font-bold text-royal-900 mb-1.5">
               Masukkan No. MyKid / No. Kad Pengenalan Murid
@@ -453,30 +468,26 @@
         <div id="slip-sheet" class="bg-white islamic-watermark rounded-xl shadow-lg border-2 border-royal-900 p-2 sm:p-5 mx-auto relative overflow-hidden">
           <div class="border border-gold-500/70 p-2 sm:p-4 rounded-lg">
 
-            <!-- 1. KEPALA SLIP RASMI SEKOLAH (PADAT) -->
-            <div class="flex items-center justify-between gap-2 pb-1.5 border-b-2 border-royal-900">
-              <div id="slip-logo-slot" class="slip-crest-box w-11 h-12 sm:w-14 sm:h-16 shrink-0"></div>
+            <!-- 1. KEPALA SLIP RASMI SEKOLAH (SEIMBANG DENGAN LOGO & KEMAS) -->
+            <div class="flex items-center justify-between gap-2 sm:gap-3 pb-2 border-b-2 border-royal-900">
+              <div id="slip-logo-slot" class="slip-crest-box w-12 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center"></div>
 
-              <div class="flex-1 text-center min-w-0">
-                <p id="slip-school-jawi" class="slip-jawi-title font-jawi text-base sm:text-xl font-bold text-royal-900 leading-tight" dir="rtl" lang="ms-Arab">
+              <div class="flex-1 text-center min-w-0 flex flex-col items-center justify-center">
+                <p id="slip-school-jawi" class="slip-jawi-title font-jawi text-[13px] sm:text-[16px] font-bold text-royal-900 leading-tight" dir="rtl" lang="ms-Arab">
                   كافا سكوله كبڠساءن سوڠاي سوي
                 </p>
-                <h2 id="slip-school-name" class="slip-header-title text-xs sm:text-base font-extrabold text-royal-900 tracking-tight uppercase leading-tight">
+                <h2 id="slip-school-name" class="slip-header-title text-[10.5px] sm:text-[13px] font-extrabold text-royal-900 tracking-tight uppercase leading-tight mt-0.5">
                   KAFA SEKOLAH KEBANGSAAN SUNGAI SOI
                 </h2>
-                <p id="slip-school-sub" class="slip-sub-text text-[9px] sm:text-xs font-bold text-slate-600 uppercase leading-tight">
-                  25150 KUANTAN, PAHANG DARUL MAKMUR • JAKIM: CBA4104 • PUSAT: C04075
+                <p id="slip-school-sub" class="slip-sub-text text-[7.5px] sm:text-[9.5px] font-bold text-slate-600 uppercase leading-snug mt-0.5">
+                  25150 KUANTAN, PAHANG DARUL MAKMUR • KOD SEKOLAH: CBA4104 • KOD PUSAT UPKK: C04075
                 </p>
-                <div id="slip-portal-title" class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded text-[9.5px] sm:text-xs font-extrabold tracking-wide">
-                  SEMAKAN KEPUTUSAN PEPERIKSAAN KAFA SKeSS (2026)
+                <div id="slip-portal-title" class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded-md text-[7.5px] sm:text-[9.5px] font-extrabold tracking-wide leading-tight max-w-full">
+                  SEMAKAN KEPUTUSAN PEPERIKSAAN KAFA SKeSS • PEPERIKSAAN PERTENGAHAN TAHUN 2026
                 </div>
               </div>
 
-              <div class="hidden sm:flex flex-col items-center justify-center w-12 h-14 rounded-lg border border-royal-900/20 bg-royal-50/70 p-1 text-center shrink-0">
-                <span class="text-[8px] font-extrabold text-royal-900 leading-tight">KAFA</span>
-                <span class="text-[10px] font-black text-gold-600">2026</span>
-                <span class="text-[7px] font-bold text-slate-600 leading-tight">SKeSS</span>
-              </div>
+              <div id="slip-pahang-slot" class="slip-crest-box w-12 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center"></div>
             </div>
 
             <!-- 2. MAKLUMAT MURID (SETIAP MAKLUMAT DALAM KOTAK JELAS) -->
@@ -665,7 +676,7 @@
       </h3>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
-          <span class="block text-[10px] font-bold text-slate-500 uppercase">Kod KAFA JAKIM / Kod Pusat</span>
+          <span class="block text-[10px] font-bold text-slate-500 uppercase">KOD SEKOLAH / KOD PUSAT UPKK</span>
           <span id="center-kod-info" class="font-extrabold text-royal-900">CBA4104 • C04075</span>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -739,6 +750,76 @@
 
       <!-- Papan Pemuka Guru (4 Tab Berasingan & Mesra Telefon) -->
       <div id="teacher-dashboard-view" class="hidden flex-1 min-h-0 flex flex-col">
+        <!-- Bar Pilihan & Simpanan Rekod Peperiksaan (Tersusun Kemas & Responsif) -->
+        <div class="shrink-0 bg-royal-950 text-white px-3 sm:px-6 py-2.5 border-b border-gold-500/40">
+          <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+            <div class="flex items-center gap-2 w-full lg:flex-1 min-w-0">
+              <span class="text-[11px] font-extrabold text-gold-400 uppercase shrink-0">Rekod Exam:</span>
+              <select
+                id="teacher-exam-select"
+                onchange="switchActiveExam(this.value)"
+                class="flex-1 min-w-0 w-full px-2.5 py-1.5 rounded-lg bg-royal-900 text-white border border-gold-500/50 text-xs font-bold truncate focus:outline-none focus:border-gold-400"
+              ></select>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 w-full lg:w-auto shrink-0">
+              <button type="button" onclick="toggleNewExamPanel()" class="px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
+                + Tambah Exam
+              </button>
+              <button type="button" onclick="manualSaveCurrentExam()" class="px-2.5 py-2 rounded-lg bg-gold-500 hover:bg-gold-400 text-royal-950 text-[11px] font-extrabold shadow-sm transition text-center whitespace-nowrap">
+                Simpan Exam
+              </button>
+              <button type="button" onclick="exportAllExamsBackup()" class="px-2.5 py-2 rounded-lg bg-royal-800 hover:bg-royal-700 text-gold-200 border border-gold-500/30 text-[11px] font-bold transition text-center whitespace-nowrap" title="Muat turun salinan semua rekod peperiksaan (JSON)">
+                Eksport Semua
+              </button>
+              <button type="button" id="btn-delete-exam" onclick="deleteActiveExamSession()" class="px-2.5 py-2 rounded-lg bg-rose-800/80 hover:bg-rose-700 text-white text-[11px] font-bold transition text-center whitespace-nowrap" title="Padam rekod peperiksaan yang sedang dipilih">
+                Padam Exam
+              </button>
+            </div>
+          </div>
+
+          <!-- Panel Tambah Rekod Peperiksaan Baharu (Tanpa Memadam Rekod Sedia Ada) -->
+          <div id="new-exam-panel" class="hidden max-w-6xl mx-auto mt-2.5 p-3 rounded-xl bg-white text-slate-800 border-2 border-gold-400 shadow-lg space-y-2.5 text-xs">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-extrabold text-royal-900 text-xs sm:text-sm">Tambah Rekod Peperiksaan Baharu (Rekod Lama Kekal Disimpan)</p>
+              <button type="button" onclick="toggleNewExamPanel(false)" class="text-slate-500 hover:text-slate-800 font-bold px-2 py-0.5 rounded bg-slate-100">Tutup</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block font-bold text-slate-700 mb-1">Tahun / Sesi *</label>
+                <input type="number" id="new-exam-year" min="2024" max="2035" value="2026" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block font-bold text-slate-700 mb-1">Pilihan Peperiksaan *</label>
+                <select id="new-exam-type" onchange="onNewExamTypeChange()" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-xs bg-white">
+                  <option value="Peperiksaan Pertengahan Tahun">Peperiksaan Pertengahan Tahun</option>
+                  <option value="Peperiksaan Akhir Tahun">Peperiksaan Akhir Tahun</option>
+                  <option value="Percubaan UPKK">Percubaan UPKK</option>
+                  <option value="Ujian Penilaian 1">Ujian Penilaian 1</option>
+                  <option value="Lain-lain">Lain-lain (Tulis Sendiri)</option>
+                </select>
+              </div>
+              <div id="new-exam-custom-wrap" class="hidden sm:col-span-3">
+                <label class="block font-bold text-slate-700 mb-1">Nama Peperiksaan Tersuai</label>
+                <input type="text" id="new-exam-custom-name" placeholder="cth: Ujian Diagnostik" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block font-bold text-slate-700 mb-1">Data Awal Murid</label>
+                <select id="new-exam-seed" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white">
+                  <option value="copy_roster">Salin Senarai Nama &amp; Kelas (Markah TH)</option>
+                  <option value="empty">Mula Kosong (0 Murid)</option>
+                  <option value="copy_all">Salin Semua Nama &amp; Markah Semasa</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <button type="button" onclick="toggleNewExamPanel(false)" class="px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Batal</button>
+              <button type="button" onclick="handleCreateNewExamSession()" class="px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow transition">
+                Cipta &amp; Simpan Rekod Exam
+              </button>
+            </div>
+          </div>
+        </div>
+
         <!-- Tab Navigasi Guru (5 Butang Seimbang & Penuh Skrin) -->
         <div class="shrink-0 border-b border-slate-200 bg-slate-100 px-2 sm:px-6 py-1.5">
           <div class="max-w-6xl mx-auto grid grid-cols-5 gap-1 sm:gap-2">
@@ -766,6 +847,21 @@
 
           <!-- Sub-tab 0: Papan Pemuka Data Markah & Analisis Peperiksaan -->
           <div id="gpanel-dashboard" class="space-y-3.5 text-xs">
+            <!-- Kad Rekod Peperiksaan Tersimpan & Tambah Exam Seterusnya -->
+            <div class="bg-white border-2 border-royal-200 rounded-xl p-3 space-y-2.5 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-extrabold text-royal-900 text-xs sm:text-sm">Senarai Rekod Peperiksaan &amp; Jumlah Murid</p>
+                  <p class="text-[11px] text-slate-600">Semua rekod peperiksaan disimpan berasingan. Tambah exam seterusnya tanpa memadam data exam sebelumnya.</p>
+                </div>
+                <button type="button" onclick="openAddNextExamFlow()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition shrink-0">
+                  + Tambah Data Exam Seterusnya
+                </button>
+              </div>
+              <div id="exam-sessions-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                <!-- Dijana secara dinamik oleh JS -->
+              </div>
+            </div>
             <!-- Bar Penapis Papan Pemuka -->
             <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
               <div>
@@ -949,7 +1045,7 @@
                 </div>
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Tahun / Kelas *</label>
-                  <select id="m-kelas" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold bg-white"></select>
+                  <select id="m-kelas" required onchange="renderManualSubjectInputs(); updateManualLivePreview();" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold bg-white"></select>
                 </div>
                 <div>
                   <label class="block font-bold text-slate-700 mb-1">Nama Guru Kelas</label>
@@ -958,36 +1054,12 @@
               </div>
 
               <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                <p class="font-extrabold text-royal-900 mb-2">Markah 7 Subjek KAFA (Isi 0–100 atau TH):</p>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">1. Al-Quran</label>
-                    <input type="text" id="m-s0" required oninput="updateManualLivePreview()" placeholder="85" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">2. Akidah</label>
-                    <input type="text" id="m-s1" required oninput="updateManualLivePreview()" placeholder="82" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">3. Ibadah</label>
-                    <input type="text" id="m-s2" required oninput="updateManualLivePreview()" placeholder="88" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">4. Sirah</label>
-                    <input type="text" id="m-s3" required oninput="updateManualLivePreview()" placeholder="80" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">5. Adab</label>
-                    <input type="text" id="m-s4" required oninput="updateManualLivePreview()" placeholder="90" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div>
-                    <label class="block font-bold text-slate-600 mb-0.5">6. Jawi &amp; Khat</label>
-                    <input type="text" id="m-s5" required oninput="updateManualLivePreview()" placeholder="84" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
-                  <div class="col-span-2 sm:col-span-2">
-                    <label class="block font-bold text-slate-600 mb-0.5">7. Lughah Al-Quran</label>
-                    <input type="text" id="m-s6" required oninput="updateManualLivePreview()" placeholder="78" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
-                  </div>
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
+                  <p id="manual-subjects-title" class="font-extrabold text-royal-900">Markah Subjek KAFA (atau <span class="text-rose-600">TH</span>):</p>
+                  <span id="manual-calc-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-royal-100 text-royal-900">Mod: Standard 100</span>
+                </div>
+                <div id="manual-subjects-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <!-- Dijana secara dinamik mengikut senarai subjek -->
                 </div>
               </div>
 
@@ -1021,7 +1093,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
                     <label for="b-kelas" class="block font-bold text-royal-900 mb-1">Tahun / Kelas (Semua Baris) *</label>
-                    <select id="b-kelas" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-semibold bg-white"></select>
+                    <select id="b-kelas" onchange="initBulkRows();" class="w-full px-3 py-2 border border-slate-300 rounded-xl font-semibold bg-white"></select>
                   </div>
                   <div>
                     <label for="b-guru" class="block font-bold text-royal-900 mb-1">Nama Guru Kelas</label>
@@ -1194,6 +1266,33 @@
               </div>
             </div>
 
+            <!-- Bahagian Jata Negeri Pahang (Logo Kanan Slip PDF - Boleh Edit) -->
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-300 space-y-3">
+              <div class="flex items-center gap-3">
+                <div id="pahang-logo-preview" class="w-14 h-16 shrink-0 bg-white rounded-xl border border-slate-300 p-1 flex items-center justify-center overflow-hidden"></div>
+                <div class="min-w-0">
+                  <p class="font-extrabold text-royal-900 text-sm">Jata Negeri Pahang (Sebelah Kanan Slip PDF)</p>
+                  <p class="text-[11px] text-slate-600 mt-0.5">Muat naik imej Jata Negeri Pahang pilihan anda atau kekalkan jata vektor terbina dalam.</p>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+                <input
+                  type="file"
+                  id="custom-pahang-logo-input"
+                  accept="image/*"
+                  onchange="handleCustomPahangLogoUpload(event)"
+                  class="flex-1 text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-royal-900 file:text-white"
+                />
+                <button
+                  type="button"
+                  onclick="resetCustomPahangLogo()"
+                  class="px-3 py-2 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-bold text-slate-700 shrink-0"
+                >
+                  Guna Jata Asal
+                </button>
+              </div>
+            </div>
+
             <!-- Borang Maklumat Sekolah (Boleh Edit & Privasi) -->
             <form onsubmit="handleSaveSchoolInfo(event)" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
               <div class="flex items-center justify-between gap-2">
@@ -1221,11 +1320,11 @@
                   <input type="text" id="s-school-address" required class="w-full px-3 py-2 border border-slate-300 rounded-xl font-semibold uppercase bg-white" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Kod KAFA JAKIM</label>
+                  <label class="block font-bold text-slate-700 mb-1">KOD SEKOLAH</label>
                   <input type="text" id="s-kod-jakim" required class="w-full px-3 py-2 border border-slate-300 rounded-xl font-semibold uppercase bg-white" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">Kod Pusat</label>
+                  <label class="block font-bold text-slate-700 mb-1">KOD PUSAT UPKK</label>
                   <input type="text" id="s-kod-pusat" required class="w-full px-3 py-2 border border-slate-300 rounded-xl font-semibold uppercase bg-white" />
                 </div>
                 <div>
@@ -1281,6 +1380,72 @@
                 Simpan Senarai Guru Kelas
               </button>
             </form>
+
+            <!-- Tetapan Jenis Pengiraan Markah (Tahun 4 & 5 vs Tahun 1-3) & Pengurusan Subjek -->
+            <div class="p-3.5 rounded-xl bg-white border border-royal-200 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="font-extrabold text-royal-900 text-sm">Pilihan Jenis Pengiraan &amp; Pengurusan Subjek</p>
+                  <p class="text-[11px] text-slate-600">Pengiraan markah 7 subjek (skala mentah /80 &amp; /70 &rarr; %) terpakai hanya untuk Tahun 4 &amp; 5 sahaja apabila dipilih.</p>
+                </div>
+                <button type="button" onclick="resetSubjectsAndCalcSettings()" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px]">
+                  Pulih Subjek Asal
+                </button>
+              </div>
+
+              <!-- Pilihan Jenis Pengiraan Mengikut Tahap -->
+              <div class="p-3 rounded-xl bg-royal-50 border border-royal-200 space-y-2.5">
+                <p class="font-extrabold text-royal-900 text-xs">1. Pilihan Jenis Pengiraan Markah</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="calc-mode-y13" class="block font-bold text-slate-700 mb-1">Tahun 1, 2 &amp; 3</label>
+                    <select id="calc-mode-y13" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white">
+                      <option value="standard_100">Standard (Markah Penuh 100 Setiap Subjek)</option>
+                      <option value="custom_raw">Skala Mengikut Markah Penuh Subjek</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="calc-mode-y45" class="block font-bold text-royal-900 mb-1">Tahun 4 &amp; 5 (Darjah 4 &amp; 5)</label>
+                    <select id="calc-mode-y45" class="w-full px-2.5 py-2 border border-royal-300 rounded-lg font-bold text-xs bg-white text-royal-950">
+                      <option value="standard_100">Standard (Markah Penuh 100 Setiap Subjek)</option>
+                      <option value="upkk_7_subjek">Pengiraan 7 Subjek Tahun 4 &amp; 5 (Al-Quran /80, 6 Subjek /70 &rarr; %)</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="button" onclick="handleSaveCalcSettings()" class="w-full sm:w-auto px-4 py-2 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition">
+                  Simpan Pilihan Pengiraan
+                </button>
+              </div>
+
+              <!-- Senarai & Pengubahsuaian Subjek -->
+              <div class="space-y-2">
+                <p class="font-extrabold text-royal-900 text-xs">2. Senarai Subjek (Boleh Tambah, Ubah &amp; Padam)</p>
+                <div id="subjects-editor-list" class="space-y-2">
+                  <!-- Dijana secara dinamik oleh JS -->
+                </div>
+                <button type="button" onclick="handleSaveSubjectsConfig()" class="w-full py-2.5 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow transition">
+                  Simpan Perubahan Senarai Subjek
+                </button>
+              </div>
+
+              <!-- Borang Tambah Subjek Baharu -->
+              <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                <p class="font-extrabold text-emerald-900 text-xs">+ Tambah Subjek Baharu (Contoh: PCHI, Amali Solat)</p>
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <input type="text" id="new-subj-name" placeholder="Nama Subjek (cth: PCHI)" class="sm:col-span-4 px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white" />
+                  <input type="text" id="new-subj-short" maxlength="6" placeholder="Kod (cth: PCHI)" class="sm:col-span-2 px-2.5 py-2 border border-slate-300 rounded-lg font-semibold uppercase text-xs bg-white" />
+                  <input type="number" id="new-subj-maxstd" min="1" max="200" value="100" title="Markah Penuh Tahun 1-3" placeholder="Penuh T1-3" class="sm:col-span-2 px-2 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white text-center" />
+                  <input type="number" id="new-subj-maxy45" min="1" max="200" value="100" title="Markah Penuh Tahun 4-5" placeholder="Penuh T4-5" class="sm:col-span-2 px-2 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-white text-center" />
+                  <button type="button" onclick="handleAddNewSubject()" class="sm:col-span-2 px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs shadow-sm transition">
+                    + Tambah
+                  </button>
+                </div>
+                <label class="inline-flex items-center gap-2 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="new-subj-include" class="rounded border-slate-300 text-royal-900" />
+                  <span>Kira subjek baharu ini dalam Jumlah &amp; Peratus keseluruhan (biarkan tidak bertanda untuk subjek tambahan seperti PCHI / Amali Solat)</span>
+                </label>
+              </div>
+            </div>
           </div>
 
           </div>
@@ -1339,7 +1504,11 @@
      * =========================================================================
      */
     const STORAGE_KEY_STUDENTS = 'kafa_skss_2026_students_v2';
+    const STORAGE_KEY_EXAMS = 'kafa_skss_exam_sessions_v1';
+    const STORAGE_KEY_ACTIVE_EXAM = 'kafa_skss_active_exam_id_v1';
     const STORAGE_KEY_LOGO = 'kafa_skss_2026_custom_logo_v2';
+    const STORAGE_KEY_PAHANG_LOGO = 'kafa_skss_2026_pahang_logo_v1';
+    const OFFICIAL_PAHANG_CREST_SRC = "data:image/jpeg;base64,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/YldFdoxkTbXNS2XV/LoC9pZtUyRzjYjbxbugrbS3VCWmxW4WjB7Q7Jcru15q618bCWw0sbpOFjp5Pw8h06qxYdLc7ytnveoGpN0gMnN1sx93u0EZ8g/m47KXaYaY45pdhFPj1hp2NLRxT1PDs+okPMucfHmSpuAANggp92gVHSgzWLUDM7bVAd2b7QMwB8y1+4K+Oe/ar6YP7XKqeLMcbZyfc6GPgrIG/tSRDk4erVdq65IY3g8bdwQQQfEIKM0dyizXnWrPHWCvhqbdcRS3SB0btwS5nA4beBBHMKUaf6YR4hneaXqaCiljvV09/pXCJpkhaWAOaXbb7cQJ+qilx0fybE9aKjOdI4sfoPtGlNPX01wMnZufxcQe1rOh81u/sX2gq4FtXmOKWtpG3FRW+R7v+tyCW4rgFrxapv1SyV1dNea99fUPqGNJBcAOAebQB0XZj2DYXh0wns1ppKGRrXtEvIENe/jc0E9BxHfZQ1mluotd3b9rPe3xnqy308VP+R2JXaz2f8AEqof/EN7yi/Hr/LrpJt+TNggl131BwCwF77vlFlo3N3JD6hnF+niodVe0DiNQ/sMTtd9ymoPJrbZQvcwnyLyAB81JbPo9ppY3skt+G2xsrOkssfav/N26mMFFS0zOCmgjhb+zG0NH5BBUjL9rvlQ/mrEbRiNK87dvdZ+3qGj/wAtvIH5ldlJoVS3S4R3PUjKLtl9S08Qpqp/ZUjf/wALeR+qt0NA6LOyD5KC20Vso46O30sFLTxjhZFDGGNaPkF9YGxTbmsoCIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgIiICIiAiIgJsERAREQEREGNgmwWUQNk2REDZERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQf/Z";
     const STORAGE_KEY_SCHOOL = 'kafa_skss_2026_school_info_v1';
     const STORAGE_KEY_PIN = 'kafa_skss_2026_teacher_pin_v1';
     const AUTHORIZED_TEACHER_ICS = [
@@ -1397,16 +1566,31 @@
       '5 SYAFIE', '5 HANAFI', '5 MALIKI', '5 HAMBALI'
     ];
 
-    // 7 Subjek Rasmi KAFA
-    const KAFA_SUBJECTS = [
-      'Al-Quran',
-      'Akidah',
-      'Ibadah',
-      'Sirah',
-      'Adab (Akhlak Islamiyah)',
-      'Jawi dan Khat',
-      'Lughah Al-Quran'
+    // Konfigurasi Subjek Dinamik & Pilihan Pengiraan (Tahun 4 & 5 vs Tahun 1-3)
+    const STORAGE_KEY_SUBJECTS = 'kafa_skess_subjects_v1';
+    const STORAGE_KEY_CALC = 'kafa_skess_calc_settings_v1';
+
+    const DEFAULT_SUBJECTS_CONFIG = [
+      { id: 'subj_0', name: 'Al-Quran', short: 'QUR', maxStd: 100, maxY45: 80, includeInTotal: true, isCore: true },
+      { id: 'subj_1', name: 'Akidah', short: 'AQI', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true },
+      { id: 'subj_2', name: 'Ibadah', short: 'IBA', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true },
+      { id: 'subj_3', name: 'Sirah', short: 'SIR', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true },
+      { id: 'subj_4', name: 'Adab (Akhlak Islamiyah)', short: 'ADA', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true },
+      { id: 'subj_5', name: 'Jawi dan Khat', short: 'JAW', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true },
+      { id: 'subj_6', name: 'Lughah Al-Quran', short: 'BAR', maxStd: 100, maxY45: 70, includeInTotal: true, isCore: true }
     ];
+    const DEFAULT_CALC_SETTINGS = {
+      y13Mode: 'standard_100',
+      y45Mode: 'standard_100'
+    };
+
+    let subjectsConfig = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS_CONFIG));
+    let calcSettings = { ...DEFAULT_CALC_SETTINGS };
+    let KAFA_SUBJECTS = subjectsConfig.map(s => s.name);
+
+    function syncKafaSubjectsList() {
+      KAFA_SUBJECTS = subjectsConfig.map(s => s.name);
+    }
 
     // Skala Pemarkahan & Ulasan Jawi Rasmi (Mengikut helaian ULASAN sekolah)
     const GRADING_SCALE = {
@@ -8600,6 +8784,8 @@
 ];
 
     // Keadaan Global Aplikasi & Cache Prestasi O(1)
+    let examSessions = [];
+    let activeExamId = '';
     let studentsData = [];
     let studentByMyKidMap = new Map();
     let perfCache = new Map();
@@ -8637,8 +8823,8 @@
         const drjKey = extractDarjah(stu.kelas);
         if (!classGroups.has(clsKey)) classGroups.set(clsKey, []);
         if (!darjahGroups.has(drjKey)) darjahGroups.set(drjKey, []);
-        classGroups.get(clsKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === KAFA_SUBJECTS.length });
-        darjahGroups.get(drjKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === KAFA_SUBJECTS.length });
+        classGroups.get(clsKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length) });
+        darjahGroups.get(drjKey).push({ mykid: stu.mykid, total: perf.totalMarks, isAllTH: perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length) });
       });
 
       const assignGroupRanks = (groupMap) => {
@@ -8682,34 +8868,317 @@
      * =========================================================================
      */
     window.addEventListener('DOMContentLoaded', () => {
+      loadSubjectsAndCalcFromStorage();
       loadSchoolInfoFromStorage();
       loadClassTeachersFromStorage();
       loadStudentsFromStorage();
       applySchoolInfoToUI();
       renderSchoolLogos();
       populateClassDropdowns();
+      renderManualSubjectInputs();
+      renderSubjectsEditor();
       updateRecordCountBadge();
       initBulkRows();
     });
 
+    function getActiveExamSession() {
+      return examSessions.find(ex => ex.id === activeExamId) || examSessions[0] || null;
+    }
+
+    function getActiveExamTitle() {
+      const ex = getActiveExamSession();
+      return ex ? ex.title : 'Peperiksaan Pertengahan Tahun 2026';
+    }
+
+    function populateExamSelectors() {
+      const parentSel = document.getElementById('parent-exam-select');
+      const teacherSel = document.getElementById('teacher-exam-select');
+      const active = getActiveExamSession();
+      const activeId = active ? active.id : '';
+
+      [parentSel, teacherSel].forEach(sel => {
+        if (!sel) return;
+        sel.innerHTML = '';
+        examSessions.forEach(ex => {
+          const opt = document.createElement('option');
+          opt.value = ex.id;
+          const cnt = Array.isArray(ex.students) ? ex.students.length : 0;
+          opt.textContent = `${ex.title} — ${cnt} Murid`;
+          if (ex.id === activeId) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      });
+
+      const delBtn = document.getElementById('btn-delete-exam');
+      if (delBtn) {
+        delBtn.disabled = examSessions.length <= 1;
+        delBtn.classList.toggle('opacity-50', examSessions.length <= 1);
+        delBtn.classList.toggle('cursor-not-allowed', examSessions.length <= 1);
+      }
+
+      const slipBanner = document.getElementById('slip-portal-title');
+      if (slipBanner && typeof schoolInfo !== 'undefined') {
+        slipBanner.textContent = `${schoolInfo.portalTitle} • ${getActiveExamTitle().toUpperCase()}`;
+      }
+
+      const parentBadge = document.getElementById('parent-exam-count-badge');
+      if (parentBadge && active) {
+        const cnt = Array.isArray(active.students) ? active.students.length : 0;
+        parentBadge.textContent = `Jumlah Murid: ${cnt}`;
+      }
+
+      renderExamSessionsCards();
+    }
+
+    function renderExamSessionsCards() {
+      const container = document.getElementById('exam-sessions-cards');
+      if (!container) return;
+      const active = getActiveExamSession();
+      const activeId = active ? active.id : '';
+
+      container.innerHTML = examSessions.map(ex => {
+        const stus = Array.isArray(ex.students) ? ex.students : [];
+        const totalCnt = stus.length;
+        const filledCnt = stus.filter(s => Array.isArray(s.marks) && s.marks.some(m => m !== 'TH' && m !== '' && m !== null && m !== undefined)).length;
+        const isAct = ex.id === activeId;
+        return `
+          <div class="p-2.5 rounded-xl border ${isAct ? 'border-royal-900 bg-royal-50/70 ring-1 ring-royal-900/20' : 'border-slate-200 bg-slate-50/70'} space-y-1.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-extrabold text-royal-900 text-xs truncate" title="${ex.title}">${ex.title}</p>
+                <p class="text-[11px] font-bold text-slate-600">Jumlah Murid: <span class="text-royal-950">${totalCnt}</span> • Ada Markah: <span class="text-emerald-700">${filledCnt}</span></p>
+              </div>
+              ${isAct
+                ? '<span class="px-2 py-0.5 rounded-full bg-royal-900 text-gold-400 text-[9.5px] font-extrabold shrink-0">AKTIF</span>'
+                : `<button type="button" onclick="switchActiveExam('${ex.id}')" class="px-2 py-0.5 rounded-lg bg-white border border-royal-300 hover:bg-royal-900 hover:text-white text-royal-900 text-[10px] font-extrabold shrink-0 transition">Pilih</button>`
+              }
+            </div>
+            <div class="flex flex-wrap items-center gap-1 pt-1 border-t border-slate-200/80">
+              <button type="button" onclick="openImportForExam('${ex.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-gold-50 text-royal-900 text-[10px] font-bold transition">
+                + Import Data
+              </button>
+              <button type="button" onclick="openManualForExam('${ex.id}')" class="px-2 py-1 rounded bg-white border border-slate-300 hover:bg-emerald-50 text-emerald-800 text-[10px] font-bold transition">
+                + Tambah Murid
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddNextExamFlow() {
+      toggleNewExamPanel(true);
+      const yrInp = document.getElementById('new-exam-year');
+      if (yrInp) yrInp.focus();
+    }
+
+    function openImportForExam(examId) {
+      if (examId !== activeExamId) switchActiveExam(examId);
+      switchTeacherTab('import');
+    }
+
+    function openManualForExam(examId) {
+      if (examId !== activeExamId) switchActiveExam(examId);
+      switchTeacherTab('manual');
+    }
+
+    function saveExamSessionsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examSessions));
+        localStorage.setItem(STORAGE_KEY_ACTIVE_EXAM, activeExamId);
+      } catch (e) {
+        console.warn('Gagal menyimpan sesi peperiksaan ke localStorage:', e);
+      }
+      populateExamSelectors();
+    }
+
     function loadStudentsFromStorage() {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY_STUDENTS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            studentsData = parsed;
+        const savedExams = localStorage.getItem(STORAGE_KEY_EXAMS);
+        if (savedExams) {
+          const parsedExams = JSON.parse(savedExams);
+          if (Array.isArray(parsedExams) && parsedExams.length > 0) {
+            examSessions = parsedExams;
+            const savedActiveId = localStorage.getItem(STORAGE_KEY_ACTIVE_EXAM);
+            const foundActive = examSessions.find(ex => ex.id === savedActiveId) || examSessions[0];
+            activeExamId = foundActive.id;
+            studentsData = Array.isArray(foundActive.students) ? foundActive.students : [];
             syncStudentsClassTeachers();
             sortStudentsData();
+            populateExamSelectors();
             return;
           }
         }
       } catch (e) {
-        console.warn('Gagal membaca localStorage, menggunakan data lalai:', e);
+        console.warn('Gagal membaca examSessions, cuba migrasi data lama:', e);
       }
-      studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+
+      // Migrasi daripada STORAGE_KEY_STUDENTS atau DEFAULT_STUDENTS
+      let initialStudents = null;
+      try {
+        const oldSaved = localStorage.getItem(STORAGE_KEY_STUDENTS);
+        if (oldSaved) {
+          const parsed = JSON.parse(oldSaved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            initialStudents = parsed;
+          }
+        }
+      } catch (e) {}
+
+      if (!initialStudents) {
+        initialStudents = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+      }
+
+      examSessions = [
+        {
+          id: 'exam_2026_pertengahan',
+          year: '2026',
+          examType: 'Peperiksaan Pertengahan Tahun',
+          title: 'Peperiksaan Pertengahan Tahun 2026',
+          createdAt: new Date().toISOString(),
+          students: initialStudents
+        }
+      ];
+      activeExamId = examSessions[0].id;
+      studentsData = examSessions[0].students;
       syncStudentsClassTeachers();
       saveStudentsToStorage();
+    }
+
+    function switchActiveExam(examId) {
+      const target = examSessions.find(ex => ex.id === examId);
+      if (!target) return;
+      // Pastikan perubahan exam semasa disimpan dahulu
+      const prev = getActiveExamSession();
+      if (prev) prev.students = studentsData;
+
+      activeExamId = target.id;
+      studentsData = Array.isArray(target.students) ? target.students : [];
+      syncStudentsClassTeachers();
+      sortStudentsData();
+      saveExamSessionsToStorage();
+      updateRecordCountBadge();
+      populateClassDropdowns();
+      if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+      if (typeof renderManageStudentList === 'function') renderManageStudentList();
+      if (currentSelectedStudent) {
+        const matchInNewExam = studentsData.find(s => s.mykid === currentSelectedStudent.mykid);
+        if (matchInNewExam) {
+          displayStudentSlip(matchInNewExam);
+        } else {
+          backToSearch();
+        }
+      }
+      showToast(`Rekod peperiksaan ditukar ke: ${target.title}`, 'info');
+    }
+
+    function toggleNewExamPanel(forceState) {
+      const panel = document.getElementById('new-exam-panel');
+      if (!panel) return;
+      const show = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !show);
+    }
+
+    function onNewExamTypeChange() {
+      const typeSel = document.getElementById('new-exam-type');
+      const wrap = document.getElementById('new-exam-custom-wrap');
+      if (!typeSel || !wrap) return;
+      wrap.classList.toggle('hidden', typeSel.value !== 'Lain-lain');
+    }
+
+    function handleCreateNewExamSession() {
+      const yr = (document.getElementById('new-exam-year')?.value || '2026').trim();
+      const typeVal = document.getElementById('new-exam-type')?.value || 'Peperiksaan Akhir Tahun';
+      const customName = (document.getElementById('new-exam-custom-name')?.value || '').trim();
+      const seedMode = document.getElementById('new-exam-seed')?.value || 'copy_roster';
+
+      const examType = (typeVal === 'Lain-lain') ? (customName || 'Peperiksaan Khas') : typeVal;
+      const title = `${examType} ${yr}`;
+
+      // Simpan exam semasa dahulu
+      const current = getActiveExamSession();
+      if (current) current.students = studentsData;
+
+      let newStudents = [];
+      if (seedMode === 'copy_roster') {
+        newStudents = studentsData.map((s, idx) => ({
+          id: `EX_${Date.now()}_${idx}`,
+          nama: s.nama,
+          mykid: s.mykid,
+          kelas: s.kelas,
+          guruKelas: s.guruKelas,
+          marks: subjectsConfig.map(() => 'TH')
+        }));
+      } else if (seedMode === 'copy_all') {
+        newStudents = JSON.parse(JSON.stringify(studentsData));
+      }
+
+      const newExam = {
+        id: `exam_${yr}_${Date.now()}`,
+        year: yr,
+        examType,
+        title,
+        createdAt: new Date().toISOString(),
+        students: newStudents
+      };
+
+      examSessions.push(newExam);
+      activeExamId = newExam.id;
+      studentsData = newExam.students;
+      sortStudentsData();
+      saveExamSessionsToStorage();
+      updateRecordCountBadge();
+      populateClassDropdowns();
+      if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+      if (typeof renderManageStudentList === 'function') renderManageStudentList();
+      toggleNewExamPanel(false);
+      showToast(`Rekod peperiksaan baharu "${title}" berjaya dicipta & disimpan (${newStudents.length} murid)! Rekod lama kekal selamat.`, 'success');
+    }
+
+    function manualSaveCurrentExam() {
+      saveStudentsToStorage();
+      showToast(`Rekod "${getActiveExamTitle()}" (${studentsData.length} murid) telah disimpan.`, 'success');
+    }
+
+    function deleteActiveExamSession() {
+      if (examSessions.length <= 1) {
+        showToast('Sekurang-kurangnya satu rekod peperiksaan mesti dikekalkan.', 'warning');
+        return;
+      }
+      const active = getActiveExamSession();
+      if (!active) return;
+      examSessions = examSessions.filter(ex => ex.id !== active.id);
+      activeExamId = examSessions[0].id;
+      studentsData = Array.isArray(examSessions[0].students) ? examSessions[0].students : [];
+      sortStudentsData();
+      saveExamSessionsToStorage();
+      updateRecordCountBadge();
+      populateClassDropdowns();
+      if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
+      if (typeof renderManageStudentList === 'function') renderManageStudentList();
+      showToast(`Rekod "${active.title}" telah dipadam. Kini aktif: ${examSessions[0].title}.`, 'info');
+    }
+
+    function exportAllExamsBackup() {
+      const current = getActiveExamSession();
+      if (current) current.students = studentsData;
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        schoolInfo,
+        subjectsConfig,
+        calcSettings,
+        examSessions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Sandaran_Rekod_Peperiksaan_KAFA_SKeSS_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast(`Berjaya mengeksport sandaran ${examSessions.length} rekod peperiksaan!`, 'success');
     }
 
     function loadClassTeachersFromStorage() {
@@ -8737,6 +9206,190 @@
           s.guruKelas = classTeachers[k];
         }
       });
+    }
+
+    function loadSubjectsAndCalcFromStorage() {
+      try {
+        const sSubj = localStorage.getItem(STORAGE_KEY_SUBJECTS);
+        if (sSubj) {
+          const parsed = JSON.parse(sSubj);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            subjectsConfig = parsed;
+          }
+        }
+      } catch (e) {}
+      try {
+        const sCalc = localStorage.getItem(STORAGE_KEY_CALC);
+        if (sCalc) {
+          calcSettings = { ...DEFAULT_CALC_SETTINGS, ...JSON.parse(sCalc) };
+        }
+      } catch (e) {}
+      syncKafaSubjectsList();
+      const y13El = document.getElementById('calc-mode-y13');
+      const y45El = document.getElementById('calc-mode-y45');
+      if (y13El) y13El.value = calcSettings.y13Mode || 'standard_100';
+      if (y45El) y45El.value = calcSettings.y45Mode || 'standard_100';
+    }
+
+    function saveSubjectsAndCalcToStorage() {
+      syncKafaSubjectsList();
+      try {
+        localStorage.setItem(STORAGE_KEY_SUBJECTS, JSON.stringify(subjectsConfig));
+        localStorage.setItem(STORAGE_KEY_CALC, JSON.stringify(calcSettings));
+      } catch (e) {}
+      rebuildPerformanceCache();
+      renderManualSubjectInputs();
+      initBulkRows();
+      renderSubjectsEditor();
+      if (document.getElementById('gpanel-dashboard') && !document.getElementById('gpanel-dashboard').classList.contains('hidden')) {
+        renderTeacherDashboard();
+      }
+      if (document.getElementById('gpanel-manage') && !document.getElementById('gpanel-manage').classList.contains('hidden')) {
+        renderManageStudentList();
+      }
+      if (currentSelectedStudent) {
+        displayStudentSlip(currentSelectedStudent);
+      }
+    }
+
+    function renderSubjectsEditor() {
+      const container = document.getElementById('subjects-editor-list');
+      if (!container) return;
+      const y13El = document.getElementById('calc-mode-y13');
+      const y45El = document.getElementById('calc-mode-y45');
+      if (y13El) y13El.value = calcSettings.y13Mode || 'standard_100';
+      if (y45El) y45El.value = calcSettings.y45Mode || 'standard_100';
+
+      container.innerHTML = subjectsConfig.map((subj, idx) => `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 items-center p-2 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="sm:col-span-4">
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Subjek #${idx + 1}</label>
+            <input type="text" data-subj-field="name" data-idx="${idx}" value="${subj.name.replace(/"/g, '&quot;')}" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg font-bold text-xs bg-white" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Kod</label>
+            <input type="text" data-subj-field="short" data-idx="${idx}" maxlength="6" value="${(subj.short || '').replace(/"/g, '&quot;')}" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg font-bold uppercase text-xs bg-white text-center" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[9px] font-bold text-slate-500 uppercase">Penuh T1–3</label>
+            <input type="number" data-subj-field="maxStd" data-idx="${idx}" min="1" max="200" value="${subj.maxStd || 100}" class="w-full px-2 py-1.5 border border-slate-300 rounded-lg font-bold text-xs bg-white text-center" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[9px] font-bold text-royal-900 uppercase">Penuh T4–5</label>
+            <input type="number" data-subj-field="maxY45" data-idx="${idx}" min="1" max="200" value="${subj.maxY45 || 100}" class="w-full px-2 py-1.5 border border-royal-300 rounded-lg font-bold text-xs bg-white text-center text-royal-900" />
+          </div>
+          <div class="sm:col-span-2 flex items-end justify-between sm:justify-end gap-1 pt-2 sm:pt-3">
+            <label class="inline-flex items-center gap-1 text-[10px] font-bold text-slate-700 cursor-pointer" title="Kira dalam Jumlah & Peratus">
+              <input type="checkbox" data-subj-field="includeInTotal" data-idx="${idx}" ${subj.includeInTotal !== false ? 'checked' : ''} class="rounded border-slate-300 text-royal-900" />
+              <span>Kira</span>
+            </label>
+            ${subjectsConfig.length > 1 ? `<button type="button" onclick="handleDeleteSubject(${idx})" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[10px]">Padam</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveCalcSettings() {
+      const y13 = document.getElementById('calc-mode-y13')?.value || 'standard_100';
+      const y45 = document.getElementById('calc-mode-y45')?.value || 'standard_100';
+      calcSettings = { y13Mode: y13, y45Mode: y45 };
+      saveSubjectsAndCalcToStorage();
+      showToast(
+        y45 === 'upkk_7_subjek'
+          ? 'Tetapan disimpan! Pengiraan 7 subjek (skala /80 & /70 → %) kini aktif untuk Tahun 4 & 5 sahaja.'
+          : 'Tetapan pengiraan markah berjaya disimpan!',
+        'success'
+      );
+    }
+
+    function handleSaveSubjectsConfig() {
+      const container = document.getElementById('subjects-editor-list');
+      if (!container) return;
+      const updated = subjectsConfig.map((subj, idx) => {
+        const name = (container.querySelector(`input[data-subj-field="name"][data-idx="${idx}"]`)?.value || subj.name).trim();
+        const short = (container.querySelector(`input[data-subj-field="short"][data-idx="${idx}"]`)?.value || subj.short || '').trim().toUpperCase();
+        const maxStd = Math.max(1, Number(container.querySelector(`input[data-subj-field="maxStd"][data-idx="${idx}"]`)?.value) || 100);
+        const maxY45 = Math.max(1, Number(container.querySelector(`input[data-subj-field="maxY45"][data-idx="${idx}"]`)?.value) || 100);
+        const incEl = container.querySelector(`input[data-subj-field="includeInTotal"][data-idx="${idx}"]`);
+        const includeInTotal = incEl ? incEl.checked : true;
+        return { ...subj, name: name || subj.name, short: short || name.slice(0, 3).toUpperCase(), maxStd, maxY45, includeInTotal };
+      });
+      subjectsConfig = updated;
+      saveSubjectsAndCalcToStorage();
+      showToast(`Senarai ${subjectsConfig.length} subjek berjaya dikemas kini!`, 'success');
+    }
+
+    function handleAddNewSubject() {
+      const nameEl = document.getElementById('new-subj-name');
+      const shortEl = document.getElementById('new-subj-short');
+      const maxStdEl = document.getElementById('new-subj-maxstd');
+      const maxY45El = document.getElementById('new-subj-maxy45');
+      const incEl = document.getElementById('new-subj-include');
+
+      const name = (nameEl?.value || '').trim();
+      if (!name) {
+        showToast('Sila masukkan nama subjek baharu.', 'warning');
+        return;
+      }
+      const short = ((shortEl?.value || '').trim() || name.slice(0, 4)).toUpperCase();
+      const maxStd = Math.max(1, Number(maxStdEl?.value) || 100);
+      const maxY45 = Math.max(1, Number(maxY45El?.value) || 100);
+      const includeInTotal = incEl ? incEl.checked : false;
+
+      subjectsConfig.push({
+        id: `subj_${Date.now()}`,
+        name,
+        short,
+        maxStd,
+        maxY45,
+        includeInTotal,
+        isCore: false
+      });
+
+      if (nameEl) nameEl.value = '';
+      if (shortEl) shortEl.value = '';
+      saveSubjectsAndCalcToStorage();
+      showToast(`Subjek "${name}" berjaya ditambah!`, 'success');
+    }
+
+    function handleDeleteSubject(idx) {
+      if (subjectsConfig.length <= 1) {
+        showToast('Sekurang-kurangnya satu subjek mesti dikekalkan.', 'warning');
+        return;
+      }
+      const removed = subjectsConfig.splice(idx, 1)[0];
+      saveSubjectsAndCalcToStorage();
+      showToast(`Subjek "${removed.name}" telah dipadam.`, 'info');
+    }
+
+    function resetSubjectsAndCalcSettings() {
+      subjectsConfig = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS_CONFIG));
+      calcSettings = { ...DEFAULT_CALC_SETTINGS };
+      saveSubjectsAndCalcToStorage();
+      showToast('Subjek & tetapan pengiraan dipulihkan ke 7 subjek asal.', 'info');
+    }
+
+    function renderManualSubjectInputs() {
+      const container = document.getElementById('manual-subjects-container');
+      if (!container) return;
+      const kelas = document.getElementById('m-kelas')?.value || '1 SYAFIE';
+      const isUpkk = isUpkk7ModeForClass(kelas);
+      const badge = document.getElementById('manual-calc-mode-badge');
+      if (badge) {
+        badge.textContent = isUpkk
+          ? 'Mod Thn 4–5: Skala Mentah 7 Subjek (/80 & /70 → %)'
+          : 'Mod: Standard (100)';
+      }
+      const prevValues = subjectsConfig.map((_, i) => document.getElementById(`m-s${i}`)?.value ?? '');
+      container.innerHTML = subjectsConfig.map((subj, idx) => {
+        const maxM = getSubjectMaxMarkForClass(subj, kelas);
+        return `
+          <div>
+            <label class="block font-bold text-slate-600 mb-0.5 truncate" title="${subj.name}">${idx + 1}. ${subj.name} <span class="text-royal-900">(/${maxM})</span></label>
+            <input type="text" id="m-s${idx}" required oninput="updateManualLivePreview()" value="${prevValues[idx] || ''}" placeholder="0-${maxM}" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-bold text-center uppercase bg-white" />
+          </div>
+        `;
+      }).join('');
     }
 
     function renderClassTeachersEditor() {
@@ -8851,11 +9504,18 @@
 
     function saveStudentsToStorage() {
       sortStudentsData();
+      const active = getActiveExamSession();
+      if (active) {
+        active.students = studentsData;
+      }
       try {
         localStorage.setItem(STORAGE_KEY_STUDENTS, JSON.stringify(studentsData));
+        localStorage.setItem(STORAGE_KEY_EXAMS, JSON.stringify(examSessions));
+        localStorage.setItem(STORAGE_KEY_ACTIVE_EXAM, activeExamId);
       } catch (e) {
         console.warn('Gagal menyimpan ke localStorage:', e);
       }
+      populateExamSelectors();
       updateRecordCountBadge();
       populateClassDropdowns();
       if (typeof renderTeacherDashboard === 'function') renderTeacherDashboard();
@@ -8877,6 +9537,20 @@
       if (slipSlot) slipSlot.innerHTML = slipImgTag;
       const previewSlot = document.getElementById('school-logo-preview');
       if (previewSlot) previewSlot.innerHTML = `<img src="${logoSrc}" alt="Pratonton Logo Sekolah" class="w-full h-full object-contain" />`;
+
+      let customPahangUrl = null;
+      try {
+        customPahangUrl = localStorage.getItem(STORAGE_KEY_PAHANG_LOGO);
+      } catch (e) {}
+      const pahangSrc = customPahangUrl || OFFICIAL_PAHANG_CREST_SRC;
+      const slipPahangSlot = document.getElementById('slip-pahang-slot');
+      if (slipPahangSlot) {
+        slipPahangSlot.innerHTML = `<img src="${pahangSrc}" alt="Jata Negeri Pahang" class="w-full h-full object-contain rounded-lg bg-white" onerror="resetCustomPahangLogo()" />`;
+      }
+      const pahangPreviewSlot = document.getElementById('pahang-logo-preview');
+      if (pahangPreviewSlot) {
+        pahangPreviewSlot.innerHTML = `<img src="${pahangSrc}" alt="Pratonton Jata Negeri Pahang" class="w-full h-full object-contain" />`;
+      }
     }
 
     function updateRecordCountBadge() {
@@ -8891,56 +9565,103 @@
      * 4. PENGIRAAN GRED, ULASAN JAWI & KEDUDUKAN KELAS / DARJAH
      * =========================================================================
      */
-    function evaluateSubjectMark(rawMark) {
-      if (rawMark === null || rawMark === undefined || String(rawMark).trim().toUpperCase() === 'TH' || String(rawMark).trim() === '') {
+    function getStudentYearNum(studentOrKelas) {
+      const k = typeof studentOrKelas === 'string' ? studentOrKelas : (studentOrKelas && studentOrKelas.kelas ? studentOrKelas.kelas : '');
+      const m = String(k).trim().match(/^(\d+)/);
+      return m ? Number(m[1]) : 0;
+    }
+
+    function isUpkk7ModeForClass(kelasStr) {
+      const yr = getStudentYearNum(kelasStr);
+      return calcSettings.y45Mode === 'upkk_7_subjek' && (yr === 4 || yr === 5);
+    }
+
+    function getSubjectMaxMarkForClass(subjCfg, kelasStr) {
+      const yr = getStudentYearNum(kelasStr);
+      if (yr === 4 || yr === 5) {
+        return isUpkk7ModeForClass(kelasStr) ? (Number(subjCfg.maxY45) || 100) : (Number(subjCfg.maxStd) || 100);
+      }
+      return Number(subjCfg.maxStd) || 100;
+    }
+
+    function evaluateSubjectMark(rawValue, maxMark = 100, scaleToPct = false) {
+      if (rawValue === null || rawValue === undefined || rawValue === '' || String(rawValue).trim().toUpperCase() === 'TH') {
         return {
           displayMark: 'TH',
           numeric: 0,
+          rawNumeric: 0,
+          maxMark,
           isAbsent: true,
           ...GRADING_SCALE.TH
         };
       }
 
-      const num = Math.max(0, Math.min(100, Number(rawMark)));
+      const num = Number(rawValue);
       if (Number.isNaN(num)) {
         return {
           displayMark: 'TH',
           numeric: 0,
+          rawNumeric: 0,
+          maxMark,
           isAbsent: true,
           ...GRADING_SCALE.TH
         };
       }
 
+      const effMax = Number(maxMark) > 0 ? Number(maxMark) : 100;
+      const pctScore = (scaleToPct && effMax !== 100)
+        ? Math.min(100, Math.round((num / effMax) * 100))
+        : Math.min(100, Math.round(num));
+
+      const displayMark = (scaleToPct && effMax !== 100)
+        ? `${num}/${effMax} (${pctScore}%)`
+        : `${num}`;
+
       let tier = GRADING_SCALE.D;
-      if (num >= 80) tier = GRADING_SCALE.A;
-      else if (num >= 60) tier = GRADING_SCALE.B;
-      else if (num >= 40) tier = GRADING_SCALE.C;
+      if (pctScore >= 80) tier = GRADING_SCALE.A;
+      else if (pctScore >= 60) tier = GRADING_SCALE.B;
+      else if (pctScore >= 40) tier = GRADING_SCALE.C;
 
       return {
-        displayMark: num,
-        numeric: num,
+        displayMark,
+        numeric: pctScore,
+        rawNumeric: num,
+        maxMark: effMax,
         isAbsent: false,
         ...tier
       };
     }
 
     function computeStudentPerformance(student) {
-      const evaluated = KAFA_SUBJECTS.map((subj, idx) => {
-        const markVal = student.marks[idx];
+      const yr = getStudentYearNum(student);
+      const isY45 = (yr === 4 || yr === 5);
+      const isUpkk7 = isY45 && calcSettings.y45Mode === 'upkk_7_subjek';
+      const scaleToPct = isUpkk7 || (!isY45 && calcSettings.y13Mode === 'custom_raw');
+
+      const evaluated = subjectsConfig.map((subj, idx) => {
+        const markVal = (student.marks && student.marks[idx] !== undefined) ? student.marks[idx] : 'TH';
+        const maxMark = isUpkk7 ? (Number(subj.maxY45) || 100) : (Number(subj.maxStd) || 100);
         return {
           bil: idx + 1,
-          subject: subj,
-          ...evaluateSubjectMark(markVal)
+          subject: subj.name,
+          short: subj.short || subj.name.slice(0, 3).toUpperCase(),
+          includeInTotal: subj.includeInTotal !== false,
+          ...evaluateSubjectMark(markVal, maxMark, scaleToPct)
         };
       });
 
-      const totalMarks = evaluated.reduce((sum, item) => sum + item.numeric, 0);
-      const maxMarks = KAFA_SUBJECTS.length * 100; // 700
-      const percentage = (totalMarks / maxMarks) * 100;
+      const includedItems = evaluated.filter(item => item.includeInTotal);
+      const activeList = includedItems.length > 0 ? includedItems : evaluated;
+
+      const totalMarks = activeList.reduce((sum, item) => sum + item.numeric, 0);
+      const maxMarks = activeList.length * 100;
+      const rawTotalMarks = activeList.reduce((sum, item) => sum + item.rawNumeric, 0);
+      const rawMaxMarks = activeList.reduce((sum, item) => sum + item.maxMark, 0);
+      const percentage = maxMarks > 0 ? (totalMarks / maxMarks) * 100 : 0;
 
       // Kira bilangan setiap gred (A, B, C, D, TH)
       const gradeCounts = { A: 0, B: 0, C: 0, D: 0, TH: 0 };
-      evaluated.forEach(item => {
+      activeList.forEach(item => {
         if (gradeCounts[item.grade] !== undefined) {
           gradeCounts[item.grade]++;
         }
@@ -8956,7 +9677,7 @@
 
       // Tentukan tahap keseluruhan & ulasan Jawi/Rumi automatik
       let overallTier = GRADING_SCALE.D;
-      if (gradeCounts.TH === KAFA_SUBJECTS.length) {
+      if (gradeCounts.TH === activeList.length) {
         overallTier = GRADING_SCALE.TH;
       } else if (percentage >= 80) {
         overallTier = GRADING_SCALE.A;
@@ -8970,8 +9691,12 @@
 
       return {
         evaluated,
+        includedCount: activeList.length,
+        isUpkk7Mode: isUpkk7,
         totalMarks,
         maxMarks,
+        rawTotalMarks,
+        rawMaxMarks,
         percentage,
         gradeCounts,
         gradeSummaryStr,
@@ -9147,7 +9872,7 @@
       if (metaGuruEl) metaGuruEl.textContent = student.guruKelas || 'GURU KELAS KAFA';
       const statusEl = document.getElementById('slip-status-keputusan');
       if (statusEl) {
-        const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+        const isTH = perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length);
         const isLulus = !isTH && perf.percentage >= 40;
         statusEl.textContent = isTH ? 'TIDAK HADIR' : (isLulus ? 'LULUS' : 'BELUM LULUS');
         statusEl.className = isTH
@@ -9178,7 +9903,7 @@
       });
 
       // Ringkasan prestasi
-      document.getElementById('slip-total').textContent = `${perf.totalMarks} / ${perf.maxMarks}`;
+      document.getElementById('slip-total').textContent = perf.isUpkk7Mode ? `${perf.totalMarks} / ${perf.maxMarks} (Asal: ${perf.rawTotalMarks}/${perf.rawMaxMarks})` : `${perf.totalMarks} / ${perf.maxMarks}`;
       document.getElementById('slip-percent').textContent = `${perf.percentage.toFixed(2)}%`;
       document.getElementById('slip-grade-count').textContent = perf.gradeSummaryStr;
       document.getElementById('slip-rank-class').textContent = ranks.classRank;
@@ -9352,15 +10077,15 @@
       setTxt('hero-school-jawi', schoolInfo.schoolJawi);
       setTxt('hero-school-name', schoolInfo.schoolName);
       setTxt('hero-school-address', schoolInfo.address);
-      setTxt('hero-kod-jakim', `KOD KAFA JAKIM: ${schoolInfo.kodJakim}`);
-      setTxt('hero-kod-pusat', `KOD PUSAT: ${schoolInfo.kodPusat}`);
+      setTxt('hero-kod-jakim', `KOD SEKOLAH: ${schoolInfo.kodJakim}`);
+      setTxt('hero-kod-pusat', `KOD PUSAT UPKK: ${schoolInfo.kodPusat}`);
       setTxt('hero-portal-title', schoolInfo.portalTitle);
       setTxt('modal-school-subtitle', schoolInfo.schoolName);
 
       setTxt('slip-school-jawi', schoolInfo.schoolJawi);
       setTxt('slip-school-name', schoolInfo.schoolName);
-      setTxt('slip-school-sub', `${schoolInfo.address} • JAKIM: ${schoolInfo.kodJakim} • PUSAT: ${schoolInfo.kodPusat}`);
-      setTxt('slip-portal-title', `${schoolInfo.portalTitle} (2026)`);
+      setTxt('slip-school-sub', `${schoolInfo.address} • KOD SEKOLAH: ${schoolInfo.kodJakim} • KOD PUSAT UPKK: ${schoolInfo.kodPusat}`);
+      setTxt('slip-portal-title', `${schoolInfo.portalTitle} • ${getActiveExamTitle().toUpperCase()}`);
       setTxt('slip-sign-ketua', schoolInfo.ketuaGuru);
       setTxt('slip-footer-ketua', schoolInfo.ketuaGuru);
 
@@ -9468,7 +10193,7 @@
 
       const scoredList = filtered.map(stu => {
         const p = computeStudentPerformance(stu);
-        if (p.gradeCounts.TH === KAFA_SUBJECTS.length) {
+        if (p.gradeCounts.TH === (p.includedCount || KAFA_SUBJECTS.length)) {
           thCnt++;
         } else {
           activeCnt++;
@@ -9500,7 +10225,7 @@
       setTxt('dash-kpi-pass-pct', `${passRate}%`);
       setTxt('dash-kpi-pass-cnt', `${passCnt} / ${totalStu} lulus`);
       setTxt('dash-kpi-avg-pct', `${avgPct}%`);
-      setTxt('dash-kpi-avg-score', `${avgTotal} / 700 purata`);
+      setTxt('dash-kpi-avg-score', `${avgTotal} purata markah`);
       setTxt('dash-kpi-cemerlang', cemerlangCnt);
       setTxt('dash-kpi-fail-th', `${failCnt} belum lulus • ${thCnt} TH`);
 
@@ -9529,7 +10254,7 @@
       const topEl = document.getElementById('dash-top-students');
       if (topEl) {
         const top5 = [...scoredList]
-          .filter(x => x.perf.gradeCounts.TH < KAFA_SUBJECTS.length)
+          .filter(x => x.perf.gradeCounts.TH < (x.perf.includedCount || KAFA_SUBJECTS.length))
           .sort((a, b) => b.perf.totalMarks - a.perf.totalMarks)
           .slice(0, 5);
         topEl.innerHTML = top5.length === 0
@@ -9541,7 +10266,7 @@
                   <span class="inline-block px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 text-[10px] font-extrabold">#${idx + 1}</span>
                   <span class="font-bold text-slate-900 truncate">${item.stu.nama}</span>
                 </div>
-                <span class="text-[10.5px] text-slate-500">${item.stu.kelas} • ${item.perf.totalMarks}/700 (${item.perf.percentage.toFixed(1)}%) • ${item.perf.gradeSummaryStr}</span>
+                <span class="text-[10.5px] text-slate-500">${item.stu.kelas} • ${item.perf.totalMarks}/${item.perf.maxMarks} (${item.perf.percentage.toFixed(1)}%) • ${item.perf.gradeSummaryStr}</span>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" onclick="previewFromManage('${item.stu.mykid}')" class="px-2.5 py-1 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-[11px]">
@@ -9565,7 +10290,7 @@
             const cList = scoredList.filter(x => (x.stu.kelas || '').toUpperCase() === c);
             let cPass = 0, cSum = 0, cAct = 0, cMax = 0;
             cList.forEach(x => {
-              if (x.perf.gradeCounts.TH < KAFA_SUBJECTS.length) {
+              if (x.perf.gradeCounts.TH < (x.perf.includedCount || KAFA_SUBJECTS.length)) {
                 cAct++;
                 cSum += x.perf.percentage;
                 if (x.perf.totalMarks > cMax) cMax = x.perf.totalMarks;
@@ -9651,7 +10376,7 @@
         const cList = scored.filter(x => (x.stu.kelas || '').toUpperCase() === c);
         let cPass = 0, cFail = 0, cSum = 0, cAct = 0;
         cList.forEach(x => {
-          if (x.perf.gradeCounts.TH === KAFA_SUBJECTS.length) {
+          if (x.perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length)) {
             cFail++;
           } else {
             cAct++;
@@ -9691,7 +10416,7 @@
         const cList = scored.filter(x => (x.stu.kelas || '').toUpperCase() === c);
         let cPass = 0, cFail = 0, cSum = 0, cAct = 0;
         cList.forEach(x => {
-          if (x.perf.gradeCounts.TH === KAFA_SUBJECTS.length) {
+          if (x.perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length)) {
             cFail++;
           } else {
             cAct++;
@@ -9723,7 +10448,7 @@
               <p class="text-xs font-semibold text-slate-600">LAPORAN PAPAN PEMUKA PRESTASI PEPERIKSAAN • ${scopeLabel}</p>
             </div>
             <div class="text-right text-[11px] text-slate-500">
-              <p>Kod JAKIM: ${schoolInfo.kodJakim} • Kod Pusat: ${schoolInfo.kodPusat}</p>
+              <p>KOD SEKOLAH: ${schoolInfo.kodJakim} • KOD PUSAT UPKK: ${schoolInfo.kodPusat}</p>
               <p>Tarikh Cetak: ${nowStr}</p>
             </div>
           </div>
@@ -10048,19 +10773,21 @@
     }
 
     function updateManualLivePreview() {
+      const kelas = document.getElementById('m-kelas')?.value || '1 SYAFIE';
       const marks = [];
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < subjectsConfig.length; i++) {
         const el = document.getElementById(`m-s${i}`);
+        const maxM = getSubjectMaxMarkForClass(subjectsConfig[i], kelas);
         const raw = (el ? el.value : '').trim().toUpperCase();
         if (raw === '' || raw === 'TH') {
           marks.push('TH');
         } else {
           const num = Number(raw);
-          marks.push(Number.isNaN(num) ? 'TH' : Math.max(0, Math.min(100, Math.round(num))));
+          marks.push(Number.isNaN(num) ? 'TH' : Math.max(0, Math.min(maxM, Math.round(num))));
         }
       }
-      const perf = computeStudentPerformance({ marks });
-      const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+      const perf = computeStudentPerformance({ kelas, marks });
+      const isTH = perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length);
       const isLulus = !isTH && perf.percentage >= 40;
 
       const totEl = document.getElementById('mlp-total');
@@ -10115,7 +10842,7 @@
     function addBulkRows(count) {
       const container = document.getElementById('bulk-rows-container');
       if (!container) return;
-      const shortSubjects = ['Al-Quran', 'Akidah', 'Ibadah', 'Sirah', 'Adab', 'Jawi', 'B. Arab'];
+      const bulkKelas = document.getElementById('b-kelas')?.value || '1 SYAFIE';
 
       for (let c = 0; c < count; c++) {
         bulkRowCounter++;
@@ -10124,18 +10851,22 @@
         card.id = `bulk-row-${rid}`;
         card.className = 'bulk-row-card p-3 rounded-xl border border-slate-300 bg-white space-y-2 shadow-sm';
 
-        const subjectInputs = shortSubjects.map((lbl, idx) => `
-          <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5 truncate">${lbl}</label>
-            <input type="text" data-mark="${idx}" oninput="updateBulkRowPreview(${rid})" placeholder="0-100" class="w-full px-1.5 py-1.5 border border-slate-300 rounded-lg font-bold text-center uppercase text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
-          </div>
-        `).join('');
+        const subjectInputs = subjectsConfig.map((subj, idx) => {
+          const maxM = getSubjectMaxMarkForClass(subj, bulkKelas);
+          const lbl = subj.short || subj.name;
+          return `
+            <div>
+              <label class="block text-[10px] font-bold text-slate-500 mb-0.5 truncate" title="${subj.name}">${lbl} (/${maxM})</label>
+              <input type="text" data-mark="${idx}" oninput="updateBulkRowPreview(${rid})" placeholder="0-${maxM}" class="w-full px-1.5 py-1.5 border border-slate-300 rounded-lg font-bold text-center uppercase text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
+            </div>
+          `;
+        }).join('');
 
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] font-extrabold text-royal-900">Murid #${rid}</span>
             <div class="flex items-center gap-2">
-              <span id="bulk-preview-${rid}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0/700 • 0.0%</span>
+              <span id="bulk-preview-${rid}" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0 • 0.0%</span>
               <button type="button" onclick="removeBulkRow(${rid})" class="text-[11px] font-bold text-rose-600 hover:text-rose-800 px-1.5 py-0.5 rounded bg-rose-50">
                 Buang
               </button>
@@ -10145,7 +10876,7 @@
             <input type="text" data-field="nama" placeholder="Nama Penuh Murid" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg uppercase font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
             <input type="text" data-field="mykid" inputmode="numeric" oninput="sanitizeMyKidInput(this)" placeholder="No. MyKid / KP (cth: 160512065432)" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
           </div>
-          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5">
+          <div class="grid grid-cols-3 sm:grid-cols-7 gap-1.5">
             ${subjectInputs}
           </div>
         `;
@@ -10173,23 +10904,25 @@
       const card = document.getElementById(`bulk-row-${rid}`);
       const badge = document.getElementById(`bulk-preview-${rid}`);
       if (!card || !badge) return;
+      const kelas = document.getElementById('b-kelas')?.value || '1 SYAFIE';
 
       const marks = [];
-      for (let i = 0; i < 7; i++) {
+      for (let i = 0; i < subjectsConfig.length; i++) {
         const inp = card.querySelector(`input[data-mark="${i}"]`);
+        const maxM = getSubjectMaxMarkForClass(subjectsConfig[i], kelas);
         const raw = (inp ? inp.value : '').trim().toUpperCase();
         if (raw === '' || raw === 'TH') {
           marks.push('TH');
         } else {
           const num = Number(raw);
-          marks.push(Number.isNaN(num) ? 'TH' : Math.max(0, Math.min(100, Math.round(num))));
+          marks.push(Number.isNaN(num) ? 'TH' : Math.max(0, Math.min(maxM, Math.round(num))));
         }
       }
-      const perf = computeStudentPerformance({ marks });
-      const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+      const perf = computeStudentPerformance({ kelas, marks });
+      const isTH = perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length);
       const isLulus = !isTH && perf.percentage >= 40;
       const statusTxt = isTH ? 'TH' : (isLulus ? 'LULUS' : 'BELUM LULUS');
-      badge.textContent = `${perf.totalMarks}/700 • ${perf.percentage.toFixed(1)}% • ${statusTxt}`;
+      badge.textContent = `${perf.totalMarks}/${perf.maxMarks} • ${perf.percentage.toFixed(1)}% • ${statusTxt}`;
       badge.className = isTH
         ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600'
         : (isLulus ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800' : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-100 text-rose-800');
@@ -10218,14 +10951,15 @@
         }
 
         const marks = [];
-        for (let i = 0; i < 7; i++) {
+        for (let i = 0; i < subjectsConfig.length; i++) {
+          const maxM = getSubjectMaxMarkForClass(subjectsConfig[i], kelas);
           const raw = (card.querySelector(`input[data-mark="${i}"]`)?.value || '').trim().toUpperCase();
           if (raw === '' || raw === 'TH') {
             marks.push('TH');
           } else {
             const num = Number(raw);
-            if (Number.isNaN(num) || num < 0 || num > 100) {
-              errorMsg = `Baris #${idx + 1} (${nama}): Markah subjek ke-${i + 1} mestilah 0–100 atau TH.`;
+            if (Number.isNaN(num) || num < 0 || num > maxM) {
+              errorMsg = `Baris #${idx + 1} (${nama}): Markah ${subjectsConfig[i].name} mestilah 0–${maxM} atau TH.`;
               return;
             }
             marks.push(Math.round(num));
@@ -10276,7 +11010,8 @@
       document.getElementById('m-mykid').value = stu.mykid || '';
       document.getElementById('m-kelas').value = stu.kelas || '1 SYAFIE';
       document.getElementById('m-guru').value = stu.guruKelas || '';
-      for (let i = 0; i < 7; i++) {
+      renderManualSubjectInputs();
+      for (let i = 0; i < subjectsConfig.length; i++) {
         const inp = document.getElementById(`m-s${i}`);
         if (inp) inp.value = (stu.marks && stu.marks[i] !== undefined) ? stu.marks[i] : 'TH';
       }
@@ -10297,14 +11032,16 @@
       }
 
       const marks = [];
-      for (let i = 0; i < 7; i++) {
-        const raw = document.getElementById(`m-s${i}`).value.trim().toUpperCase();
-        if (raw === 'TH') {
+      for (let i = 0; i < subjectsConfig.length; i++) {
+        const maxM = getSubjectMaxMarkForClass(subjectsConfig[i], kelas);
+        const inp = document.getElementById(`m-s${i}`);
+        const raw = (inp ? inp.value : '').trim().toUpperCase();
+        if (raw === '' || raw === 'TH') {
           marks.push('TH');
         } else {
           const num = Number(raw);
-          if (Number.isNaN(num) || num < 0 || num > 100) {
-            showToast(`Markah subjek ke-${i + 1} mestilah antara 0–100 atau TH.`, 'error');
+          if (Number.isNaN(num) || num < 0 || num > maxM) {
+            showToast(`Markah ${subjectsConfig[i].name} mestilah antara 0–${maxM} atau TH.`, 'error');
             return;
           }
           marks.push(Math.round(num));
@@ -10374,7 +11111,7 @@
       let passCnt = 0, failCnt = 0, sumPct = 0, activeCnt = 0;
       classBase.forEach(s => {
         const p = computeStudentPerformance(s);
-        if (p.gradeCounts.TH === KAFA_SUBJECTS.length) {
+        if (p.gradeCounts.TH === (p.includedCount || KAFA_SUBJECTS.length)) {
           failCnt++;
         } else {
           activeCnt++;
@@ -10402,7 +11139,7 @@
       container.innerHTML = list.map(stu => {
         const perf = perfCache.get(stu.mykid) || computeStudentPerformance(stu);
         const ranks = rankCache.get(stu.mykid) || computeRankings(stu);
-        const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+        const isTH = perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length);
         const statusTxt = isTH ? 'TH' : (perf.percentage >= 40 ? 'LULUS' : 'BELUM LULUS');
         const statusCls = isTH ? 'bg-slate-100 text-slate-700' : (perf.percentage >= 40 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800');
 
@@ -10483,7 +11220,7 @@
     function buildOfficialSlipCardHtml(student) {
       const perf = computeStudentPerformance(student);
       const ranks = computeRankings(student);
-      const isTH = perf.gradeCounts.TH === KAFA_SUBJECTS.length;
+      const isTH = perf.gradeCounts.TH === (perf.includedCount || KAFA_SUBJECTS.length);
       const isLulus = !isTH && perf.percentage >= 40;
       const statusText = isTH ? 'TIDAK HADIR' : (isLulus ? 'LULUS' : 'BELUM LULUS');
       const statusClass = isTH ? 'text-slate-600' : (isLulus ? 'text-emerald-700' : 'text-rose-700');
@@ -10493,6 +11230,9 @@
       let customLogoUrl = null;
       try { customLogoUrl = localStorage.getItem(STORAGE_KEY_LOGO); } catch (e) {}
       const logoSrc = customLogoUrl || OFFICIAL_SCHOOL_LOGO_SRC;
+      let customPahangUrl = null;
+      try { customPahangUrl = localStorage.getItem(STORAGE_KEY_PAHANG_LOGO); } catch (e) {}
+      const pahangLogoSrc = customPahangUrl || OFFICIAL_PAHANG_CREST_SRC;
       const nowStr = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
       const guruName = student.guruKelas || getClassTeacher(student.kelas);
       const ulasanJawi = student.customUlasanJawi || perf.overallTier.ulasanJawi;
@@ -10513,20 +11253,18 @@
       return `
         <div class="bulk-slip-page w-full max-w-2xl bg-white islamic-watermark border-2 border-royal-900 rounded-xl shadow-lg p-2.5 sm:p-5 mx-auto">
           <div class="border border-gold-500/70 p-2.5 sm:p-3 rounded-lg">
-            <div class="flex items-center justify-between gap-2 pb-1.5 border-b-2 border-royal-900">
-              <div class="slip-crest-box w-12 h-14 shrink-0">
+            <div class="flex items-center justify-between gap-2 sm:gap-3 pb-2 border-b-2 border-royal-900">
+              <div class="slip-crest-box w-12 h-14 sm:w-15 sm:h-15 shrink-0 flex items-center justify-center">
                 <img src="${logoSrc}" alt="Logo Sekolah" class="w-full h-full object-contain rounded-lg bg-white" />
               </div>
-              <div class="flex-1 text-center min-w-0">
-                <p class="slip-jawi-title font-jawi text-base font-bold text-royal-900 leading-tight" dir="rtl" lang="ms-Arab">${schoolInfo.schoolJawi}</p>
-                <h2 class="slip-header-title text-xs sm:text-sm font-extrabold text-royal-900 uppercase leading-tight">${schoolInfo.schoolName}</h2>
-                <p class="slip-sub-text text-[9px] font-bold text-slate-600 uppercase leading-tight">${schoolInfo.address} • JAKIM: ${schoolInfo.kodJakim} • PUSAT: ${schoolInfo.kodPusat}</p>
-                <div class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded text-[9px] font-extrabold tracking-wide">${schoolInfo.portalTitle} (2026)</div>
+              <div class="flex-1 text-center min-w-0 flex flex-col items-center justify-center">
+                <p class="slip-jawi-title font-jawi text-[13px] sm:text-[15px] font-bold text-royal-900 leading-tight" dir="rtl" lang="ms-Arab">${schoolInfo.schoolJawi}</p>
+                <h2 class="slip-header-title text-[10.5px] sm:text-[12.5px] font-extrabold text-royal-900 uppercase leading-tight mt-0.5">${schoolInfo.schoolName}</h2>
+                <p class="slip-sub-text text-[7.5px] sm:text-[9px] font-bold text-slate-600 uppercase leading-snug mt-0.5">${schoolInfo.address} • KOD SEKOLAH: ${schoolInfo.kodJakim} • KOD PUSAT UPKK: ${schoolInfo.kodPusat}</p>
+                <div class="slip-banner-pill mt-1 inline-block bg-royal-900 text-gold-400 px-2.5 py-0.5 rounded-md text-[7.5px] sm:text-[9px] font-extrabold tracking-wide leading-tight">${schoolInfo.portalTitle} • ${getActiveExamTitle().toUpperCase()}</div>
               </div>
-              <div class="flex flex-col items-center justify-center w-11 h-13 rounded-lg border border-royal-900/20 bg-royal-50/70 p-1 text-center shrink-0">
-                <span class="text-[8px] font-extrabold text-royal-900 leading-tight">KAFA</span>
-                <span class="text-[10px] font-black text-gold-600">2026</span>
-                <span class="text-[7px] font-bold text-slate-600 leading-tight">SKeSS</span>
+              <div class="slip-crest-box w-12 h-14 sm:w-15 sm:h-15 shrink-0 flex items-center justify-center">
+                <img src="${pahangLogoSrc}" alt="Jata Negeri Pahang" class="w-full h-full object-contain rounded-lg bg-white" />
               </div>
             </div>
 
@@ -10639,7 +11377,7 @@
             </div>
 
             <div class="slip-footer-note mt-2 pt-1 border-t border-slate-200 flex items-center justify-between text-[8.5px] text-slate-500">
-              <span>${schoolInfo.portalTitle} • KOD JAKIM: ${schoolInfo.kodJakim}</span>
+              <span>${schoolInfo.portalTitle} • KOD SEKOLAH: ${schoolInfo.kodJakim}</span>
               <span>Tarikh Cetak: ${nowStr}</span>
             </div>
           </div>
@@ -10760,7 +11498,7 @@
         let passCnt = 0, failCnt = 0, sumPct = 0, activeCnt = 0;
         clsStudents.forEach(s => {
           const p = computeStudentPerformance(s);
-          if (p.gradeCounts.TH === KAFA_SUBJECTS.length) {
+          if (p.gradeCounts.TH === (p.includedCount || KAFA_SUBJECTS.length)) {
             failCnt++;
           } else {
             activeCnt++;
@@ -10776,7 +11514,7 @@
         const rowsHtml = clsStudents.map((stu, idx) => {
           const p = computeStudentPerformance(stu);
           const r = computeRankings(stu);
-          const isTH = p.gradeCounts.TH === KAFA_SUBJECTS.length;
+          const isTH = p.gradeCounts.TH === (p.includedCount || KAFA_SUBJECTS.length);
           const stTxt = isTH ? 'TH' : (p.percentage >= 40 ? 'LULUS' : 'BELUM LULUS');
           const subjCells = p.evaluated.map(ev => `<td class="border border-slate-300 px-1 py-1 text-center">${ev.displayMark}<span class="text-[9px] text-slate-500 ml-0.5">${ev.grade}</span></td>`).join('');
           return `
@@ -10800,7 +11538,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2 border-b-2 border-royal-900">
               <div>
                 <h4 class="text-sm font-extrabold text-royal-900 uppercase">${schoolInfo.schoolName} — ${cls}</h4>
-                <p class="text-[11px] text-slate-600 font-semibold">Guru Kelas: ${guruName} • Kod JAKIM: ${schoolInfo.kodJakim} • Kod Pusat: ${schoolInfo.kodPusat}</p>
+                <p class="text-[11px] text-slate-600 font-semibold">Guru Kelas: ${guruName} • KOD SEKOLAH: ${schoolInfo.kodJakim} • KOD PUSAT UPKK: ${schoolInfo.kodPusat}</p>
               </div>
               <div class="text-[11px] font-bold text-royal-900 bg-royal-50 px-2.5 py-1 rounded-lg border border-royal-200">
                 Murid: ${clsStudents.length} | Lulus: ${passCnt} (${passPct}%) | Belum Lulus/TH: ${failCnt} | Purata: ${avgPct}%
@@ -10813,13 +11551,7 @@
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">BIL</th>
                     <th class="border border-royal-800 px-2 py-1.5 text-left">NAMA MURID</th>
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">NO. MYKID</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">QUR</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">AQI</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">IBA</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">SIR</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">ADA</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">JAW</th>
-                    <th class="border border-royal-800 px-1 py-1.5 text-center">BAR</th>
+                    ${subjectsConfig.map(s => `<th class="border border-royal-800 px-1 py-1.5 text-center">${s.short || s.name.slice(0, 3).toUpperCase()}</th>`).join('')}
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">JUM</th>
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">%</th>
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">GRED</th>
@@ -10904,6 +11636,30 @@
       showToast('Logo vektor rasmi sekolah dipulihkan.', 'success');
     }
 
+    function handleCustomPahangLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          localStorage.setItem(STORAGE_KEY_PAHANG_LOGO, evt.target.result);
+          renderSchoolLogos();
+          showToast('Jata Negeri Pahang berjaya dikemas kini.', 'success');
+        } catch (err) {
+          showToast('Saiz imej terlalu besar untuk disimpan dalam pelayar.', 'error');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCustomPahangLogo() {
+      try {
+        localStorage.removeItem(STORAGE_KEY_PAHANG_LOGO);
+      } catch (e) {}
+      renderSchoolLogos();
+      showToast('Jata Negeri Pahang asal dipulihkan.', 'success');
+    }
+
     /**
      * =========================================================================
      * 8. SISTEM NOTIFIKASI TOAST (TANPA ALERT())
@@ -10935,7 +11691,7 @@
 
     // Segerak automatik antara tab pelayar apabila data dikemas kini
     window.addEventListener('storage', (evt) => {
-      if (evt.key === STORAGE_KEY_STUDENTS) {
+      if (evt.key === STORAGE_KEY_STUDENTS || evt.key === STORAGE_KEY_EXAMS || evt.key === STORAGE_KEY_ACTIVE_EXAM) {
         loadStudentsFromStorage();
         populateClassDropdowns();
         updateRecordCountBadge();
@@ -10944,7 +11700,7 @@
       } else if (evt.key === STORAGE_KEY_SCHOOL) {
         loadSchoolInfoFromStorage();
         applySchoolInfoToUI();
-      } else if (evt.key === STORAGE_KEY_LOGO) {
+      } else if (evt.key === STORAGE_KEY_LOGO || evt.key === STORAGE_KEY_PAHANG_LOGO) {
         renderSchoolLogos();
       } else if (evt.key === STORAGE_KEY_CLASS_TEACHERS) {
         loadClassTeachersFromStorage();

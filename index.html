@@ -217,7 +217,14 @@
         break-before: page;
       }
 
-      /* Mod Cetakan Slip Pelajar Pukal (1 Slip = 1 Halaman A5) */
+      /* Mod Cetakan Slip Pelajar Pukal (A5 Potret / A4 Potret / A4 Lanskap 2 Slip) */
+      html.printing-bulk-html,
+      html.printing-bulk-html body,
+      body.printing-bulk-slips {
+        width: auto !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
       body.printing-bulk-slips #app-main,
       body.printing-bulk-slips #slip-section,
       body.printing-bulk-slips #teacher-modal,
@@ -228,6 +235,8 @@
         display: block !important;
         position: static !important;
         width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
         padding: 0 !important;
         margin: 0 !important;
         background: #FFFFFF !important;
@@ -236,7 +245,7 @@
         width: 100% !important;
         max-width: 100% !important;
         margin: 0 !important;
-        padding: 3mm 3.5mm !important;
+        padding: var(--bulk-slip-pad, 3mm 3.5mm) !important;
         box-shadow: none !important;
         border: 1.2pt solid #0B2C6B !important;
         border-radius: 0 !important;
@@ -244,10 +253,31 @@
         break-inside: avoid !important;
         page-break-after: always !important;
         break-after: page !important;
+        zoom: var(--bulk-slip-zoom, 1);
       }
       body.printing-bulk-slips .bulk-slip-page:last-child {
         page-break-after: auto !important;
         break-after: auto !important;
+      }
+      body.printing-bulk-slips .bulk-slip-sheet-2up {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: var(--bulk-2up-gap, 4mm) !important;
+        align-items: start !important;
+        width: 100% !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.printing-bulk-slips .bulk-slip-sheet-2up:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      body.printing-bulk-slips .bulk-slip-sheet-2up .bulk-slip-page {
+        page-break-after: auto !important;
+        break-after: auto !important;
+        padding: var(--bulk-slip-pad, 2.2mm 2.5mm) !important;
       }
     }
   </style>
@@ -694,7 +724,7 @@
   </footer>
 
   <!-- PAPARAN PENUH SKRIN PANEL GURU / IMPORT DATA (TIADA SERET KIRI KANAN) -->
-  <div id="teacher-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-100 flex flex-col overflow-x-hidden">
+  <div id="teacher-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-100 flex flex-col overflow-x-hidden" style="height: 100dvh; max-height: 100dvh;">
     <div class="bg-white w-full h-full flex flex-col overflow-hidden">
       <!-- Kepala Panel (Tetap di atas, penuh lebar) -->
       <div class="shrink-0 bg-royal-900 text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-2 border-b-2 border-gold-500">
@@ -868,7 +898,7 @@
         </div>
 
         <!-- Kawasan Kandungan Penuh Skrin (Tatalan Menegak Sahaja, Tiada Seret Kiri/Kanan) -->
-        <div id="teacher-scroll-body" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-slate-50/60 p-3 sm:p-6" style="-webkit-overflow-scrolling: touch;">
+        <div id="teacher-scroll-body" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain bg-slate-50/60 p-3 sm:p-6" style="-webkit-overflow-scrolling: touch; touch-action: pan-y;">
           <div class="max-w-6xl mx-auto w-full space-y-4">
 
           <!-- Sub-tab 0: Papan Pemuka Data Markah & Analisis Peperiksaan -->
@@ -1498,7 +1528,7 @@
   </div>
 
   <!-- PAPARAN LAPORAN CETAKAN MENGIKUT KELAS / DATA KESELURUHAN (A4) -->
-  <div id="print-class-report" class="hidden fixed inset-0 z-[60] bg-slate-100 overflow-y-auto overflow-x-hidden p-2.5 sm:p-6">
+  <div id="print-class-report" class="hidden fixed inset-0 z-[60] bg-slate-100 overflow-y-auto overflow-x-hidden p-2.5 sm:p-6" style="height: 100dvh; -webkit-overflow-scrolling: touch; touch-action: pan-y;">
     <div class="no-print max-w-6xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex flex-wrap items-center justify-between gap-2">
       <div>
         <h3 id="report-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Laporan Keputusan Peperiksaan KAFA</h3>
@@ -1518,24 +1548,127 @@
     </div>
   </div>
 
-  <!-- PAPARAN CETAKAN SLIP PELAJAR PUKAL / INDIVIDU (A5) -->
-  <div id="print-bulk-slips" class="hidden fixed inset-0 z-[65] bg-slate-200 overflow-y-auto overflow-x-hidden p-2.5 sm:p-6">
-    <div class="no-print max-w-3xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-      <div>
-        <h3 id="bulk-slip-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Pratonton Cetakan Slip Pelajar</h3>
-        <p class="text-xs text-slate-500">Setiap slip disusun 1 murid per halaman A5 (sedia untuk cetak atau simpan PDF).</p>
+  <!-- PAPARAN CETAKAN SLIP PELAJAR PUKAL / INDIVIDU (A5 / A4 LANSKAP 2 SLIP) -->
+  <div id="print-bulk-slips" class="hidden fixed inset-0 z-[65] bg-slate-200 overflow-y-auto overflow-x-auto p-2.5 sm:p-6" style="height: 100dvh; -webkit-overflow-scrolling: touch; touch-action: pan-y;">
+    <div class="no-print max-w-5xl mx-auto mb-4 bg-white rounded-2xl p-3 sm:p-4 shadow-md border border-slate-200 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 id="bulk-slip-toolbar-title" class="text-sm sm:text-base font-extrabold text-royal-900">Pratonton Cetakan Slip Pelajar</h3>
+          <p id="bulk-slip-toolbar-sub" class="text-xs text-slate-500">Pilih susunan kertas dan laraskan saiz slip sebelum mencetak atau menyimpan PDF.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="bulk-print-go-btn" onclick="triggerBulkSlipPrint()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow transition">
+            Cetak / Simpan PDF
+          </button>
+          <button type="button" onclick="closeBulkSlipPrint()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+            Tutup
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow transition">
-          Cetak / Simpan PDF (A5)
-        </button>
-        <button type="button" onclick="closeBulkSlipPrint()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
-          Tutup
-        </button>
+
+      <!-- Kawalan Susunan Kertas & Saiz Slip -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2.5 border-t border-slate-200 text-xs">
+        <div>
+          <label for="bulk-print-layout-mode" class="block font-extrabold text-royal-900 mb-1">Susunan &amp; Kertas</label>
+          <select id="bulk-print-layout-mode" onchange="onBulkPrintSettingsChange(true)" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold text-xs bg-slate-50 focus:outline-none focus:border-royal-900">
+            <option value="landscape_2up">2 Slip / Kertas (A4 Lanskap)</option>
+            <option value="portrait_1up">1 Slip / Kertas (A5 Potret)</option>
+            <option value="portrait_a4_1up">1 Slip / Kertas (A4 Potret)</option>
+          </select>
+        </div>
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="bulk-print-scale-range" class="font-extrabold text-royal-900">Saiz / Skala Slip</label>
+            <span id="bulk-print-scale-val" class="px-1.5 py-0.5 rounded bg-royal-100 text-royal-900 font-extrabold text-[11px]">92%</span>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5">
+            <input type="range" id="bulk-print-scale-range" min="65" max="115" step="1" value="92" oninput="onBulkPrintSettingsChange(false)" class="w-full accent-royal-900 cursor-pointer" />
+            <button type="button" onclick="resetBulkPrintScale()" class="px-2 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-bold text-slate-700 hover:bg-slate-100 shrink-0">Reset</button>
+          </div>
+        </div>
+        <div>
+          <label for="bulk-print-density" class="block font-extrabold text-royal-900 mb-1">Susunan Ruang &amp; Jarak</label>
+          <select id="bulk-print-density" onchange="onBulkPrintSettingsChange(false)" class="w-full px-2.5 py-2 border border-slate-300 rounded-xl font-bold text-xs bg-slate-50 focus:outline-none focus:border-royal-900">
+            <option value="compact">Padat (Muat Kemas 2 Slip)</option>
+            <option value="normal" selected>Sederhana (Seimbang)</option>
+            <option value="spacious">Lega (Ruang Besar)</option>
+          </select>
+        </div>
       </div>
     </div>
-    <div id="bulk-slip-pages-root" class="max-w-3xl mx-auto space-y-5 print:space-y-0 print:max-w-none">
+    <div id="bulk-slip-pages-root" class="max-w-5xl mx-auto space-y-5 print:space-y-0 print:max-w-none">
       <!-- Dijana secara dinamik oleh JS -->
+    </div>
+  </div>
+
+  <!-- MODAL PENGESAHAN KESELAMATAN PEMADAMAN -->
+  <div id="secure-delete-modal" class="no-print hidden fixed inset-0 z-[90] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-rose-200 overflow-hidden animate-[fadeIn_0.15s_ease-out]">
+      <div class="bg-rose-700 text-white px-4 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m0 3.75h.008v.008H12v-.008zM10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-sm font-extrabold leading-tight">Pengesahan Keselamatan</h3>
+            <p class="text-[11px] text-rose-100">Tindakan sensitif &amp; tidak boleh diundur</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeSecureDeleteModal()" class="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold text-sm flex items-center justify-center" aria-label="Tutup">
+          &times;
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3.5 text-xs">
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 space-y-1">
+          <p id="sdm-title" class="font-extrabold text-rose-900 text-sm">Sahkan Pemadaman</p>
+          <p id="sdm-desc" class="text-[11.5px] text-rose-800 leading-relaxed"></p>
+        </div>
+
+        <div id="sdm-backup-wrap" class="hidden p-2.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold text-amber-900">Disyorkan muat turun sandaran sebelum memadam.</span>
+          <button type="button" onclick="exportAllExamsBackup()" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-[11px] shrink-0 transition">
+            Sandaran JSON
+          </button>
+        </div>
+
+        <!-- Tahap 1: Kotak Semak Pengesahan -->
+        <label id="sdm-checkbox-wrap" class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer select-none">
+          <input type="checkbox" id="sdm-checkbox" onchange="updateSecureDeleteButtonState()" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500" />
+          <span class="text-[11.5px] font-semibold text-slate-700 leading-snug">
+            Saya faham dan pasti mahu meneruskan tindakan pemadaman / tetapan semula ini.
+          </span>
+        </label>
+
+        <!-- Tahap 2: Kata Kunci & PIN Keselamatan Guru -->
+        <div id="sdm-critical-wrap" class="hidden space-y-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <div>
+            <label for="sdm-keyword-input" class="block text-[11px] font-extrabold text-slate-700 mb-1">
+              Taip perkataan <span id="sdm-keyword-label" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-black">PADAM</span> untuk sahkan:
+            </label>
+            <input type="text" id="sdm-keyword-input" oninput="updateSecureDeleteButtonState()" autocomplete="off" placeholder="Taip di sini..." class="w-full px-3 py-2 border border-slate-300 rounded-lg font-extrabold uppercase tracking-wider text-xs bg-white focus:outline-none focus:border-rose-600" />
+          </div>
+          <div>
+            <label for="sdm-pin-input" class="block text-[11px] font-extrabold text-slate-700 mb-1">
+              Masukkan PIN Keselamatan / No. KP Guru:
+            </label>
+            <input type="password" id="sdm-pin-input" oninput="updateSecureDeleteButtonState()" autocomplete="off" placeholder="PIN Guru / No. KP" class="w-full px-3 py-2 border border-slate-300 rounded-lg font-bold tracking-widest text-xs bg-white focus:outline-none focus:border-rose-600" />
+          </div>
+        </div>
+
+        <p id="sdm-error-msg" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5"></p>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeSecureDeleteModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
+            Batal
+          </button>
+          <button type="button" id="sdm-confirm-btn" onclick="executeSecureDeleteAction()" disabled class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow transition">
+            Sahkan Padam
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -8911,6 +9044,74 @@
      * 3. INISIALISASI & PENYIMPANAN LOCALSTORAGE
      * =========================================================================
      */
+    const STORAGE_KEY_UI_STATE = 'kafa_skss_2026_ui_session_v1';
+    let isRestoringUiState = false;
+
+    function getUiSessionState() {
+      try {
+        return JSON.parse(sessionStorage.getItem(STORAGE_KEY_UI_STATE) || '{}') || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function updateUiSessionState(patch) {
+      if (isRestoringUiState) return;
+      try {
+        const cur = getUiSessionState();
+        sessionStorage.setItem(STORAGE_KEY_UI_STATE, JSON.stringify({ ...cur, ...patch }));
+      } catch (e) {}
+    }
+
+    function restoreUiSessionState() {
+      const st = getUiSessionState();
+      isRestoringUiState = true;
+      try {
+        if (st.selectedStudentMykid) {
+          const stu = studentsData.find(x => x.mykid === st.selectedStudentMykid);
+          if (stu && typeof displayStudentSlip === 'function') {
+            displayStudentSlip(stu);
+          }
+        }
+
+        if (st.teacherUnlocked) {
+          document.getElementById('teacher-pin-view')?.classList.add('hidden');
+          document.getElementById('teacher-dashboard-view')?.classList.remove('hidden');
+          document.getElementById('btn-lock-teacher')?.classList.remove('hidden');
+          if (typeof populateSchoolInfoForm === 'function') populateSchoolInfoForm();
+          if (typeof renderSchoolLogos === 'function') renderSchoolLogos();
+
+          const dy = document.getElementById('dash-filter-year');
+          if (dy && st.dashFilterYear !== undefined) {
+            dy.value = st.dashFilterYear;
+            if (typeof onDashYearChange === 'function') onDashYearChange();
+          }
+          const dc = document.getElementById('dash-filter-class');
+          if (dc && st.dashFilterClass !== undefined) dc.value = st.dashFilterClass;
+
+          const mc = document.getElementById('manage-filter-class');
+          if (mc && st.manageFilterClass !== undefined) mc.value = st.manageFilterClass;
+          const ms = document.getElementById('manage-search-input');
+          if (ms && st.manageSearchQuery !== undefined) ms.value = st.manageSearchQuery;
+
+          const targetTab = ['dashboard', 'import', 'manual', 'manage', 'school'].includes(st.teacherTab)
+            ? st.teacherTab
+            : 'dashboard';
+          if (typeof switchTeacherTab === 'function') switchTeacherTab(targetTab);
+
+          if (st.teacherModalOpen && typeof openTeacherModal === 'function') {
+            openTeacherModal();
+            const scrollBody = document.getElementById('teacher-scroll-body');
+            if (scrollBody && Number.isFinite(Number(st.teacherScrollTop))) {
+              setTimeout(() => { scrollBody.scrollTop = Number(st.teacherScrollTop); }, 30);
+            }
+          }
+        }
+      } finally {
+        isRestoringUiState = false;
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       loadSubjectsAndCalcFromStorage();
       loadGSheetUrlFromStorage();
@@ -8924,6 +9125,30 @@
       renderSubjectsEditor();
       updateRecordCountBadge();
       initBulkRows();
+      restoreUiSessionState();
+
+      const scrollBody = document.getElementById('teacher-scroll-body');
+      if (scrollBody) {
+        let scrollSaveTimer = null;
+        scrollBody.addEventListener('scroll', () => {
+          clearTimeout(scrollSaveTimer);
+          scrollSaveTimer = setTimeout(() => {
+            updateUiSessionState({ teacherScrollTop: scrollBody.scrollTop });
+          }, 150);
+        }, { passive: true });
+      }
+      document.getElementById('dash-filter-year')?.addEventListener('change', (e) => {
+        updateUiSessionState({ dashFilterYear: e.target.value, dashFilterClass: '' });
+      });
+      document.getElementById('dash-filter-class')?.addEventListener('change', (e) => {
+        updateUiSessionState({ dashFilterClass: e.target.value });
+      });
+      document.getElementById('manage-filter-class')?.addEventListener('change', (e) => {
+        updateUiSessionState({ manageFilterClass: e.target.value });
+      });
+      document.getElementById('manage-search-input')?.addEventListener('input', (e) => {
+        updateUiSessionState({ manageSearchQuery: e.target.value });
+      });
     });
 
     function getActiveExamSession() {
@@ -9003,15 +9228,9 @@
               <button type="button" onclick="openEditExamPanel('${ex.id}')" class="px-2 py-1.5 rounded-lg bg-sky-50 border border-sky-200 hover:bg-sky-100 text-sky-800 text-[10.5px] font-bold transition text-center">
                 Edit
               </button>
-              ${isPendingDel
-                ? `<div class="flex gap-1">
-                     <button type="button" onclick="confirmDeleteExamById('${ex.id}')" class="flex-1 px-1 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-extrabold text-center">Ya</button>
-                     <button type="button" onclick="cancelDeleteExam()" class="flex-1 px-1 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 text-[10px] font-bold text-center">Tidak</button>
-                   </div>`
-                : `<button type="button" onclick="requestDeleteExamById('${ex.id}')" ${canDelete ? '' : 'disabled'} class="px-2 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[10.5px] font-bold transition text-center ${canDelete ? '' : 'opacity-45 cursor-not-allowed'}">
-                     Padam
-                   </button>`
-              }
+              <button type="button" onclick="requestDeleteExamById('${ex.id}')" ${canDelete ? '' : 'disabled'} class="px-2 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-700 text-[10.5px] font-bold transition text-center ${canDelete ? '' : 'opacity-45 cursor-not-allowed'}">
+                Padam
+              </button>
             </div>
           </div>
         `;
@@ -9080,13 +9299,131 @@
       showToast(`Maklumat peperiksaan berjaya dikemas kini kepada "${title}"!`, 'success');
     }
 
+    let secureDeleteState = null;
+
+    function openSecureDeleteModal(config) {
+      secureDeleteState = config;
+      const modal = document.getElementById('secure-delete-modal');
+      if (!modal) return;
+      document.getElementById('sdm-title').textContent = config.title || 'Sahkan Pemadaman';
+      document.getElementById('sdm-desc').textContent = config.desc || '';
+
+      const backupWrap = document.getElementById('sdm-backup-wrap');
+      if (backupWrap) backupWrap.classList.toggle('hidden', !config.showBackup);
+
+      const cbWrap = document.getElementById('sdm-checkbox-wrap');
+      const cb = document.getElementById('sdm-checkbox');
+      const critWrap = document.getElementById('sdm-critical-wrap');
+      const kwInp = document.getElementById('sdm-keyword-input');
+      const pinInp = document.getElementById('sdm-pin-input');
+      const kwLbl = document.getElementById('sdm-keyword-label');
+      const errEl = document.getElementById('sdm-error-msg');
+      const confirmBtn = document.getElementById('sdm-confirm-btn');
+
+      if (cb) cb.checked = false;
+      if (kwInp) kwInp.value = '';
+      if (pinInp) pinInp.value = '';
+      if (errEl) {
+        errEl.textContent = '';
+        errEl.classList.add('hidden');
+      }
+
+      const isCritical = config.tier === 'critical';
+      if (cbWrap) cbWrap.classList.toggle('hidden', isCritical);
+      if (critWrap) critWrap.classList.toggle('hidden', !isCritical);
+      if (kwLbl) kwLbl.textContent = config.keyword || 'PADAM';
+      if (confirmBtn) confirmBtn.textContent = config.confirmText || 'Sahkan Padam';
+
+      updateSecureDeleteButtonState();
+      modal.classList.remove('hidden');
+
+      setTimeout(() => {
+        if (isCritical && kwInp) kwInp.focus();
+        else if (cb) cb.focus();
+      }, 40);
+    }
+
+    function closeSecureDeleteModal() {
+      const modal = document.getElementById('secure-delete-modal');
+      if (modal) modal.classList.add('hidden');
+      secureDeleteState = null;
+    }
+
+    function isValidSecurePin(rawVal) {
+      const val = String(rawVal || '').trim();
+      if (!val) return false;
+      const cleanVal = val.replace(/[^0-9]/g, '');
+      return val === getTeacherPin() || cleanVal === '2026' || AUTHORIZED_TEACHER_ICS.includes(cleanVal);
+    }
+
+    function updateSecureDeleteButtonState() {
+      const btn = document.getElementById('sdm-confirm-btn');
+      if (!btn || !secureDeleteState) return;
+      if (secureDeleteState.tier === 'critical') {
+        const kw = (document.getElementById('sdm-keyword-input')?.value || '').trim().toUpperCase();
+        const pin = document.getElementById('sdm-pin-input')?.value || '';
+        const expectedKw = (secureDeleteState.keyword || 'PADAM').toUpperCase();
+        btn.disabled = !(kw === expectedKw && pin.trim().length > 0);
+      } else {
+        const checked = !!document.getElementById('sdm-checkbox')?.checked;
+        btn.disabled = !checked;
+      }
+    }
+
+    function executeSecureDeleteAction() {
+      if (!secureDeleteState) return;
+      const errEl = document.getElementById('sdm-error-msg');
+      if (secureDeleteState.tier === 'critical') {
+        const kw = (document.getElementById('sdm-keyword-input')?.value || '').trim().toUpperCase();
+        const expectedKw = (secureDeleteState.keyword || 'PADAM').toUpperCase();
+        const pin = document.getElementById('sdm-pin-input')?.value || '';
+        if (kw !== expectedKw) {
+          if (errEl) {
+            errEl.textContent = `Sila taip perkataan "${expectedKw}" dengan tepat.`;
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (!isValidSecurePin(pin)) {
+          if (errEl) {
+            errEl.textContent = 'PIN Keselamatan atau No. KP Guru tidak sah.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+      } else {
+        const checked = !!document.getElementById('sdm-checkbox')?.checked;
+        if (!checked) {
+          if (errEl) {
+            errEl.textContent = 'Sila tandakan kotak pengesahan terlebih dahulu.';
+            errEl.classList.remove('hidden');
+          }
+          return;
+        }
+      }
+
+      const fn = secureDeleteState.onConfirm;
+      closeSecureDeleteModal();
+      if (typeof fn === 'function') fn();
+    }
+
     function requestDeleteExamById(examId) {
       if (examSessions.length <= 1) {
         showToast('Sekurang-kurangnya satu rekod peperiksaan mesti dikekalkan.', 'warning');
         return;
       }
-      pendingDeleteExamId = examId;
-      renderExamSessionsCards();
+      const target = examSessions.find(ex => ex.id === examId);
+      if (!target) return;
+      const count = Array.isArray(target.students) ? target.students.length : 0;
+      openSecureDeleteModal({
+        tier: 'critical',
+        keyword: 'PADAM',
+        showBackup: true,
+        confirmText: 'Sahkan Padam Kekal',
+        title: `Padam Rekod Peperiksaan: ${target.title}`,
+        desc: `Rekod peperiksaan ini mengandungi ${count} data murid dan markah. Semua data di dalam rekod ini akan dipadam secara kekal.`,
+        onConfirm: () => confirmDeleteExamById(examId)
+      });
     }
 
     function cancelDeleteExam() {
@@ -9583,16 +9920,34 @@
         showToast('Sekurang-kurangnya satu subjek mesti dikekalkan.', 'warning');
         return;
       }
-      const removed = subjectsConfig.splice(idx, 1)[0];
-      saveSubjectsAndCalcToStorage();
-      showToast(`Subjek "${removed.name}" telah dipadam.`, 'info');
+      const target = subjectsConfig[idx];
+      if (!target) return;
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Padam Subjek',
+        title: `Padam Subjek: ${target.name}`,
+        desc: `Subjek "${target.name}" (${target.short || ''}) akan dibuang daripada senarai subjek dan paparan slip keputusan.`,
+        onConfirm: () => {
+          const removed = subjectsConfig.splice(idx, 1)[0];
+          saveSubjectsAndCalcToStorage();
+          showToast(`Subjek "${removed.name}" telah dipadam.`, 'info');
+        }
+      });
     }
 
     function resetSubjectsAndCalcSettings() {
-      subjectsConfig = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS_CONFIG));
-      calcSettings = { ...DEFAULT_CALC_SETTINGS };
-      saveSubjectsAndCalcToStorage();
-      showToast('Subjek & tetapan pengiraan dipulihkan ke 7 subjek asal.', 'info');
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Pulih Subjek',
+        title: 'Pulihkan Subjek & Tetapan Pengiraan Asal',
+        desc: 'Semua subjek tersuai dan tetapan pengiraan semasa akan digantikan semula dengan 7 subjek asal.',
+        onConfirm: () => {
+          subjectsConfig = JSON.parse(JSON.stringify(DEFAULT_SUBJECTS_CONFIG));
+          calcSettings = { ...DEFAULT_CALC_SETTINGS };
+          saveSubjectsAndCalcToStorage();
+          showToast('Subjek & tetapan pengiraan dipulihkan ke 7 subjek asal.', 'info');
+        }
+      });
     }
 
     function renderManualSubjectInputs() {
@@ -9671,13 +10026,21 @@
     }
 
     function deleteClassEntry(cls) {
-      delete classTeachers[cls];
-      try {
-        localStorage.setItem(STORAGE_KEY_CLASS_TEACHERS, JSON.stringify(classTeachers));
-      } catch (err) {}
-      populateClassDropdowns();
-      renderClassTeachersEditor();
-      showToast(`Kelas "${cls}" telah dipadam.`, 'info');
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Padam Kelas',
+        title: `Padam Kelas: ${cls}`,
+        desc: `Kelas "${cls}" dan rekod guru kelasnya akan dipadam daripada senarai kelas aktif.`,
+        onConfirm: () => {
+          delete classTeachers[cls];
+          try {
+            localStorage.setItem(STORAGE_KEY_CLASS_TEACHERS, JSON.stringify(classTeachers));
+          } catch (err) {}
+          populateClassDropdowns();
+          renderClassTeachersEditor();
+          showToast(`Kelas "${cls}" telah dipadam.`, 'info');
+        }
+      });
     }
 
     function handleSaveClassTeachers(e) {
@@ -9700,15 +10063,23 @@
     }
 
     function resetClassTeachers() {
-      classTeachers = { ...DEFAULT_CLASS_TEACHERS };
-      try {
-        localStorage.removeItem(STORAGE_KEY_CLASS_TEACHERS);
-      } catch (e) {}
-      renderClassTeachersEditor();
-      syncStudentsClassTeachers();
-      saveStudentsToStorage();
-      renderManageStudentList();
-      showToast('Senarai asal Guru Kelas dipulihkan.', 'success');
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Pulih Guru Kelas',
+        title: 'Pulihkan Senarai Asal Guru Kelas',
+        desc: 'Semua perubahan nama guru kelas dan kelas tambahan akan dipulihkan ke senarai asal sekolah.',
+        onConfirm: () => {
+          classTeachers = { ...DEFAULT_CLASS_TEACHERS };
+          try {
+            localStorage.removeItem(STORAGE_KEY_CLASS_TEACHERS);
+          } catch (e) {}
+          renderClassTeachersEditor();
+          syncStudentsClassTeachers();
+          saveStudentsToStorage();
+          renderManageStudentList();
+          showToast('Senarai asal Guru Kelas dipulihkan.', 'success');
+        }
+      });
     }
 
     function sortStudentsData() {
@@ -10087,6 +10458,7 @@
      */
     function displayStudentSlip(student) {
       currentSelectedStudent = student;
+      updateUiSessionState({ selectedStudentMykid: student?.mykid || '' });
       const perf = computeStudentPerformance(student);
       const ranks = computeRankings(student);
 
@@ -10355,13 +10727,21 @@
     }
 
     function resetSchoolInfo() {
-      schoolInfo = { ...DEFAULT_SCHOOL_INFO };
-      try {
-        localStorage.removeItem(STORAGE_KEY_SCHOOL);
-      } catch (e) {}
-      populateSchoolInfoForm();
-      applySchoolInfoToUI();
-      showToast('Maklumat asal sekolah dipulihkan.', 'success');
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Pulih Maklumat',
+        title: 'Pulihkan Maklumat Asal Sekolah',
+        desc: 'Semua suntingan nama sekolah, alamat, kod sekolah dan kod pusat akan dikembalikan ke tetapan asal.',
+        onConfirm: () => {
+          schoolInfo = { ...DEFAULT_SCHOOL_INFO };
+          try {
+            localStorage.removeItem(STORAGE_KEY_SCHOOL);
+          } catch (e) {}
+          populateSchoolInfoForm();
+          applySchoolInfoToUI();
+          showToast('Maklumat asal sekolah dipulihkan.', 'success');
+        }
+      });
     }
 
     function onDashYearChange() {
@@ -10756,6 +11136,7 @@
       document.getElementById('teacher-modal').classList.remove('hidden');
       document.documentElement.style.overflow = 'hidden';
       document.body.style.overflow = 'hidden';
+      updateUiSessionState({ teacherModalOpen: true });
       const pinView = document.getElementById('teacher-pin-view');
       if (pinView && !pinView.classList.contains('hidden')) {
         if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) document.getElementById('teacher-pin-input').focus();
@@ -10766,6 +11147,7 @@
       document.getElementById('teacher-modal').classList.add('hidden');
       document.documentElement.style.overflow = '';
       document.body.style.overflow = '';
+      updateUiSessionState({ teacherModalOpen: false });
     }
 
     function lockTeacherMode() {
@@ -10773,6 +11155,7 @@
       document.getElementById('teacher-pin-view').classList.remove('hidden');
       document.getElementById('btn-lock-teacher').classList.add('hidden');
       document.getElementById('teacher-pin-input').value = '';
+      updateUiSessionState({ teacherUnlocked: false });
       showToast('Mod Guru dikunci semula untuk privasi.', 'info');
     }
 
@@ -10785,11 +11168,13 @@
         document.getElementById('teacher-pin-view').classList.add('hidden');
         document.getElementById('teacher-dashboard-view').classList.remove('hidden');
         document.getElementById('btn-lock-teacher').classList.remove('hidden');
+        updateUiSessionState({ teacherUnlocked: true, teacherModalOpen: true });
         populateSchoolInfoForm();
         renderSchoolLogos();
         renderTeacherDashboard();
         renderManageStudentList();
-        switchTeacherTab('dashboard');
+        const prevTab = getUiSessionState().teacherTab;
+        switchTeacherTab(['dashboard', 'import', 'manual', 'manage', 'school'].includes(prevTab) ? prevTab : 'dashboard');
         showToast('Log masuk Mod Guru berjaya.', 'success');
       } else {
         showToast('Akses ditolak. No. Kad Pengenalan atau kod akses tidak sah.', 'error');
@@ -10797,6 +11182,7 @@
     }
 
     function switchTeacherTab(tabName) {
+      updateUiSessionState({ teacherTab: tabName, teacherScrollTop: 0 });
       ['dashboard', 'import', 'manual', 'manage', 'school'].forEach(t => {
         const btn = document.getElementById(`gtab-${t}`);
         const panel = document.getElementById(`gpanel-${t}`);
@@ -11613,16 +11999,157 @@
       `;
     }
 
+    const STORAGE_KEY_BULK_PRINT_PREFS = 'kafa_skss_2026_bulk_print_prefs_v1';
+    let currentBulkPrintTargets = [];
+
+    function getBulkPrintPrefs() {
+      let saved = null;
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY_BULK_PRINT_PREFS) || 'null');
+      } catch (e) {}
+      return {
+        layout: saved?.layout || 'landscape_2up',
+        scale: Number.isFinite(Number(saved?.scale)) ? Number(saved.scale) : 92,
+        density: saved?.density || 'normal'
+      };
+    }
+
+    function saveBulkPrintPrefs(prefs) {
+      try {
+        localStorage.setItem(STORAGE_KEY_BULK_PRINT_PREFS, JSON.stringify(prefs));
+      } catch (e) {}
+    }
+
+    function syncBulkPrintControlsFromPrefs() {
+      const prefs = getBulkPrintPrefs();
+      const layoutEl = document.getElementById('bulk-print-layout-mode');
+      const scaleEl = document.getElementById('bulk-print-scale-range');
+      const densityEl = document.getElementById('bulk-print-density');
+      if (layoutEl) layoutEl.value = prefs.layout;
+      if (scaleEl) scaleEl.value = prefs.scale;
+      if (densityEl) densityEl.value = prefs.density;
+    }
+
+    function applyBulkPrintStylesAndRender() {
+      const layout = document.getElementById('bulk-print-layout-mode')?.value || 'landscape_2up';
+      const scale = Number(document.getElementById('bulk-print-scale-range')?.value || 92);
+      const density = document.getElementById('bulk-print-density')?.value || 'normal';
+
+      const scaleValEl = document.getElementById('bulk-print-scale-val');
+      if (scaleValEl) scaleValEl.textContent = `${scale}%`;
+
+      saveBulkPrintPrefs({ layout, scale, density });
+
+      const padMap = {
+        compact: layout === 'landscape_2up' ? '1.6mm 2mm' : '2mm 2.5mm',
+        normal: layout === 'landscape_2up' ? '2.2mm 2.6mm' : '3mm 3.5mm',
+        spacious: layout === 'landscape_2up' ? '3mm 3.5mm' : '4mm 4.5mm'
+      };
+      const gapMap = { compact: '2.5mm', normal: '4mm', spacious: '6mm' };
+
+      const root = document.getElementById('bulk-slip-pages-root');
+      if (!root) return;
+
+      root.style.setProperty('--bulk-slip-zoom', String((scale / 100).toFixed(2)));
+      root.style.setProperty('--bulk-slip-pad', padMap[density] || padMap.normal);
+      root.style.setProperty('--bulk-2up-gap', gapMap[density] || gapMap.normal);
+
+      // Kemas kini peraturan @page secara dinamik mengikut pilihan susunan
+      let dynStyle = document.getElementById('dynamic-bulk-print-style');
+      if (!dynStyle) {
+        dynStyle = document.createElement('style');
+        dynStyle.id = 'dynamic-bulk-print-style';
+        document.head.appendChild(dynStyle);
+      }
+
+      let pageRule = '@page { size: A4 landscape; margin: 4mm; }';
+      let btnLabel = 'Cetak / Simpan PDF (A4 Lanskap • 2 Slip)';
+      if (layout === 'portrait_1up') {
+        pageRule = '@page { size: A5 portrait; margin: 5mm; }';
+        btnLabel = 'Cetak / Simpan PDF (A5 Potret • 1 Slip)';
+      } else if (layout === 'portrait_a4_1up') {
+        pageRule = '@page { size: A4 portrait; margin: 6mm; }';
+        btnLabel = 'Cetak / Simpan PDF (A4 Potret • 1 Slip)';
+      }
+      dynStyle.textContent = `@media print { ${pageRule} }`;
+
+      const goBtn = document.getElementById('bulk-print-go-btn');
+      if (goBtn) goBtn.textContent = btnLabel;
+
+      const subEl = document.getElementById('bulk-slip-toolbar-sub');
+      if (subEl) {
+        if (layout === 'landscape_2up') {
+          const sheets = Math.ceil(currentBulkPrintTargets.length / 2);
+          subEl.textContent = `Mod Lanskap 2 Slip Sekertas (${currentBulkPrintTargets.length} murid = ${sheets} helai A4). Laraskan saiz jika perlu.`;
+        } else {
+          subEl.textContent = `Mod 1 Slip Per Halaman (${currentBulkPrintTargets.length} halaman). Laraskan saiz jika perlu.`;
+        }
+      }
+
+      if (layout === 'landscape_2up') {
+        root.className = 'max-w-6xl mx-auto space-y-5 print:space-y-0 print:max-w-none';
+        let html = '';
+        for (let i = 0; i < currentBulkPrintTargets.length; i += 2) {
+          const left = buildOfficialSlipCardHtml(currentBulkPrintTargets[i]);
+          const right = currentBulkPrintTargets[i + 1] ? buildOfficialSlipCardHtml(currentBulkPrintTargets[i + 1]) : '<div></div>';
+          html += `
+            <div class="bulk-slip-sheet-2up grid grid-cols-1 md:grid-cols-2 gap-3 bg-white/60 p-2 sm:p-3 rounded-2xl border border-slate-300/80 print:bg-transparent print:p-0 print:border-0 print:rounded-none" style="zoom: ${(scale / 100).toFixed(2)};">
+              ${left}
+              ${right}
+            </div>
+          `;
+        }
+        root.innerHTML = html;
+      } else {
+        root.className = 'max-w-3xl mx-auto space-y-5 print:space-y-0 print:max-w-none';
+        root.innerHTML = currentBulkPrintTargets.map(stu => `
+          <div style="zoom: ${(scale / 100).toFixed(2)};">
+            ${buildOfficialSlipCardHtml(stu)}
+          </div>
+        `).join('');
+      }
+    }
+
+    function onBulkPrintSettingsChange(resetRecommendedScale) {
+      if (resetRecommendedScale) {
+        const layout = document.getElementById('bulk-print-layout-mode')?.value || 'landscape_2up';
+        const scaleEl = document.getElementById('bulk-print-scale-range');
+        if (scaleEl) {
+          scaleEl.value = layout === 'landscape_2up' ? 92 : 100;
+        }
+      }
+      applyBulkPrintStylesAndRender();
+    }
+
+    function resetBulkPrintScale() {
+      const layout = document.getElementById('bulk-print-layout-mode')?.value || 'landscape_2up';
+      const scaleEl = document.getElementById('bulk-print-scale-range');
+      const densityEl = document.getElementById('bulk-print-density');
+      if (scaleEl) scaleEl.value = layout === 'landscape_2up' ? 92 : 100;
+      if (densityEl) densityEl.value = 'normal';
+      applyBulkPrintStylesAndRender();
+    }
+
+    function triggerBulkSlipPrint() {
+      applyBulkPrintStylesAndRender();
+      setTimeout(() => window.print(), 60);
+    }
+
     function printSingleStudentSlip(mykid) {
       const stu = studentsData.find(s => s.mykid === mykid);
       if (!stu) return;
-      const root = document.getElementById('bulk-slip-pages-root');
+      currentBulkPrintTargets = [stu];
       const titleEl = document.getElementById('bulk-slip-toolbar-title');
-      if (!root) return;
       if (titleEl) titleEl.textContent = `Cetak Slip Individu: ${stu.nama} (${stu.kelas})`;
-      root.innerHTML = buildOfficialSlipCardHtml(stu);
+      syncBulkPrintControlsFromPrefs();
+      applyBulkPrintStylesAndRender();
+      document.documentElement.classList.add('printing-bulk-html');
       document.body.classList.add('printing-bulk-slips');
-      document.getElementById('print-bulk-slips').classList.remove('hidden');
+      const overlay = document.getElementById('print-bulk-slips');
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.scrollTop = 0;
+      }
     }
 
     function openBulkSlipPrint(mode) {
@@ -11651,17 +12178,25 @@
         return;
       }
 
-      const root = document.getElementById('bulk-slip-pages-root');
+      currentBulkPrintTargets = targets;
       const titleEl = document.getElementById('bulk-slip-toolbar-title');
-      if (!root) return;
-      if (titleEl) titleEl.textContent = `Cetakan Slip Pukal: ${targets.length} Murid (1 Halaman A5 / Murid)`;
-      root.innerHTML = targets.map(stu => buildOfficialSlipCardHtml(stu)).join('');
+      if (titleEl) titleEl.textContent = `Cetakan Slip Pukal: ${targets.length} Murid`;
+      syncBulkPrintControlsFromPrefs();
+      applyBulkPrintStylesAndRender();
+      document.documentElement.classList.add('printing-bulk-html');
       document.body.classList.add('printing-bulk-slips');
-      document.getElementById('print-bulk-slips').classList.remove('hidden');
+      const overlay = document.getElementById('print-bulk-slips');
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.scrollTop = 0;
+      }
     }
 
     function closeBulkSlipPrint() {
+      document.documentElement.classList.remove('printing-bulk-html');
       document.body.classList.remove('printing-bulk-slips');
+      const dynStyle = document.getElementById('dynamic-bulk-print-style');
+      if (dynStyle) dynStyle.remove();
       const el = document.getElementById('print-bulk-slips');
       if (el) el.classList.add('hidden');
     }
@@ -11826,18 +12361,38 @@
         showToast('Sekurang-kurangnya satu rekod murid mesti dikekalkan.', 'warning');
         return;
       }
-      studentsData = studentsData.filter(s => s.mykid !== mykid);
-      saveStudentsToStorage();
-      renderManageStudentList();
-      showToast('Rekod murid dipadam.', 'success');
+      const target = studentsData.find(s => s.mykid === mykid);
+      const label = target ? `${target.nama} (${target.kelas} • ${target.mykid})` : mykid;
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: 'Sahkan Padam Murid',
+        title: 'Padam Rekod Murid',
+        desc: `Rekod murid ${label} bersama semua markah peperiksaan aktif akan dipadam secara kekal.`,
+        onConfirm: () => {
+          studentsData = studentsData.filter(s => s.mykid !== mykid);
+          saveStudentsToStorage();
+          renderManageStudentList();
+          showToast('Rekod murid dipadam.', 'success');
+        }
+      });
     }
 
     function resetToDefaultSampleData() {
-      studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
-      syncStudentsClassTeachers();
-      saveStudentsToStorage();
-      renderManageStudentList();
-      showToast(`Semua data asal sekolah (${studentsData.length} murid) telah dipulihkan.`, 'success');
+      openSecureDeleteModal({
+        tier: 'critical',
+        keyword: 'PULIH',
+        showBackup: true,
+        confirmText: 'Sahkan Pulih Data Asal',
+        title: 'Pulihkan Semua Data Asal Sekolah',
+        desc: `Tindakan ini akan menimpa semua ${studentsData.length} rekod murid dan markah dalam peperiksaan aktif sekarang dengan data asal sekolah.`,
+        onConfirm: () => {
+          studentsData = JSON.parse(JSON.stringify(DEFAULT_STUDENTS));
+          syncStudentsClassTeachers();
+          saveStudentsToStorage();
+          renderManageStudentList();
+          showToast(`Semua data asal sekolah (${studentsData.length} murid) telah dipulihkan.`, 'success');
+        }
+      });
     }
 
     function handleCustomLogoUpload(e) {

@@ -191,9 +191,12 @@
       .slip-footer-note { font-size: 6pt !important; margin-top: 3px !important; padding-top: 2px !important; }
 
       /* Mod Cetakan Laporan Mengikut Kelas / Data Keseluruhan (A4) */
+      html.printing-report-html,
+      html.printing-report-html body,
       body.printing-class-report {
         width: auto !important;
         height: auto !important;
+        overflow: visible !important;
       }
       body.printing-class-report #app-main,
       body.printing-class-report #slip-section,
@@ -456,7 +459,7 @@
 
         <button
           type="button"
-          onclick="window.print()"
+          onclick="triggerMainSlipPrint()"
           class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
         >
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
@@ -1535,7 +1538,7 @@
         <p class="text-xs text-slate-500">Sedia untuk dicetak atau disimpan sebagai PDF (A4).</p>
       </div>
       <div class="flex items-center gap-2">
-        <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow transition">
+        <button type="button" onclick="triggerClassReportPrint()" class="px-4 py-2 rounded-xl bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow transition">
           Cetak / Simpan PDF
         </button>
         <button type="button" onclick="closeClassReportPrint()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition">
@@ -11128,6 +11131,7 @@
         </div>
       `;
 
+      document.documentElement.classList.add('printing-report-html');
       document.body.classList.add('printing-class-report');
       document.getElementById('print-class-report').classList.remove('hidden');
     }
@@ -12130,9 +12134,54 @@
       applyBulkPrintStylesAndRender();
     }
 
+    function safeTriggerPrint() {
+      try {
+        window.focus();
+        if (typeof window.print === 'function') {
+          window.print();
+        } else {
+          showToast('Pelayar ini tidak menyokong cetakan terus. Sila tekan Ctrl+P atau buka di Chrome/Safari.', 'warning');
+        }
+      } catch (err) {
+        showToast('Cetakan disekat oleh pelayar. Sila tekan Ctrl+P atau buka fail di pelayar utama.', 'error');
+      }
+    }
+
+    function triggerMainSlipPrint() {
+      document.documentElement.classList.remove('printing-bulk-html', 'printing-report-html');
+      document.body.classList.remove('printing-bulk-slips', 'printing-class-report');
+      const dynBulk = document.getElementById('dynamic-bulk-print-style');
+      if (dynBulk) dynBulk.remove();
+      const dynRep = document.getElementById('dynamic-report-print-style');
+      if (dynRep) dynRep.remove();
+      safeTriggerPrint();
+    }
+
+    function triggerClassReportPrint() {
+      document.documentElement.classList.remove('printing-bulk-html');
+      document.body.classList.remove('printing-bulk-slips');
+      document.documentElement.classList.add('printing-report-html');
+      document.documentElement.classList.add('printing-report-html');
+      document.body.classList.add('printing-class-report');
+      let dynRep = document.getElementById('dynamic-report-print-style');
+      if (!dynRep) {
+        dynRep = document.createElement('style');
+        dynRep.id = 'dynamic-report-print-style';
+        document.head.appendChild(dynRep);
+      }
+      dynRep.textContent = '@media print { @page { size: A4 portrait; margin: 8mm; } }';
+      safeTriggerPrint();
+    }
+
     function triggerBulkSlipPrint() {
-      applyBulkPrintStylesAndRender();
-      setTimeout(() => window.print(), 60);
+      document.documentElement.classList.remove('printing-report-html');
+      document.documentElement.classList.remove('printing-report-html');
+      document.body.classList.remove('printing-class-report');
+      document.documentElement.classList.add('printing-bulk-html');
+      document.body.classList.add('printing-bulk-slips');
+      const dynRep = document.getElementById('dynamic-report-print-style');
+      if (dynRep) dynRep.remove();
+      safeTriggerPrint();
     }
 
     function printSingleStudentSlip(mykid) {
@@ -12338,12 +12387,16 @@
       });
 
       root.innerHTML = sectionsHtml || '<p class="text-center text-sm text-slate-500 py-8">Tiada rekod murid untuk dipaparkan.</p>';
+      document.documentElement.classList.add('printing-report-html');
       document.body.classList.add('printing-class-report');
       document.getElementById('print-class-report').classList.remove('hidden');
     }
 
     function closeClassReportPrint() {
+      document.documentElement.classList.remove('printing-report-html');
       document.body.classList.remove('printing-class-report');
+      const dynRep = document.getElementById('dynamic-report-print-style');
+      if (dynRep) dynRep.remove();
       const el = document.getElementById('print-class-report');
       if (el) el.classList.add('hidden');
     }

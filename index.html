@@ -11,10 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Penjana PDF Slip (html2canvas & jsPDF) -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -284,6 +280,14 @@
 
     }
   </style>
+  <style id="dynamic-slip-print-style">
+    @media print {
+      @page {
+        size: 105mm 148mm;
+        margin: 5mm;
+      }
+    }
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col overflow-x-clip">
 
@@ -368,7 +372,7 @@
           <svg class="w-4 h-4 shrink-0 text-gold-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
-          <span>SEMAKAN SULIT NO. MYKID / KP</span>
+          <span>SEMAKAN SULIT NO. KAD PENGENALAN</span>
         </div>
         <span id="total-records-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-royal-950/80 text-gold-300 border border-gold-400/40">
           446 Rekod Murid
@@ -397,7 +401,7 @@
           </div>
           <div>
             <label for="input-mykid" class="block text-sm font-bold text-royal-900 mb-1.5">
-              Masukkan No. MyKid / No. Kad Pengenalan Murid
+              Masukkan No. Kad Pengenalan Murid
             </label>
             <div class="relative">
               <input
@@ -444,41 +448,146 @@
     <!-- Bahagian Paparan Slip Keputusan (Muat Dalam 1 Skrin untuk Screenshot) -->
     <section id="slip-section" class="hidden space-y-2.5 max-w-2xl mx-auto w-full">
 
-      <!-- Bar Tindakan Teratur (Grid Seimbang 3 Butang) -->
-      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
-        <button
-          type="button"
-          onclick="backToSearch()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          <span>Semak Lain</span>
-        </button>
+      <!-- Bar Tindakan Teratur (Grid Seimbang 4 Butang) -->
+      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 space-y-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button
+            type="button"
+            onclick="backToSearch()"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Semak Lain</span>
+          </button>
 
-        <button
-          type="button"
-          onclick="triggerMainSlipPrint()"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-          </svg>
-          <span>Print Slip</span>
-        </button>
+          <button
+            type="button"
+            onclick="triggerMainSlipPrint()"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Print Slip</span>
+          </button>
 
-        <button
-          type="button"
-          onclick="sendCurrentSlipWhatsApp()"
-          title="Muat turun PDF slip keputusan dan terus buka WhatsApp penjaga"
-          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.39 1.3-1.93 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-          </svg>
-          <span>Hantar WhatsApp (PDF)</span>
-        </button>
+          <button
+            type="button"
+            onclick="downloadCurrentSlipPdf()"
+            title="Muat turun slip keputusan dalam format PDF mengikut saiz dipilih"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <span>Simpan PDF</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="sendCurrentSlipWhatsApp()"
+            title="Muat turun PDF slip keputusan dan terus buka WhatsApp penjaga"
+            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.39 1.3-1.93 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+            </svg>
+            <span>WhatsApp</span>
+          </button>
+        </div>
+
+        <!-- Bar Ringkas Tetapan Saiz Kertas & Susunan Slip (Lalai: A6 Potret) -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-royal-50/80 border border-royal-100 text-[11px]">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 font-extrabold text-[10px] shrink-0">SAIZ CETAK / PDF</span>
+            <span id="slip-cfg-summary" class="font-bold text-royal-900 truncate">A6 Potret (105 × 148 mm) • Tampal Buku A5</span>
+          </div>
+          <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-2.5 py-1 rounded-md bg-white border border-royal-300 hover:bg-gold-50 text-royal-900 font-extrabold text-[11px] shrink-0 transition">
+            Ubah Tetapan
+          </button>
+        </div>
+
+        <!-- Panel Tetapan Boleh Ubah Sebelum Cetak / Eksport PDF -->
+        <div id="slip-print-config-panel" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="cfg-paper-preset" class="block text-[11px] font-extrabold text-royal-900 mb-1">Saiz &amp; Orientasi Slip</label>
+              <select id="cfg-paper-preset" onchange="onSlipPrintConfigChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                <option value="a6-portrait">A6 – Potret (105 × 148 mm) • Disyorkan Tampal Buku A5</option>
+                <option value="a6-landscape">A6 – Landskap (148 × 105 mm) • Jadual Lebar</option>
+                <option value="a5-portrait">A5 – Potret (148 × 210 mm) • Laporan Lengkap</option>
+                <option value="a4-portrait">A4 – Potret (210 × 297 mm) • Rasmi Sekolah</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="cfg-margin-mm" class="block text-[11px] font-extrabold text-royal-900 mb-1">Margin (mm)</label>
+                <select id="cfg-margin-mm" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                  <option value="3">3 mm (Padat)</option>
+                  <option value="5">5 mm (Lalai)</option>
+                  <option value="8">8 mm (Sederhana)</option>
+                  <option value="12">12 mm (Lega)</option>
+                </select>
+              </div>
+              <div>
+                <label for="cfg-print-mode" class="block text-[11px] font-extrabold text-royal-900 mb-1">Kawalan Pelayar</label>
+                <select id="cfg-print-mode" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                  <option value="preset">Ikut Saiz Dipilih</option>
+                  <option value="free">Bebas (Ikut Pelayar)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="cfg-section-order" class="block text-[11px] font-extrabold text-royal-900 mb-1">Susunan Maklumat Keputusan</label>
+            <select id="cfg-section-order" onchange="onSlipPrintConfigChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs">
+              <option value="table-first">Jadual Markah → Ringkasan Prestasi → Ulasan (Lalai)</option>
+              <option value="summary-first">Ringkasan Prestasi → Jadual Markah → Ulasan</option>
+            </select>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-extrabold text-royal-900 mb-1.5">Komponen Dipaparkan pada Slip &amp; PDF:</p>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-semibold text-slate-700">
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-logo" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>Logo Sekolah</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-jawi-addr" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>Jawi &amp; Alamat</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-ic" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>No. Kad Pengenalan</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-rank" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>Kedudukan Kelas/Tahun</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-ulasan" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>Ulasan Guru</span>
+              </label>
+              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                <input type="checkbox" id="cfg-show-sign" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
+                <span>Ruang Tandatangan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-1 border-t border-slate-200">
+            <button type="button" onclick="resetSlipPrintConfig()" class="text-[11px] font-bold text-slate-600 hover:text-royal-900 underline">
+              Pulih Lalai (A6 Potret)
+            </button>
+            <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-3 py-1 rounded-lg bg-royal-900 text-white font-bold text-[11px]">
+              Siap
+            </button>
+          </div>
+        </div>
       </div>
 
       <!-- Bekas Slip Rasmi -->
@@ -514,8 +623,8 @@
                 <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">Nama Murid</span>
                 <span id="slip-nama" class="block font-extrabold text-slate-900 uppercase break-words mt-0.5 leading-snug">-</span>
               </div>
-              <div class="slip-meta-cell bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
-                <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">No. MyKid / KP</span>
+              <div id="slip-cell-ic" class="slip-meta-cell bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
+                <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">No. Kad Pengenalan</span>
                 <span id="slip-mykid" class="block font-bold text-slate-800 mt-0.5 leading-tight">-</span>
               </div>
               <div class="slip-meta-cell bg-white border border-slate-300 rounded-lg px-2.5 py-1.5">
@@ -530,18 +639,19 @@
                 <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">Status Keputusan</span>
                 <span id="slip-status-keputusan" class="block font-extrabold text-emerald-700 uppercase mt-0.5 leading-tight">-</span>
               </div>
-              <div class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded-lg px-2.5 py-1.5">
+              <div id="slip-cell-rank-class" class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded-lg px-2.5 py-1.5">
                 <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">Kedudukan Kelas</span>
                 <span id="slip-meta-rank-class" class="block font-extrabold text-royal-900 mt-0.5 leading-tight">-</span>
               </div>
-              <div class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded-lg px-2.5 py-1.5">
+              <div id="slip-cell-rank-year" class="slip-meta-cell bg-royal-50/70 border border-royal-900/25 rounded-lg px-2.5 py-1.5">
                 <span class="block text-[8.5px] font-bold text-royal-900 uppercase leading-none">Kedudukan Tahun</span>
                 <span id="slip-meta-rank-year" class="block font-extrabold text-royal-900 mt-0.5 leading-tight">-</span>
               </div>
             </div>
 
             <!-- 3. JADUAL KEPUTUSAN 7 SUBJEK KAFA (PADAT) -->
-            <div class="w-full">
+            <div id="slip-body-stack" class="flex flex-col">
+            <div id="slip-table-wrap" class="w-full order-1">
               <table class="slip-marks-table w-full border-collapse mb-1.5 text-[10.5px] sm:text-xs">
                 <thead>
                   <tr class="bg-royal-900 text-white border border-royal-900">
@@ -559,7 +669,7 @@
             </div>
 
             <!-- 4. RINGKASAN PRESTASI KESELURUHAN (1 BARIS 5 KOTAK) -->
-            <div class="slip-summary-grid grid grid-cols-5 gap-1 mb-1.5">
+            <div id="slip-summary-wrap" class="slip-summary-grid grid grid-cols-5 gap-1 mb-1.5 order-2">
               <div class="slip-summary-box bg-royal-50 border border-royal-900/25 rounded p-1 sm:p-1.5 text-center">
                 <p class="slip-summary-label text-[8px] sm:text-[9px] font-bold text-slate-500 uppercase leading-tight">Jumlah</p>
                 <p id="slip-total" class="slip-summary-val text-[11px] sm:text-sm font-extrabold text-royal-900 leading-tight">0/700</p>
@@ -582,8 +692,9 @@
               </div>
             </div>
 
+            </div>
             <!-- 5. KOTAK ULASAN GURU KELAS (PADAT) -->
-            <div class="slip-ulasan-box bg-slate-50 border border-slate-300 rounded p-1.5 sm:p-2 mb-1.5">
+            <div id="slip-ulasan-wrap" class="slip-ulasan-box bg-slate-50 border border-slate-300 rounded p-1.5 sm:p-2 mb-1.5">
               <div class="flex items-center justify-between mb-0.5">
                 <span class="text-[9.5px] sm:text-[11px] font-extrabold text-royal-900 uppercase">Ulasan Guru:</span>
                 <span id="slip-overall-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-royal-900 text-gold-400">CEMERLANG</span>
@@ -597,7 +708,7 @@
             </div>
 
             <!-- 6. PENGESAHAN RINGKAS SKRIN & TANDATANGAN PENUH CETAKAN A5 -->
-            <div class="slip-sign-grid hidden print:grid grid-cols-3 gap-3 pt-2 border-t border-slate-300 text-center text-[11px] sm:text-xs">
+            <div id="slip-sign-wrap" class="slip-sign-grid hidden print:grid grid-cols-3 gap-3 pt-2 border-t border-slate-300 text-center text-[11px] sm:text-xs">
               <div class="slip-sign-box flex flex-col justify-between">
                 <p class="font-semibold text-slate-600">Disediakan oleh:</p>
                 <div class="slip-sign-space h-12 sm:h-14 flex items-end justify-center">
@@ -1029,7 +1140,7 @@
               <textarea
                 id="csv-paste-area"
                 rows="4"
-                placeholder="Nama,No MyKid,Kelas,Al-Quran,Akidah,Ibadah,Sirah,Adab,Jawi dan Khat,Lughah Al-Quran,Guru Kelas&#10;MUHAMMAD AMMAR BIN ZULKIFLI,150412065123,5 SYAFIE,92,88,90,85,94,89,86,USTAZAH NORAZLINA"
+                placeholder="Nama,No Kad Pengenalan,Kelas,Al-Quran,Akidah,Ibadah,Sirah,Adab,Jawi dan Khat,Lughah Al-Quran,Guru Kelas&#10;MUHAMMAD AMMAR BIN ZULKIFLI,150412065123,5 SYAFIE,92,88,90,85,94,89,86,USTAZAH NORAZLINA"
                 class="w-full p-2.5 text-xs font-mono bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:border-royal-900"
               ></textarea>
             </div>
@@ -1087,7 +1198,7 @@
                   <input type="text" id="m-nama" required placeholder="Contoh: NUR AISYAH BINTI AHMAD" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl uppercase font-semibold" />
                 </div>
                 <div>
-                  <label class="block font-bold text-slate-700 mb-1">No. MyKid / KP (Tanpa Sengkang) *</label>
+                  <label class="block font-bold text-slate-700 mb-1">No. Kad Pengenalan (Tanpa Sengkang) *</label>
                   <input type="text" id="m-mykid" required inputmode="numeric" placeholder="Contoh: 160512065432" oninput="sanitizeMyKidInput(this)" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold" />
                 </div>
                 <div>
@@ -1152,7 +1263,7 @@
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-royal-200/70">
-                  <span class="text-[11px] font-semibold text-slate-600">Isi nama, No. MyKid &amp; markah (0–100 atau TH). Baris kosong diabaikan.</span>
+                  <span class="text-[11px] font-semibold text-slate-600">Isi nama, No. Kad Pengenalan &amp; markah (0–100 atau TH). Baris kosong diabaikan.</span>
                   <div class="flex items-center gap-1.5">
                     <button type="button" onclick="addBulkRows(1)" class="px-2.5 py-1.5 rounded-lg bg-white border border-royal-300 text-royal-900 font-bold hover:bg-gold-50">
                       + 1 Baris
@@ -1201,7 +1312,7 @@
                     type="text"
                     id="manage-search-input"
                     oninput="debouncedManageSearch()"
-                    placeholder="Cari Nama Murid atau No. MyKid..."
+                    placeholder="Cari Nama Murid atau No. Kad Pengenalan..."
                     class="w-full pl-3 pr-8 py-2.5 text-xs font-semibold border border-slate-300 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900"
                   />
                   <button
@@ -10555,14 +10666,14 @@
       const query = inputEl.value.trim();
 
       if (!query) {
-        showToast('Sila masukkan No. MyKid atau No. Kad Pengenalan murid.', 'warning');
+        showToast('Sila masukkan No. Kad Pengenalan murid.', 'warning');
         inputEl.focus();
         return;
       }
 
       const found = studentByMyKidMap.get(query) || studentsData.find(s => String(s.mykid).replace(/[^0-9]/g, '') === query);
       if (!found) {
-        showToast(`Tiada rekod murid ditemui bagi No. MyKid "${query}". Sila semak semula nombor MyKid / KP murid.`, 'error');
+        showToast(`Tiada rekod murid ditemui bagi No. Kad Pengenalan "${query}". Sila semak semula nombor kad pengenalan murid.`, 'error');
         return;
       }
 
@@ -10658,6 +10769,7 @@
         mainEl.classList.add('mt-2', 'pb-4');
       }
 
+      if (typeof applySlipPrintSettings === 'function') applySlipPrintSettings();
       const slipSection = document.getElementById('slip-section');
       slipSection.classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -10785,110 +10897,568 @@
       sendWhatsAppToStudent(mykid);
     }
 
-    function buildSlipPdfFileName(stu) {
-      const cleanName = String(stu.nama || 'MURID').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
-      const cleanClass = String(stu.kelas || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-      return `Slip_Keputusan_${cleanName}${cleanClass ? '_' + cleanClass : ''}.pdf`;
+    const STORAGE_KEY_SLIP_PRINT_CFG = 'kafa_skess_slip_print_cfg_v1';
+    const DEFAULT_SLIP_PRINT_CFG = {
+      paperPreset: 'a6-portrait',
+      marginMm: 5,
+      printMode: 'preset',
+      sectionOrder: 'table-first',
+      showLogo: true,
+      showJawiAddr: true,
+      showIc: true,
+      showRank: true,
+      showUlasan: true,
+      showSign: true
+    };
+
+    const SLIP_PAPER_SPECS = {
+      'a6-portrait':  { label: 'A6 Potret (105 × 148 mm) • Tampal Buku A5', cssSize: '105mm 148mm', wMm: 105, hMm: 148, wPt: 297.64, hPt: 419.53, canvasW: 1240, canvasH: 1748, landscape: false },
+      'a6-landscape': { label: 'A6 Landskap (148 × 105 mm)', cssSize: '148mm 105mm', wMm: 148, hMm: 105, wPt: 419.53, hPt: 297.64, canvasW: 1748, canvasH: 1240, landscape: true },
+      'a5-portrait':  { label: 'A5 Potret (148 × 210 mm) • Laporan Lengkap', cssSize: '148mm 210mm', wMm: 148, hMm: 210, wPt: 419.53, hPt: 595.28, canvasW: 1240, canvasH: 1759, landscape: false },
+      'a4-portrait':  { label: 'A4 Potret (210 × 297 mm) • Rasmi Sekolah', cssSize: '210mm 297mm', wMm: 210, hMm: 297, wPt: 595.28, hPt: 841.89, canvasW: 1240, canvasH: 1754, landscape: false }
+    };
+
+    function getSlipPrintConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_SLIP_PRINT_CFG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...DEFAULT_SLIP_PRINT_CFG, ...parsed };
+        }
+      } catch (e) {}
+      return { ...DEFAULT_SLIP_PRINT_CFG };
     }
 
-    async function generateAndDownloadSlipPdf(stu) {
-      if (!stu) return false;
-      if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
-        return false;
+    function saveSlipPrintConfig(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEY_SLIP_PRINT_CFG, JSON.stringify(cfg));
+      } catch (e) {}
+    }
+
+    function syncSlipPrintConfigUI(cfg) {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
+      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      setVal('cfg-paper-preset', cfg.paperPreset);
+      setVal('cfg-margin-mm', cfg.marginMm);
+      setVal('cfg-print-mode', cfg.printMode);
+      setVal('cfg-section-order', cfg.sectionOrder);
+      setChk('cfg-show-logo', cfg.showLogo);
+      setChk('cfg-show-jawi-addr', cfg.showJawiAddr);
+      setChk('cfg-show-ic', cfg.showIc);
+      setChk('cfg-show-rank', cfg.showRank);
+      setChk('cfg-show-ulasan', cfg.showUlasan);
+      setChk('cfg-show-sign', cfg.showSign);
+
+      const spec = SLIP_PAPER_SPECS[cfg.paperPreset] || SLIP_PAPER_SPECS['a6-portrait'];
+      const sumEl = document.getElementById('slip-cfg-summary');
+      if (sumEl) {
+        const modeTxt = cfg.printMode === 'free' ? 'Bebas Pelayar' : `Margin ${cfg.marginMm}mm`;
+        sumEl.textContent = `${spec.label} • ${modeTxt}`;
+      }
+    }
+
+    function applySlipPrintSettings() {
+      const cfg = getSlipPrintConfig();
+      syncSlipPrintConfigUI(cfg);
+      const spec = SLIP_PAPER_SPECS[cfg.paperPreset] || SLIP_PAPER_SPECS['a6-portrait'];
+
+      // Kemas kini @page dinamik (sentiasa boleh diubah atau set Bebas oleh pengguna)
+      const dynStyle = document.getElementById('dynamic-slip-print-style');
+      if (dynStyle) {
+        if (cfg.printMode === 'free') {
+          dynStyle.textContent = `@media print { @page { margin: ${cfg.marginMm}mm; } }`;
+        } else {
+          dynStyle.textContent = `@media print { @page { size: ${spec.cssSize}; margin: ${cfg.marginMm}mm; } }`;
+        }
       }
 
-      const prevSelected = currentSelectedStudent;
-      const slipSection = document.getElementById('slip-section');
-      const wasSlipHidden = slipSection ? slipSection.classList.contains('hidden') : true;
-      const needsTempRender = wasSlipHidden || !prevSelected || prevSelected.mykid !== stu.mykid;
-
-      // Simpan keadaan paparan seksyen utama supaya tidak berkelip jika dipanggil dari Senarai Rekod
-      const toggleIds = ['hero-header', 'search-card', 'grading-guide-card', 'center-info-card', 'page-footer'];
-      const prevHiddenMap = toggleIds.map(id => {
+      // Togol komponen pada slip skrin & cetakan
+      const toggleEl = (id, show) => {
         const el = document.getElementById(id);
-        return { el, hidden: el ? el.classList.contains('hidden') : false };
-      });
-      const prevScrollY = window.scrollY;
+        if (!el) return;
+        el.classList.toggle('hidden', !show);
+      };
+      toggleEl('slip-logo-slot', cfg.showLogo);
+      toggleEl('slip-pahang-slot', cfg.showLogo);
+      toggleEl('slip-school-jawi', cfg.showJawiAddr);
+      toggleEl('slip-school-sub', cfg.showJawiAddr);
+      toggleEl('slip-cell-ic', cfg.showIc);
+      toggleEl('slip-cell-rank-class', cfg.showRank);
+      toggleEl('slip-cell-rank-year', cfg.showRank);
+      toggleEl('slip-ulasan-wrap', cfg.showUlasan);
 
-      let offscreenHost = null;
+      const signEl = document.getElementById('slip-sign-wrap');
+      if (signEl) {
+        signEl.classList.toggle('print:grid', cfg.showSign);
+        if (!cfg.showSign) signEl.classList.add('hidden');
+      }
+
+      const tblWrap = document.getElementById('slip-table-wrap');
+      const sumWrap = document.getElementById('slip-summary-wrap');
+      if (tblWrap && sumWrap) {
+        if (cfg.sectionOrder === 'summary-first') {
+          sumWrap.classList.remove('order-2'); sumWrap.classList.add('order-1');
+          tblWrap.classList.remove('order-1'); tblWrap.classList.add('order-2');
+        } else {
+          tblWrap.classList.remove('order-2'); tblWrap.classList.add('order-1');
+          sumWrap.classList.remove('order-1'); sumWrap.classList.add('order-2');
+        }
+      }
+    }
+
+    function toggleSlipPrintConfigPanel() {
+      const panel = document.getElementById('slip-print-config-panel');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      applySlipPrintSettings();
+    }
+
+    function onSlipPrintConfigChange() {
+      const cfg = {
+        paperPreset: document.getElementById('cfg-paper-preset')?.value || 'a6-portrait',
+        marginMm: Number(document.getElementById('cfg-margin-mm')?.value || 5),
+        printMode: document.getElementById('cfg-print-mode')?.value || 'preset',
+        sectionOrder: document.getElementById('cfg-section-order')?.value || 'table-first',
+        showLogo: !!document.getElementById('cfg-show-logo')?.checked,
+        showJawiAddr: !!document.getElementById('cfg-show-jawi-addr')?.checked,
+        showIc: !!document.getElementById('cfg-show-ic')?.checked,
+        showRank: !!document.getElementById('cfg-show-rank')?.checked,
+        showUlasan: !!document.getElementById('cfg-show-ulasan')?.checked,
+        showSign: !!document.getElementById('cfg-show-sign')?.checked
+      };
+      saveSlipPrintConfig(cfg);
+      applySlipPrintSettings();
+    }
+
+    function resetSlipPrintConfig() {
+      saveSlipPrintConfig({ ...DEFAULT_SLIP_PRINT_CFG });
+      applySlipPrintSettings();
+      showToast('Tetapan dipulihkan ke lalai: A6 Potret (105 × 148 mm).', 'info');
+    }
+
+    function buildSlipPdfFileName(stu, cfg) {
+      const cleanName = String(stu.nama || 'MURID').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 36);
+      const cleanClass = String(stu.kelas || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      const sizeTag = ((cfg && cfg.paperPreset) || 'a6-portrait').split('-')[0].toUpperCase();
+      return `Slip_${sizeTag}_${cleanName}${cleanClass ? '_' + cleanClass : ''}.pdf`;
+    }
+
+    function buildPdfBlobFromJpegDataUrl(jpegDataUrl, imgWidthPx, imgHeightPx, pageWpt = 297.64, pageHpt = 419.53) {
+      const base64 = jpegDataUrl.split(',')[1] || '';
+      const binStr = atob(base64);
+      const imgBytes = new Uint8Array(binStr.length);
+      for (let i = 0; i < binStr.length; i++) {
+        imgBytes[i] = binStr.charCodeAt(i);
+      }
+
+      const enc = new TextEncoder();
+      const parts = [];
+      const offsets = [0];
+      let byteLen = 0;
+
+      const pushStr = (s) => {
+        const b = enc.encode(s);
+        parts.push(b);
+        byteLen += b.length;
+      };
+      const pushBytes = (b) => {
+        parts.push(b);
+        byteLen += b.length;
+      };
+
+      const contentStream = `q\n${pageWpt.toFixed(2)} 0 0 ${pageHpt.toFixed(2)} 0 0 cm\n/Im0 Do\nQ\n`;
+
+      pushStr('%PDF-1.4\n');
+
+      offsets.push(byteLen);
+      pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+      offsets.push(byteLen);
+      pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+      offsets.push(byteLen);
+      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageWpt.toFixed(2)} ${pageHpt.toFixed(2)}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+
+      offsets.push(byteLen);
+      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidthPx} /Height ${imgHeightPx} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+      pushBytes(imgBytes);
+      pushStr('\nendstream\nendobj\n');
+
+      offsets.push(byteLen);
+      pushStr(`5 0 obj\n<< /Length ${contentStream.length} >>\nstream\n${contentStream}endstream\nendobj\n`);
+
+      const xrefStart = byteLen;
+      pushStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+      for (let i = 1; i < offsets.length; i++) {
+        pushStr(String(offsets[i]).padStart(10, '0') + ' 00000 n \n');
+      }
+      pushStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+      return new Blob(parts, { type: 'application/pdf' });
+    }
+
+    function drawRoundedRectCanvas(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, align = 'left') {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let currY = y;
+      ctx.textAlign = align;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line ? line + ' ' + words[n] : words[n];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, currY);
+          line = words[n];
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currY);
+        currY += lineHeight;
+      }
+      return currY;
+    }
+
+    function drawDomLogoOnCanvas(ctx, slotId, x, y, size) {
+      const img = document.querySelector(`#${slotId} img`);
+      if (!img || !img.complete || !img.naturalWidth) return;
       try {
-        if (needsTempRender) {
-          displayStudentSlip(stu);
+        const ratio = Math.min(size / img.naturalWidth, size / img.naturalHeight);
+        const w = img.naturalWidth * ratio;
+        const h = img.naturalHeight * ratio;
+        ctx.drawImage(img, x + (size - w) / 2, y + (size - h) / 2, w, h);
+      } catch (e) {}
+    }
+
+    function generateAndDownloadSlipPdf(stu) {
+      if (!stu) return false;
+      try {
+        const cfg = getSlipPrintConfig();
+        const spec = SLIP_PAPER_SPECS[cfg.paperPreset] || SLIP_PAPER_SPECS['a6-portrait'];
+        const perf = computeStudentPerformance(stu);
+        const ranks = computeRankings(stu);
+        const examTitle = (typeof getActiveExamTitle === 'function' ? getActiveExamTitle() : 'PEPERIKSAAN KAFA 2026').toUpperCase();
+        const schoolName = (schoolInfo?.name || 'KAFA SEKOLAH KEBANGSAAN SUNGAI SOI').toUpperCase();
+        const schoolJawi = schoolInfo?.jawiName || 'كافا سكوله كبڠساءن سوڠاي سوي';
+        const schoolAddr = schoolInfo?.address || '25150 KUANTAN, PAHANG DARUL MAKMUR';
+        const schoolCode = schoolInfo?.code || 'CBA4104';
+
+        const W = spec.canvasW;
+        const H = spec.canvasH;
+        const pxPerMm = W / spec.wMm;
+        const mPx = Math.max(16, Math.round((cfg.marginMm || 5) * pxPerMm));
+        const innerX = mPx + 14;
+        const innerW = W - innerX * 2;
+        const isLand = !!spec.landscape;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        // Latar putih & bingkai rasmi
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.strokeStyle = '#0B2C6B';
+        ctx.lineWidth = isLand ? 4.5 : 5;
+        drawRoundedRectCanvas(ctx, mPx, mPx, W - mPx * 2, H - mPx * 2, 14);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 2;
+        drawRoundedRectCanvas(ctx, mPx + 8, mPx + 8, W - (mPx + 8) * 2, H - (mPx + 8) * 2, 10);
+        ctx.stroke();
+
+        let y = mPx + (isLand ? 20 : 28);
+        const logoSize = isLand ? 82 : 98;
+        if (cfg.showLogo) {
+          drawDomLogoOnCanvas(ctx, 'slip-logo-slot', innerX + 6, y, logoSize);
+          drawDomLogoOnCanvas(ctx, 'slip-pahang-slot', W - innerX - logoSize - 6, y, logoSize);
         }
-        const slipEl = document.getElementById('slip-sheet');
-        if (!slipEl) return false;
 
-        // Klon ke kontena luar skrin selebar paparan desktop (672px) supaya susun atur PDF konsisten & penuh
-        offscreenHost = document.createElement('div');
-        offscreenHost.style.position = 'fixed';
-        offscreenHost.style.left = '-12000px';
-        offscreenHost.style.top = '0';
-        offscreenHost.style.width = '672px';
-        offscreenHost.style.background = '#ffffff';
-        offscreenHost.style.zIndex = '-1';
-        const clone = slipEl.cloneNode(true);
-        clone.style.width = '672px';
-        clone.style.maxWidth = '672px';
-        clone.style.margin = '0';
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
-
-        const canvas = await window.html2canvas(clone, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          logging: false
-        });
-
-        const imgData = canvas.toDataURL('image/jpeg', 0.95);
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const pageW = pdf.internal.pageSize.getWidth();
-        const pageH = pdf.internal.pageSize.getHeight();
-        const margin = 10;
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
-
-        let renderW = maxW;
-        let renderH = (canvas.height * renderW) / canvas.width;
-        if (renderH > maxH) {
-          renderH = maxH;
-          renderW = (canvas.width * renderH) / canvas.height;
+        ctx.fillStyle = '#0B2C6B';
+        ctx.textAlign = 'center';
+        if (cfg.showJawiAddr) {
+          ctx.font = `bold ${isLand ? 26 : 30}px Amiri, serif`;
+          ctx.fillText(schoolJawi, W / 2, y + (isLand ? 24 : 28));
+          y += isLand ? 34 : 40;
+        } else {
+          y += 12;
         }
-        const offsetX = (pageW - renderW) / 2;
-        pdf.addImage(imgData, 'JPEG', offsetX, margin, renderW, renderH);
-        pdf.save(buildSlipPdfFileName(stu));
+
+        ctx.font = `bold ${isLand ? 23 : 26}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText(schoolName, W / 2, y + 18);
+        y += 28;
+
+        if (cfg.showJawiAddr) {
+          ctx.fillStyle = '#475569';
+          ctx.font = `600 ${isLand ? 14 : 16}px "Plus Jakarta Sans", Arial, sans-serif`;
+          ctx.fillText(`KOD SEKOLAH: ${schoolCode} • ${schoolAddr}`, W / 2, y + 12);
+          y += 22;
+        }
+
+        const pillW = Math.min(innerW - (cfg.showLogo ? logoSize * 2 + 24 : 40), isLand ? 820 : 760);
+        ctx.fillStyle = '#0B2C6B';
+        drawRoundedRectCanvas(ctx, (W - pillW) / 2, y + 4, pillW, isLand ? 34 : 38, 8);
+        ctx.fill();
+        ctx.fillStyle = '#F3C623';
+        ctx.font = `bold ${isLand ? 16 : 19}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText(`SLIP KEPUTUSAN • ${examTitle}`, W / 2, y + (isLand ? 26 : 29));
+        y += isLand ? 48 : 54;
+
+        ctx.strokeStyle = '#0B2C6B';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(innerX, y);
+        ctx.lineTo(W - innerX, y);
+        ctx.stroke();
+        y += isLand ? 12 : 16;
+
+        // Kotak Maklumat Murid
+        const metaH = isLand ? 86 : 112;
+        ctx.fillStyle = '#F4F7FE';
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.5;
+        drawRoundedRectCanvas(ctx, innerX, y, innerW, metaH, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        const leftColX = innerX + 18;
+        const rightColX = innerX + Math.round(innerW * 0.56);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#64748B';
+        ctx.font = `bold ${isLand ? 13 : 15}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText('NAMA MURID', leftColX, y + (isLand ? 20 : 25));
+        ctx.fillText('TAHUN / KELAS', rightColX, y + (isLand ? 20 : 25));
+
+        ctx.fillStyle = '#06183D';
+        ctx.font = `bold ${isLand ? 17 : 20}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText(String(stu.nama || '-').slice(0, 42), leftColX, y + (isLand ? 40 : 48));
+        ctx.fillText(String(stu.kelas || '-'), rightColX, y + (isLand ? 40 : 48));
+
+        ctx.fillStyle = '#64748B';
+        ctx.font = `bold ${isLand ? 13 : 15}px "Plus Jakarta Sans", Arial, sans-serif`;
+        if (cfg.showIc) {
+          ctx.fillText('NO. KAD PENGENALAN', leftColX, y + (isLand ? 60 : 75));
+        }
+        ctx.fillText('GURU KELAS', rightColX, y + (isLand ? 60 : 75));
+
+        ctx.fillStyle = '#06183D';
+        ctx.font = `bold ${isLand ? 16 : 19}px "Plus Jakarta Sans", Arial, sans-serif`;
+        if (cfg.showIc) {
+          ctx.fillText(formatMyKidDisplay(stu.mykid), leftColX, y + (isLand ? 78 : 98));
+        }
+        ctx.font = `bold ${isLand ? 15 : 17}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText(String(stu.guruKelas || '-').slice(0, 34), rightColX, y + (isLand ? 78 : 98));
+        y += metaH + (isLand ? 12 : 16);
+
+        const drawMarksTableSection = () => {
+          const colWidths = [0.07, 0.47, 0.14, 0.11, 0.21].map(r => Math.round(innerW * r));
+          const colX = [innerX];
+          for (let i = 0; i < colWidths.length; i++) colX.push(colX[i] + colWidths[i]);
+          colX[colX.length - 1] = innerX + innerW;
+
+          const thH = isLand ? 34 : 40;
+          ctx.fillStyle = '#0B2C6B';
+          ctx.fillRect(innerX, y, innerW, thH);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = `bold ${isLand ? 14 : 17}px "Plus Jakarta Sans", Arial, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.fillText('BIL', (colX[0] + colX[1]) / 2, y + thH * 0.65);
+          ctx.textAlign = 'left';
+          ctx.fillText('MATA PELAJARAN', colX[1] + 12, y + thH * 0.65);
+          ctx.textAlign = 'center';
+          ctx.fillText('MARKAH', (colX[2] + colX[3]) / 2, y + thH * 0.65);
+          ctx.fillText('GRED', (colX[3] + colX[4]) / 2, y + thH * 0.65);
+          ctx.fillText('TAHAP', (colX[4] + colX[5]) / 2, y + thH * 0.65);
+          y += thH;
+
+          const rowH = isLand
+            ? (perf.evaluated.length > 8 ? 32 : 36)
+            : (perf.evaluated.length > 8 ? 40 : 48);
+
+          perf.evaluated.forEach((item, idx) => {
+            ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F8FAFC';
+            ctx.fillRect(innerX, y, innerW, rowH);
+            ctx.strokeStyle = '#E2E8F0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(innerX, y, innerW, rowH);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = `bold ${isLand ? 14 : 17}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.fillText(String(item.bil), (colX[0] + colX[1]) / 2, y + rowH * 0.64);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#0F172A';
+            ctx.fillText(String(item.subject || ''), colX[1] + 12, y + rowH * 0.64);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = item.displayMark === 'TH' ? '#E11D48' : '#0B2C6B';
+            ctx.fillText(item.displayMark === 'TH' ? 'TH' : `${item.displayMark}%`, (colX[2] + colX[3]) / 2, y + rowH * 0.64);
+
+            const gCol = item.grade === 'A' ? '#047857' : (item.grade === 'B' ? '#0369A1' : (item.grade === 'C' ? '#B45309' : (item.grade === 'D' ? '#BE123C' : '#64748B')));
+            ctx.fillStyle = gCol;
+            ctx.fillText(String(item.grade || '-'), (colX[3] + colX[4]) / 2, y + rowH * 0.64);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = `600 ${isLand ? 14 : 16}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(String(item.tahap || '-'), (colX[4] + colX[5]) / 2, y + rowH * 0.64);
+            y += rowH;
+          });
+          y += isLand ? 12 : 16;
+        };
+
+        const drawSummarySection = () => {
+          const cards = [
+            ['JUMLAH MARKAH', `${perf.totalMarks} / ${perf.maxMarks} (${perf.percentage.toFixed(2)}%)`],
+            ['BILANGAN GRED', perf.gradeSummaryStr || '-']
+          ];
+          if (cfg.showRank) {
+            cards.push(['KEDUDUKAN', `Kelas: ${ranks.classRank} | Tahun: ${ranks.darjahRank}`]);
+          }
+          const gap = 14;
+          const boxW = (innerW - gap * (cards.length - 1)) / cards.length;
+          const boxH = isLand ? 62 : 76;
+
+          cards.forEach((card, i) => {
+            const bx = innerX + i * (boxW + gap);
+            ctx.fillStyle = '#FEFBEB';
+            ctx.strokeStyle = '#D4AF37';
+            ctx.lineWidth = 1.5;
+            drawRoundedRectCanvas(ctx, bx, y, boxW, boxH, 8);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#92400E';
+            ctx.font = `bold ${isLand ? 12 : 14}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(card[0], bx + boxW / 2, y + (isLand ? 22 : 26));
+            ctx.fillStyle = '#06183D';
+            ctx.font = `bold ${isLand ? 16 : 19}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(card[1], bx + boxW / 2, y + (isLand ? 48 : 56));
+          });
+          y += boxH + (isLand ? 12 : 16);
+        };
+
+        if (cfg.sectionOrder === 'summary-first') {
+          drawSummarySection();
+          drawMarksTableSection();
+        } else {
+          drawMarksTableSection();
+          drawSummarySection();
+        }
+
+        // Ulasan Guru
+        if (cfg.showUlasan) {
+          const ulasanH = isLand ? 114 : 145;
+          const overallLabel = String(perf.overallTier.tahap || 'LULUS').toUpperCase();
+          ctx.fillStyle = '#F4F7FE';
+          ctx.strokeStyle = '#0B2C6B';
+          ctx.lineWidth = 1.5;
+          drawRoundedRectCanvas(ctx, innerX, y, innerW, ulasanH, 10);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#0B2C6B';
+          ctx.font = `bold ${isLand ? 15 : 18}px "Plus Jakarta Sans", Arial, sans-serif`;
+          ctx.fillText(`KEPUTUSAN KESELURUHAN: ${overallLabel}`, W / 2, y + (isLand ? 24 : 30));
+
+          ctx.fillStyle = '#06183D';
+          ctx.font = `bold ${isLand ? 20 : 23}px Amiri, serif`;
+          ctx.fillText(String(stu.customUlasanJawi || perf.overallTier.ulasanJawi || ''), W / 2, y + (isLand ? 56 : 70));
+
+          ctx.fillStyle = '#334155';
+          ctx.font = `600 ${isLand ? 14 : 17}px "Plus Jakarta Sans", Arial, sans-serif`;
+          wrapCanvasText(ctx, stu.customUlasanRumi || perf.overallTier.ulasanRumi || '', W / 2, y + (isLand ? 84 : 104), innerW - 48, isLand ? 20 : 24, 'center');
+          y += ulasanH + (isLand ? 12 : 18);
+        }
+
+        // Ruangan Tandatangan
+        if (cfg.showSign) {
+          const sigY = Math.max(y + 10, H - mPx - (isLand ? 125 : 175));
+          const ketuaName = (schoolInfo?.ketuaGuru || 'USTAZAH ASMAA BINTI SHAFIE').toUpperCase();
+          const sigCols = [
+            ['Guru Kelas', stu.guruKelas || ''],
+            ['Ketua Guru / Guru Besar KAFA', ketuaName],
+            ['Pengesahan Ibu Bapa / Penjaga', '']
+          ];
+          const sigW = innerW / 3;
+          sigCols.forEach((sc, idx) => {
+            const cx = innerX + idx * sigW + sigW / 2;
+            ctx.strokeStyle = '#64748B';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(cx - (isLand ? 140 : 120), sigY + (isLand ? 38 : 54));
+            ctx.lineTo(cx + (isLand ? 140 : 120), sigY + (isLand ? 38 : 54));
+            ctx.stroke();
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#0F172A';
+            ctx.font = `bold ${isLand ? 14 : 16}px "Plus Jakarta Sans", Arial, sans-serif`;
+            ctx.fillText(sc[0], cx, sigY + (isLand ? 58 : 78));
+            if (sc[1]) {
+              ctx.fillStyle = '#475569';
+              ctx.font = `600 ${isLand ? 12 : 14}px "Plus Jakarta Sans", Arial, sans-serif`;
+              ctx.fillText(String(sc[1]).slice(0, 30), cx, sigY + (isLand ? 76 : 98));
+            }
+          });
+        }
+
+        const dateStr = new Date().toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748B';
+        ctx.font = `600 ${isLand ? 12 : 14}px "Plus Jakarta Sans", Arial, sans-serif`;
+        ctx.fillText(`Saiz: ${spec.wMm}×${spec.hMm}mm • Tarikh PDF: ${dateStr} • ${schoolCode}`, W - innerX, H - mPx - 16);
+
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.94);
+        const pdfBlob = buildPdfBlobFromJpegDataUrl(jpegDataUrl, W, H, spec.wPt, spec.hPt);
+        const blobUrl = URL.createObjectURL(pdfBlob);
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = buildSlipPdfFileName(stu, cfg);
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        setTimeout(() => {
+          if (link.parentNode) link.parentNode.removeChild(link);
+          URL.revokeObjectURL(blobUrl);
+        }, 4000);
         return true;
       } catch (err) {
         return false;
-      } finally {
-        if (offscreenHost && offscreenHost.parentNode) {
-          offscreenHost.parentNode.removeChild(offscreenHost);
-        }
-        if (needsTempRender) {
-          if (prevSelected && !wasSlipHidden) {
-            displayStudentSlip(prevSelected);
-          } else {
-            if (slipSection) slipSection.classList.add('hidden');
-            prevHiddenMap.forEach(item => {
-              if (item.el) {
-                if (item.hidden) item.el.classList.add('hidden');
-                else item.el.classList.remove('hidden');
-              }
-            });
-            const mainEl = document.getElementById('app-main');
-            if (mainEl) {
-              mainEl.classList.add('-mt-9', 'sm:-mt-10', 'pb-12');
-              mainEl.classList.remove('mt-2', 'pb-4');
-            }
-            currentSelectedStudent = prevSelected;
-          }
-          window.scrollTo({ top: prevScrollY, behavior: 'auto' });
-        }
       }
     }
 
-    async function sendWhatsAppToStudent(mykid) {
+    function downloadCurrentSlipPdf() {
+      if (!currentSelectedStudent) return;
+      const cfg = getSlipPrintConfig();
+      const pdfName = buildSlipPdfFileName(currentSelectedStudent, cfg);
+      const ok = generateAndDownloadSlipPdf(currentSelectedStudent);
+      if (ok) {
+        showToast(`Fail PDF (${pdfName}) berjaya dimuat turun!`, 'success');
+      } else {
+        showToast('Tidak dapat menjana PDF. Sila guna butang Print Slip.', 'warning');
+      }
+    }
+
+    function sendWhatsAppToStudent(mykid) {
       const stu = studentsData.find(s => s.mykid === mykid);
       if (!stu) return;
       const intl = formatIntlPhoneMY(stu.noTel);
@@ -10901,9 +11471,9 @@
         return;
       }
 
-      showToast(`Menjana fail PDF slip keputusan ${stu.nama}...`, 'info');
-      const pdfName = buildSlipPdfFileName(stu);
-      const pdfOk = await generateAndDownloadSlipPdf(stu);
+      const cfg = getSlipPrintConfig();
+      const pdfName = buildSlipPdfFileName(stu, cfg);
+      const pdfOk = generateAndDownloadSlipPdf(stu);
 
       const examTitle = (typeof getActiveExamTitle === 'function' ? getActiveExamTitle() : 'PEPERIKSAAN KAFA 2026').toUpperCase();
       const msg = [
@@ -10918,12 +11488,14 @@
       ].join('\n');
 
       const url = `https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      setTimeout(() => {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }, 350);
 
       if (pdfOk) {
-        showToast(`PDF (${pdfName}) dimuat turun & WhatsApp penjaga dibuka. Sila lampirkan fail PDF tersebut dalam perbualan.`, 'success');
+        showToast(`PDF (${pdfName}) berjaya dijana & WhatsApp penjaga dibuka. Sila lampirkan fail PDF tersebut dalam perbualan.`, 'success');
       } else {
-        showToast('WhatsApp penjaga dibuka. Jika PDF tidak dimuat turun secara automatik, guna butang Print Slip > Simpan PDF.', 'warning');
+        showToast('Tidak dapat menjana PDF secara automatik. Sila guna butang Print Slip > Simpan PDF.', 'warning');
       }
     }
 
@@ -11516,7 +12088,7 @@
     function downloadCSVTemplate() {
       const headers = [
         'Nama',
-        'No MyKid',
+        'No Kad Pengenalan',
         'Kelas',
         'Al-Quran',
         'Akidah',
@@ -11673,7 +12245,7 @@
       });
 
       if (parsedStudents.length === 0) {
-        showToast('Format data tidak dapat dibaca. Pastikan baris mengandungi Nama, No. MyKid dan markah 7 subjek.', 'error');
+        showToast('Format data tidak dapat dibaca. Pastikan baris mengandungi Nama, No. Kad Pengenalan dan markah 7 subjek.', 'error');
         return;
       }
 
@@ -11801,7 +12373,7 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <input type="text" data-field="nama" placeholder="Nama Penuh Murid" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg uppercase font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
-            <input type="text" data-field="mykid" inputmode="numeric" oninput="sanitizeMyKidInput(this)" placeholder="No. MyKid / KP (cth: 160512065432)" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
+            <input type="text" data-field="mykid" inputmode="numeric" oninput="sanitizeMyKidInput(this)" placeholder="No. Kad Pengenalan (cth: 160512065432)" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
             <input type="tel" data-field="notel" inputmode="tel" oninput="sanitizePhoneInput(this)" placeholder="No. Telefon Penjaga (cth: 0123456789)" class="w-full px-2.5 py-2 border border-slate-300 rounded-lg font-semibold text-xs bg-slate-50 focus:bg-white focus:outline-none focus:border-royal-900" />
           </div>
           <div class="grid grid-cols-3 sm:grid-cols-7 gap-1.5">
@@ -11875,7 +12447,7 @@
         if (!nama && !mykid) return;
 
         if (!nama || mykid.length < 6) {
-          errorMsg = `Baris #${idx + 1}: Sila lengkapkan Nama Penuh dan No. MyKid yang sah.`;
+          errorMsg = `Baris #${idx + 1}: Sila lengkapkan Nama Penuh dan No. Kad Pengenalan yang sah.`;
           return;
         }
 
@@ -11963,7 +12535,7 @@
       const noTel = (document.getElementById('m-notel')?.value || '').trim();
 
       if (!nama || mykid.length < 6) {
-        showToast('Sila isi Nama Penuh dan No. MyKid yang sah.', 'warning');
+        showToast('Sila isi Nama Penuh dan No. Kad Pengenalan yang sah.', 'warning');
         return;
       }
 
@@ -12536,7 +13108,7 @@
                   <tr class="bg-royal-900 text-white">
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">BIL</th>
                     <th class="border border-royal-800 px-2 py-1.5 text-left">NAMA MURID</th>
-                    <th class="border border-royal-800 px-1.5 py-1.5 text-center">NO. MYKID</th>
+                    <th class="border border-royal-800 px-1.5 py-1.5 text-center">NO. KAD PENGENALAN</th>
                     ${subjectsConfig.map(s => `<th class="border border-royal-800 px-1 py-1.5 text-center">${s.short || s.name.slice(0, 3).toUpperCase()}</th>`).join('')}
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">JUM</th>
                     <th class="border border-royal-800 px-1.5 py-1.5 text-center">%</th>

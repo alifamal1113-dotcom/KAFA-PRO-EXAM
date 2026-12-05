@@ -11,6 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- Penjana PDF Slip (html2canvas & jsPDF) -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -74,40 +78,6 @@
       line-height: 1.75;
     }
 
-    /* Mod Pratonton Kertas A5 di Skrin (148mm x 210mm) */
-    .a5-preview-stage {
-      background: #CBD5E1;
-      padding: 1.25rem 0.5rem;
-      border-radius: 1rem;
-      overflow-x: auto;
-    }
-
-    .a5-paper-frame {
-      width: 148mm;
-      min-height: 210mm;
-      max-width: 148mm;
-      margin: 0 auto;
-      padding: 6mm;
-      background: #FFFFFF;
-      box-shadow: 0 20px 45px rgba(11, 44, 107, 0.22), 0 0 0 1px rgba(11, 44, 107, 0.12);
-      border-radius: 2px;
-      box-sizing: border-box;
-    }
-
-    .a5-paper-frame .slip-header-title { font-size: 11.5pt !important; }
-    .a5-paper-frame .slip-jawi-title { font-size: 13pt !important; line-height: 1.45 !important; }
-    .a5-paper-frame .slip-sub-text { font-size: 7.5pt !important; }
-    .a5-paper-frame .slip-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 3px !important; margin: 4px 0 !important; }
-    .a5-paper-frame .slip-meta-cell { padding: 2.5px 5px !important; font-size: 7.5pt !important; }
-    .a5-paper-frame .slip-meta-full { grid-column: span 2 / span 2 !important; }
-    .a5-paper-frame .slip-marks-table th,
-    .a5-paper-frame .slip-marks-table td { padding: 3px 5px !important; font-size: 8pt !important; }
-    .a5-paper-frame .slip-summary-box { padding: 4px 6px !important; font-size: 7.8pt !important; }
-    .a5-paper-frame .slip-ulasan-box { padding: 5px 8px !important; }
-    .a5-paper-frame .slip-ulasan-jawi { font-size: 10.5pt !important; line-height: 1.5 !important; }
-    .a5-paper-frame .slip-ulasan-rumi { font-size: 7.5pt !important; }
-    .a5-paper-frame .slip-sign-box { padding-top: 4px !important; font-size: 7.3pt !important; }
-
     /* Pengoptimuman Cetakan Bebas (Guru Bebas Pilih Saiz Kertas & Susunan Di Pelayar) */
     @media print {
       @page {
@@ -152,7 +122,7 @@
         display: block !important;
       }
 
-      #a5-stage {
+      #slip-stage {
         background: transparent !important;
         width: 100% !important;
         max-width: 100% !important;
@@ -474,12 +444,12 @@
     <!-- Bahagian Paparan Slip Keputusan (Muat Dalam 1 Skrin untuk Screenshot) -->
     <section id="slip-section" class="hidden space-y-2.5 max-w-2xl mx-auto w-full">
 
-      <!-- Bar Tindakan Teratur (Grid Seimbang 6 Butang) -->
-      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-6 gap-1.5">
+      <!-- Bar Tindakan Teratur (Grid Seimbang 3 Butang) -->
+      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 grid grid-cols-1 sm:grid-cols-3 gap-1.5">
         <button
           type="button"
           onclick="backToSearch()"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
         >
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -490,7 +460,7 @@
         <button
           type="button"
           onclick="triggerMainSlipPrint()"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
         >
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -500,55 +470,19 @@
 
         <button
           type="button"
-          id="btn-toggle-a5"
-          onclick="toggleA5Preview()"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-royal-50 hover:bg-royal-100 text-royal-900 border border-royal-200 font-bold text-xs transition active:scale-95"
-        >
-          <span id="label-toggle-a5">Pratonton A5</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="copySummaryText()"
-          title="Salin ringkasan keputusan"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition active:scale-95"
-        >
-          <span>Salin Teks</span>
-        </button>
-
-        <button
-          type="button"
           onclick="sendCurrentSlipWhatsApp()"
-          title="Terus hantar ke WhatsApp nombor penjaga yang didaftarkan"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
+          title="Muat turun PDF slip keputusan dan terus buka WhatsApp penjaga"
+          class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
         >
           <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.39 1.3-1.93 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
           </svg>
-          <span>WhatsApp</span>
-        </button>
-
-        <button
-          type="button"
-          onclick="sendCurrentSlipTelegram()"
-          title="Terus buka Telegram nombor penjaga yang didaftarkan"
-          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
-        >
-          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
-          </svg>
-          <span>Telegram</span>
+          <span>Hantar WhatsApp (PDF)</span>
         </button>
       </div>
 
-      <!-- Petunjuk Mod Pratonton Kertas A5 -->
-      <div id="a5-preview-banner" class="no-print hidden bg-royal-900 text-gold-100 text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center justify-between">
-        <span>Mod Pratonton Kertas A5 (148mm × 210mm)</span>
-        <button type="button" onclick="toggleA5Preview()" class="underline text-gold-400 hover:text-white">Kembali Paparan Skrin</button>
-      </div>
-
-      <!-- Bekas Slip Rasmi Padat 1 Skrin (Sedia untuk Screenshot & Cetak A5) -->
-      <div id="a5-stage" class="transition-all">
+      <!-- Bekas Slip Rasmi -->
+      <div id="slip-stage" class="transition-all">
         <div id="slip-sheet" class="bg-white islamic-watermark rounded-xl shadow-lg border-2 border-royal-900 p-2 sm:p-5 mx-auto relative overflow-hidden">
           <div class="border border-gold-500/70 p-2 sm:p-4 rounded-lg">
 
@@ -1165,8 +1099,8 @@
                   <input type="text" id="m-guru" placeholder="Contoh: USTAZAH SITI MARIAM" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl uppercase font-semibold" />
                 </div>
                 <div class="sm:col-span-2">
-                  <label class="block font-bold text-slate-700 mb-1">No. Telefon Ibu Bapa / Penjaga (WhatsApp &amp; Telegram)</label>
-                  <input type="tel" id="m-notel" inputmode="tel" oninput="sanitizePhoneInput(this)" placeholder="Contoh: 0123456789 (Terus buka perbualan tanpa perlu cari nombor)" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold" />
+                  <label class="block font-bold text-slate-700 mb-1">No. Telefon Ibu Bapa / Penjaga (WhatsApp)</label>
+                  <input type="tel" id="m-notel" inputmode="tel" oninput="sanitizePhoneInput(this)" placeholder="Contoh: 0123456789 (Terus buka WhatsApp tanpa perlu cari nombor)" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-semibold" />
                 </div>
               </div>
 
@@ -1725,7 +1659,7 @@
     </div>
   </div>
 
-  <!-- MODAL PANTAS DAFTAR NO. TELEFON PENJAGA (WHATSAPP / TELEGRAM) -->
+  <!-- MODAL PANTAS DAFTAR NO. TELEFON PENJAGA (WHATSAPP) -->
   <div id="quick-phone-modal" class="no-print hidden fixed inset-0 z-[92] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-emerald-200 overflow-hidden animate-[fadeIn_0.15s_ease-out]">
       <div id="qpm-header" class="bg-emerald-700 text-white px-4 py-3.5 flex items-center justify-between gap-3">
@@ -1744,7 +1678,7 @@
           <p id="qpm-student-class" class="text-[11px] font-semibold text-slate-600">-</p>
         </div>
         <div>
-          <label for="qpm-phone" class="block font-bold text-slate-700 mb-1">No. Telefon WhatsApp / Telegram Penjaga *</label>
+          <label for="qpm-phone" class="block font-bold text-slate-700 mb-1">No. Telefon WhatsApp Penjaga *</label>
           <input type="tel" id="qpm-phone" required inputmode="tel" oninput="sanitizePhoneInput(this)" placeholder="Contoh: 0123456789 atau +60123456789" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl font-bold text-sm bg-white focus:outline-none focus:border-emerald-600" />
           <p class="text-[10.5px] text-slate-500 mt-1">Nombor ini disimpan dalam rekod murid dan digunakan terus pada penghantaran seterusnya.</p>
         </div>
@@ -9106,7 +9040,6 @@
     let perfCache = new Map();
     let rankCache = new Map();
     let currentSelectedStudent = null;
-    let isA5PreviewMode = false;
     let manageSearchTimer = null;
 
     function debouncedManageSearch() {
@@ -10750,33 +10683,6 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
 
-    function toggleA5Preview() {
-      isA5PreviewMode = !isA5PreviewMode;
-      const stage = document.getElementById('a5-stage');
-      const sheet = document.getElementById('slip-sheet');
-      const banner = document.getElementById('a5-preview-banner');
-      const btnLabel = document.getElementById('label-toggle-a5');
-      const btnToggle = document.getElementById('btn-toggle-a5');
-
-      if (isA5PreviewMode) {
-        stage.classList.add('a5-preview-stage');
-        sheet.classList.remove('rounded-xl', 'p-2', 'sm:p-5');
-        sheet.classList.add('a5-paper-frame');
-        banner.classList.remove('hidden');
-        btnLabel.textContent = 'Paparan Biasa';
-        btnToggle.classList.add('bg-royal-900', 'text-white');
-        btnToggle.classList.remove('bg-royal-50', 'text-royal-900');
-      } else {
-        stage.classList.remove('a5-preview-stage');
-        sheet.classList.remove('a5-paper-frame');
-        sheet.classList.add('rounded-xl', 'p-2', 'sm:p-5');
-        banner.classList.add('hidden');
-        btnLabel.textContent = 'Pratonton Kertas A5';
-        btnToggle.classList.remove('bg-royal-900', 'text-white');
-        btnToggle.classList.add('bg-royal-50', 'text-royal-900');
-      }
-    }
-
     function sanitizePhoneInput(el) {
       if (!el) return;
       el.value = String(el.value || '').replace(/[^0-9+\s-]/g, '');
@@ -10804,64 +10710,7 @@
       return `${local.slice(0, 3)}-***${local.slice(-4)}`;
     }
 
-    function buildStudentSummaryText(stu) {
-      if (!stu) return '';
-      const perf = computeStudentPerformance(stu);
-      const ranks = computeRankings(stu);
-      const examTitle = (typeof getActiveExamTitle === 'function' ? getActiveExamTitle() : 'PEPERIKSAAN KAFA 2026').toUpperCase();
-
-      const lines = [
-        `SEMAKAN KEPUTUSAN ${examTitle}`,
-        'KAFA SEKOLAH KEBANGSAAN SUNGAI SOI',
-        '----------------------------------------',
-        `Nama: ${stu.nama}`,
-        `No. MyKid: ${maskMyKidDisplay(stu.mykid)}`,
-        `Kelas: ${stu.kelas}`,
-        '',
-        ...perf.evaluated.map(item => `${item.bil}. ${item.subject}: ${item.displayMark}% (${item.grade} - ${item.tahap})`),
-        '',
-        `Jumlah Markah: ${perf.totalMarks} / ${perf.maxMarks} (${perf.percentage.toFixed(2)}%)`,
-        `Bilangan Gred: ${perf.gradeSummaryStr}`,
-        `Kedudukan Kelas: ${ranks.classRank} | Darjah: ${ranks.darjahRank}`,
-        `Ulasan: ${perf.overallTier.ulasanRumi}`
-      ];
-      return lines.join('\n');
-    }
-
-    function copyTextSilently(textToCopy) {
-      if (!textToCopy) return false;
-      const tempArea = document.createElement('textarea');
-      tempArea.value = textToCopy;
-      tempArea.setAttribute('readonly', '');
-      tempArea.style.position = 'fixed';
-      tempArea.style.left = '-9999px';
-      document.body.appendChild(tempArea);
-      tempArea.select();
-      let ok = false;
-      try {
-        ok = document.execCommand('copy');
-      } catch (e) {
-        ok = false;
-      }
-      document.body.removeChild(tempArea);
-      if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).catch(() => {});
-        ok = true;
-      }
-      return ok;
-    }
-
-    function copySummaryText() {
-      if (!currentSelectedStudent) return;
-      const text = buildStudentSummaryText(currentSelectedStudent);
-      if (copyTextSilently(text)) {
-        showToast('Ringkasan keputusan berjaya disalin ke papan keratan!', 'success');
-      } else {
-        showToast('Tidak dapat menyalin teks secara automatik.', 'error');
-      }
-    }
-
-    let pendingQuickPhoneContext = null;
+    let pendingQuickPhoneMyKid = null;
 
     function isTeacherSessionActiveNow() {
       try {
@@ -10877,10 +10726,10 @@
       return !!(modal && !modal.classList.contains('hidden'));
     }
 
-    function openQuickPhoneModal(mykid, channel) {
+    function openQuickPhoneModal(mykid) {
       const stu = studentsData.find(s => s.mykid === mykid);
       if (!stu) return;
-      pendingQuickPhoneContext = { mykid, channel };
+      pendingQuickPhoneMyKid = mykid;
       const modal = document.getElementById('quick-phone-modal');
       const header = document.getElementById('qpm-header');
       const title = document.getElementById('qpm-title');
@@ -10889,14 +10738,11 @@
       const clsEl = document.getElementById('qpm-student-class');
       const inp = document.getElementById('qpm-phone');
 
-      const isTg = channel === 'telegram';
-      if (header) {
-        header.className = `${isTg ? 'bg-sky-700' : 'bg-emerald-700'} text-white px-4 py-3.5 flex items-center justify-between gap-3`;
-      }
-      if (title) title.textContent = isTg ? 'Daftar No. Telefon untuk Telegram' : 'Daftar No. Telefon untuk WhatsApp';
+      if (header) header.className = 'bg-emerald-700 text-white px-4 py-3.5 flex items-center justify-between gap-3';
+      if (title) title.textContent = 'Daftar No. Telefon WhatsApp Penjaga';
       if (btn) {
-        btn.className = `px-4 py-2 rounded-xl ${isTg ? 'bg-sky-600 hover:bg-sky-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-extrabold text-xs shadow transition`;
-        btn.textContent = isTg ? 'Simpan & Terus Buka Telegram' : 'Simpan & Terus Buka WhatsApp';
+        btn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow transition';
+        btn.textContent = 'Simpan & Hantar PDF ke WhatsApp';
       }
       if (nameEl) nameEl.textContent = stu.nama;
       if (clsEl) clsEl.textContent = `${stu.kelas} • ${maskMyKidDisplay(stu.mykid)}`;
@@ -10908,15 +10754,15 @@
     }
 
     function closeQuickPhoneModal() {
-      pendingQuickPhoneContext = null;
+      pendingQuickPhoneMyKid = null;
       const modal = document.getElementById('quick-phone-modal');
       if (modal) modal.classList.add('hidden');
     }
 
     function submitQuickPhoneModal(e) {
       e.preventDefault();
-      if (!pendingQuickPhoneContext) return;
-      const { mykid, channel } = pendingQuickPhoneContext;
+      if (!pendingQuickPhoneMyKid) return;
+      const mykid = pendingQuickPhoneMyKid;
       const rawPhone = (document.getElementById('qpm-phone')?.value || '').trim();
       const intl = formatIntlPhoneMY(rawPhone);
       if (!intl) {
@@ -10936,57 +10782,154 @@
       renderManageStudentList();
       closeQuickPhoneModal();
       showToast(`No. telefon penjaga ${studentsData[idx].nama} berjaya didaftarkan.`, 'success');
-      if (channel === 'telegram') {
-        sendTelegramToStudent(mykid);
-      } else {
-        sendWhatsAppToStudent(mykid);
+      sendWhatsAppToStudent(mykid);
+    }
+
+    function buildSlipPdfFileName(stu) {
+      const cleanName = String(stu.nama || 'MURID').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+      const cleanClass = String(stu.kelas || '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+      return `Slip_Keputusan_${cleanName}${cleanClass ? '_' + cleanClass : ''}.pdf`;
+    }
+
+    async function generateAndDownloadSlipPdf(stu) {
+      if (!stu) return false;
+      if (typeof window.html2canvas !== 'function' || !window.jspdf || !window.jspdf.jsPDF) {
+        return false;
+      }
+
+      const prevSelected = currentSelectedStudent;
+      const slipSection = document.getElementById('slip-section');
+      const wasSlipHidden = slipSection ? slipSection.classList.contains('hidden') : true;
+      const needsTempRender = wasSlipHidden || !prevSelected || prevSelected.mykid !== stu.mykid;
+
+      // Simpan keadaan paparan seksyen utama supaya tidak berkelip jika dipanggil dari Senarai Rekod
+      const toggleIds = ['hero-header', 'search-card', 'grading-guide-card', 'center-info-card', 'page-footer'];
+      const prevHiddenMap = toggleIds.map(id => {
+        const el = document.getElementById(id);
+        return { el, hidden: el ? el.classList.contains('hidden') : false };
+      });
+      const prevScrollY = window.scrollY;
+
+      let offscreenHost = null;
+      try {
+        if (needsTempRender) {
+          displayStudentSlip(stu);
+        }
+        const slipEl = document.getElementById('slip-sheet');
+        if (!slipEl) return false;
+
+        // Klon ke kontena luar skrin selebar paparan desktop (672px) supaya susun atur PDF konsisten & penuh
+        offscreenHost = document.createElement('div');
+        offscreenHost.style.position = 'fixed';
+        offscreenHost.style.left = '-12000px';
+        offscreenHost.style.top = '0';
+        offscreenHost.style.width = '672px';
+        offscreenHost.style.background = '#ffffff';
+        offscreenHost.style.zIndex = '-1';
+        const clone = slipEl.cloneNode(true);
+        clone.style.width = '672px';
+        clone.style.maxWidth = '672px';
+        clone.style.margin = '0';
+        offscreenHost.appendChild(clone);
+        document.body.appendChild(offscreenHost);
+
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+
+        let renderW = maxW;
+        let renderH = (canvas.height * renderW) / canvas.width;
+        if (renderH > maxH) {
+          renderH = maxH;
+          renderW = (canvas.width * renderH) / canvas.height;
+        }
+        const offsetX = (pageW - renderW) / 2;
+        pdf.addImage(imgData, 'JPEG', offsetX, margin, renderW, renderH);
+        pdf.save(buildSlipPdfFileName(stu));
+        return true;
+      } catch (err) {
+        return false;
+      } finally {
+        if (offscreenHost && offscreenHost.parentNode) {
+          offscreenHost.parentNode.removeChild(offscreenHost);
+        }
+        if (needsTempRender) {
+          if (prevSelected && !wasSlipHidden) {
+            displayStudentSlip(prevSelected);
+          } else {
+            if (slipSection) slipSection.classList.add('hidden');
+            prevHiddenMap.forEach(item => {
+              if (item.el) {
+                if (item.hidden) item.el.classList.add('hidden');
+                else item.el.classList.remove('hidden');
+              }
+            });
+            const mainEl = document.getElementById('app-main');
+            if (mainEl) {
+              mainEl.classList.add('-mt-9', 'sm:-mt-10', 'pb-12');
+              mainEl.classList.remove('mt-2', 'pb-4');
+            }
+            currentSelectedStudent = prevSelected;
+          }
+          window.scrollTo({ top: prevScrollY, behavior: 'auto' });
+        }
       }
     }
 
-    function sendWhatsAppToStudent(mykid) {
+    async function sendWhatsAppToStudent(mykid) {
       const stu = studentsData.find(s => s.mykid === mykid);
       if (!stu) return;
       const intl = formatIntlPhoneMY(stu.noTel);
       if (!intl) {
         if (isTeacherSessionActiveNow()) {
-          openQuickPhoneModal(mykid, 'whatsapp');
+          openQuickPhoneModal(mykid);
         } else {
           showToast('No. telefon penjaga belum didaftarkan oleh guru kelas. Sila maklumkan guru untuk mendaftarkan nombor.', 'warning');
         }
         return;
       }
-      const msg = buildStudentSummaryText(stu);
+
+      showToast(`Menjana fail PDF slip keputusan ${stu.nama}...`, 'info');
+      const pdfName = buildSlipPdfFileName(stu);
+      const pdfOk = await generateAndDownloadSlipPdf(stu);
+
+      const examTitle = (typeof getActiveExamTitle === 'function' ? getActiveExamTitle() : 'PEPERIKSAAN KAFA 2026').toUpperCase();
+      const msg = [
+        'Assalamualaikum w.b.t. & Salam Sejahtera.',
+        `Berikut adalah Slip Keputusan ${examTitle} bagi:`,
+        `Nama: ${stu.nama}`,
+        `Kelas: ${stu.kelas}`,
+        '',
+        `Sila rujuk fail PDF (${pdfName}) yang dilampirkan.`,
+        'Sekian, terima kasih.',
+        'KAFA Sekolah Kebangsaan Sungai Soi'
+      ].join('\n');
+
       const url = `https://wa.me/${intl}?text=${encodeURIComponent(msg)}`;
       window.open(url, '_blank', 'noopener,noreferrer');
-    }
 
-    function sendTelegramToStudent(mykid) {
-      const stu = studentsData.find(s => s.mykid === mykid);
-      if (!stu) return;
-      const intl = formatIntlPhoneMY(stu.noTel);
-      if (!intl) {
-        if (isTeacherSessionActiveNow()) {
-          openQuickPhoneModal(mykid, 'telegram');
-        } else {
-          showToast('No. telefon penjaga belum didaftarkan oleh guru kelas. Sila maklumkan guru untuk mendaftarkan nombor.', 'warning');
-        }
-        return;
+      if (pdfOk) {
+        showToast(`PDF (${pdfName}) dimuat turun & WhatsApp penjaga dibuka. Sila lampirkan fail PDF tersebut dalam perbualan.`, 'success');
+      } else {
+        showToast('WhatsApp penjaga dibuka. Jika PDF tidak dimuat turun secara automatik, guna butang Print Slip > Simpan PDF.', 'warning');
       }
-      const msg = buildStudentSummaryText(stu);
-      copyTextSilently(msg);
-      const url = `https://t.me/+${intl}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
-      showToast(`Terus membuka Telegram penjaga ${stu.nama}. Ringkasan keputusan telah disalin — tinggal tampal (Paste) & hantar!`, 'success');
     }
 
     function sendCurrentSlipWhatsApp() {
       if (!currentSelectedStudent) return;
       sendWhatsAppToStudent(currentSelectedStudent.mykid);
-    }
-
-    function sendCurrentSlipTelegram() {
-      if (!currentSelectedStudent) return;
-      sendTelegramToStudent(currentSelectedStudent.mykid);
     }
 
     /**
@@ -12150,11 +12093,8 @@
               </div>
             </div>
             <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 shrink-0 pl-6 sm:pl-0">
-              <button type="button" onclick="sendWhatsAppToStudent('${stu.mykid}')" title="Terus buka WhatsApp nombor penjaga" class="py-1.5 px-2 rounded-lg bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 text-center text-[11px]">
-                WA
-              </button>
-              <button type="button" onclick="sendTelegramToStudent('${stu.mykid}')" title="Terus buka Telegram nombor penjaga" class="py-1.5 px-2 rounded-lg bg-sky-600 text-white font-extrabold hover:bg-sky-700 text-center text-[11px]">
-                TG
+              <button type="button" onclick="sendWhatsAppToStudent('${stu.mykid}')" title="Muat turun PDF & terus buka WhatsApp penjaga" class="py-1.5 px-2.5 rounded-lg bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 text-center text-[11px]">
+                WA PDF
               </button>
               <button type="button" onclick="previewFromManage('${stu.mykid}')" class="py-1.5 px-2.5 rounded-lg bg-royal-50 text-royal-900 font-bold hover:bg-royal-100 text-center text-[11px]">
                 Lihat

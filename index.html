@@ -448,150 +448,52 @@
     <section id="slip-section" class="hidden space-y-2.5 max-w-2xl mx-auto w-full">
 
       <!-- Bar Tindakan Teratur (Grid Seimbang 4 Butang) -->
-      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 space-y-2">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-          <button
-            type="button"
-            onclick="backToSearch()"
-            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            <span>Semak Lain</span>
-          </button>
+      <div class="no-print bg-white rounded-xl p-2 shadow-sm border border-slate-200 grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+        <button
+          type="button"
+          onclick="backToSearch()"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-royal-900 font-extrabold text-xs transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Semak Lain</span>
+        </button>
 
-          <button
-            type="button"
-            onclick="triggerMainSlipPrint()"
-            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
-            </svg>
-            <span>Print Slip</span>
-          </button>
+        <button
+          type="button"
+          onclick="triggerMainSlipPrint()"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 text-royal-950 font-extrabold text-xs shadow-sm transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print Slip</span>
+        </button>
 
-          <button
-            type="button"
-            onclick="downloadCurrentSlipPdf()"
-            title="Muat turun slip keputusan dalam format PDF mengikut saiz dipilih"
-            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <span>Simpan PDF</span>
-          </button>
+        <button
+          type="button"
+          onclick="downloadCurrentSlipPdf()"
+          title="Muat turun slip keputusan dalam format PDF"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Simpan PDF</span>
+        </button>
 
-          <button
-            type="button"
-            onclick="sendCurrentSlipWhatsApp()"
-            title="Muat turun PDF slip keputusan dan terus buka WhatsApp penjaga"
-            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
-          >
-            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.39 1.3-1.93 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
-            </svg>
-            <span>WhatsApp</span>
-          </button>
-        </div>
-
-        <!-- Bar Ringkas Tetapan Saiz Kertas & Susunan Slip (Lalai: A6 Potret) -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-2 py-1.5 rounded-lg bg-royal-50/80 border border-royal-100 text-[11px]">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 font-extrabold text-[10px] shrink-0">SAIZ CETAK / PDF</span>
-            <span id="slip-cfg-summary" class="font-bold text-royal-900 truncate">A6 Potret (105 × 148 mm) • Tampal Buku A5</span>
-          </div>
-          <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-2.5 py-1 rounded-md bg-white border border-royal-300 hover:bg-gold-50 text-royal-900 font-extrabold text-[11px] shrink-0 transition">
-            Ubah Tetapan
-          </button>
-        </div>
-
-        <!-- Panel Tetapan Boleh Ubah Sebelum Cetak / Eksport PDF -->
-        <div id="slip-print-config-panel" class="hidden p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5 text-xs">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <div>
-              <label for="cfg-paper-preset" class="block text-[11px] font-extrabold text-royal-900 mb-1">Saiz &amp; Orientasi PDF / Slip</label>
-              <select id="cfg-paper-preset" onchange="onSlipPrintConfigChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
-                <option value="a6-portrait">A6 – Potret (105 × 148 mm) • Disyorkan Tampal Buku A5</option>
-                <option value="a6-landscape">A6 – Landskap (148 × 105 mm) • Jadual Lebar</option>
-                <option value="a5-portrait">A5 – Potret (148 × 210 mm) • Laporan Lengkap</option>
-                <option value="a4-portrait">A4 – Potret (210 × 297 mm) • Rasmi Sekolah</option>
-                <option value="custom">Saiz Tersuai (mm)</option>
-              </select>
-              <div id="cfg-custom-size-wrap" class="hidden grid grid-cols-2 gap-1.5 mt-1.5">
-                <input type="number" id="cfg-custom-w" min="60" max="420" value="105" oninput="onSlipPrintConfigChange()" placeholder="Lebar (mm)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs" />
-                <input type="number" id="cfg-custom-h" min="60" max="420" value="148" oninput="onSlipPrintConfigChange()" placeholder="Tinggi (mm)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs" />
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label for="cfg-margin-mm" class="block text-[11px] font-extrabold text-royal-900 mb-1">Margin (mm)</label>
-                <select id="cfg-margin-mm" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
-                  <option value="3">3 mm (Padat)</option>
-                  <option value="5">5 mm (Lalai)</option>
-                  <option value="8">8 mm (Sederhana)</option>
-                  <option value="12">12 mm (Lega)</option>
-                </select>
-              </div>
-              <div>
-                <label for="cfg-print-mode" class="block text-[11px] font-extrabold text-royal-900 mb-1">Kaedah Print Pelayar</label>
-                <select id="cfg-print-mode" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
-                  <option value="free">Bebas (Semua Pilihan Pelayar)</option>
-                  <option value="preset">Kunci Saiz @page di Atas</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label for="cfg-section-order" class="block text-[11px] font-extrabold text-royal-900 mb-1">Susunan Maklumat Keputusan</label>
-            <select id="cfg-section-order" onchange="onSlipPrintConfigChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-xs">
-              <option value="table-first">Jadual Markah → Ringkasan Prestasi → Ulasan (Lalai)</option>
-              <option value="summary-first">Ringkasan Prestasi → Jadual Markah → Ulasan</option>
-            </select>
-          </div>
-
-          <div>
-            <p class="text-[11px] font-extrabold text-royal-900 mb-1.5">Komponen Dipaparkan pada Slip &amp; PDF:</p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-[11px] font-semibold text-slate-700">
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-logo" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>Logo Sekolah</span>
-              </label>
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-jawi-addr" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>Jawi &amp; Alamat</span>
-              </label>
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-ic" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>No. Kad Pengenalan</span>
-              </label>
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-rank" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>Kedudukan Kelas/Tahun</span>
-              </label>
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-ulasan" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>Ulasan Guru</span>
-              </label>
-              <label class="flex items-center gap-1.5 bg-white px-2 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
-                <input type="checkbox" id="cfg-show-sign" onchange="onSlipPrintConfigChange()" class="rounded text-royal-900" checked />
-                <span>Ruang Tandatangan</span>
-              </label>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between pt-1 border-t border-slate-200">
-            <button type="button" onclick="resetSlipPrintConfig()" class="text-[11px] font-bold text-slate-600 hover:text-royal-900 underline">
-              Pulih Lalai (A6 Potret)
-            </button>
-            <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-3 py-1 rounded-lg bg-royal-900 text-white font-bold text-[11px]">
-              Siap
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          onclick="sendCurrentSlipWhatsApp()"
+          title="Hantar PDF slip keputusan ke WhatsApp penjaga"
+          class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-sm transition active:scale-95"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.26-1.38c1.45.79 3.08 1.21 4.78 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.39 1.3-1.93 1.38-.49.07-1.12.1-1.8-.11-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.78-4.16-4.92-4.35-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.01.9 2.16.07.15.12.32.02.51-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>WhatsApp</span>
+        </button>
       </div>
 
       <!-- Bekas Slip Rasmi -->
@@ -1336,6 +1238,64 @@
                     <option value="rank">Susun: Markah</option>
                     <option value="name">Susun: A–Z</option>
                   </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tetapan Saiz Cetakan & PDF Slip (Paparan Guru Sahaja, Lalai: A6 Potret) -->
+            <div class="bg-white border border-slate-200 rounded-xl p-2.5 space-y-2 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="px-1.5 py-0.5 rounded bg-royal-900 text-gold-400 font-extrabold text-[10px] shrink-0">SAIZ CETAK / PDF</span>
+                  <span id="slip-cfg-summary" class="font-bold text-royal-900 truncate text-[11px]">A6 Potret (105 × 148 mm) • Print Bebas Pelayar</span>
+                </div>
+                <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-2.5 py-1 rounded-lg bg-royal-50 border border-royal-200 hover:bg-gold-50 text-royal-900 font-extrabold text-[11px] shrink-0 transition">
+                  Ubah Tetapan
+                </button>
+              </div>
+
+              <div id="slip-print-config-panel" class="hidden pt-2 border-t border-slate-200 space-y-2.5 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label for="cfg-paper-preset" class="block text-[11px] font-extrabold text-royal-900 mb-1">Saiz &amp; Orientasi PDF / Slip</label>
+                    <select id="cfg-paper-preset" onchange="onSlipPrintConfigChange()" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                      <option value="a6-portrait">A6 – Potret (105 × 148 mm) • Disyorkan Tampal Buku A5</option>
+                      <option value="a6-landscape">A6 – Landskap (148 × 105 mm) • Jadual Lebar</option>
+                      <option value="a5-portrait">A5 – Potret (148 × 210 mm) • Laporan Lengkap</option>
+                      <option value="a4-portrait">A4 – Potret (210 × 297 mm) • Rasmi Sekolah</option>
+                      <option value="custom">Saiz Tersuai (mm)</option>
+                    </select>
+                    <div id="cfg-custom-size-wrap" class="hidden grid grid-cols-2 gap-1.5 mt-1.5">
+                      <input type="number" id="cfg-custom-w" min="60" max="420" value="105" oninput="onSlipPrintConfigChange()" placeholder="Lebar (mm)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs" />
+                      <input type="number" id="cfg-custom-h" min="60" max="420" value="148" oninput="onSlipPrintConfigChange()" placeholder="Tinggi (mm)" class="px-2 py-1 rounded-lg border border-slate-300 bg-white font-bold text-xs" />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label for="cfg-margin-mm" class="block text-[11px] font-extrabold text-royal-900 mb-1">Margin (mm)</label>
+                      <select id="cfg-margin-mm" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                        <option value="3">3 mm (Padat)</option>
+                        <option value="5">5 mm (Lalai)</option>
+                        <option value="8">8 mm (Sederhana)</option>
+                        <option value="12">12 mm (Lega)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="cfg-print-mode" class="block text-[11px] font-extrabold text-royal-900 mb-1">Kaedah Print Pelayar</label>
+                      <select id="cfg-print-mode" onchange="onSlipPrintConfigChange()" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-bold text-xs">
+                        <option value="free">Bebas (Semua Pilihan Pelayar)</option>
+                        <option value="preset">Kunci Saiz @page di Atas</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <button type="button" onclick="resetSlipPrintConfig()" class="text-[11px] font-bold text-slate-600 hover:text-royal-900 underline">
+                    Pulih Lalai (A6 Potret)
+                  </button>
+                  <button type="button" onclick="toggleSlipPrintConfigPanel()" class="px-3 py-1 rounded-lg bg-royal-900 text-white font-bold text-[11px]">
+                    Siap
+                  </button>
                 </div>
               </div>
             </div>
@@ -10953,7 +10913,17 @@
         const raw = localStorage.getItem(STORAGE_KEY_SLIP_PRINT_CFG);
         if (raw) {
           const parsed = JSON.parse(raw);
-          return { ...DEFAULT_SLIP_PRINT_CFG, ...parsed };
+          return {
+            ...DEFAULT_SLIP_PRINT_CFG,
+            ...parsed,
+            sectionOrder: 'table-first',
+            showLogo: true,
+            showJawiAddr: true,
+            showIc: true,
+            showRank: true,
+            showUlasan: true,
+            showSign: true
+          };
         }
       } catch (e) {}
       return { ...DEFAULT_SLIP_PRINT_CFG };
@@ -10967,19 +10937,11 @@
 
     function syncSlipPrintConfigUI(cfg) {
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = String(v); };
-      const setChk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
       setVal('cfg-paper-preset', cfg.paperPreset);
       setVal('cfg-custom-w', cfg.customW || 105);
       setVal('cfg-custom-h', cfg.customH || 148);
       setVal('cfg-margin-mm', cfg.marginMm);
       setVal('cfg-print-mode', cfg.printMode);
-      setVal('cfg-section-order', cfg.sectionOrder);
-      setChk('cfg-show-logo', cfg.showLogo);
-      setChk('cfg-show-jawi-addr', cfg.showJawiAddr);
-      setChk('cfg-show-ic', cfg.showIc);
-      setChk('cfg-show-rank', cfg.showRank);
-      setChk('cfg-show-ulasan', cfg.showUlasan);
-      setChk('cfg-show-sign', cfg.showSign);
 
       const customWrap = document.getElementById('cfg-custom-size-wrap');
       if (customWrap) customWrap.classList.toggle('hidden', cfg.paperPreset !== 'custom');
@@ -10997,45 +10959,12 @@
       syncSlipPrintConfigUI(cfg);
       const spec = resolveSlipPaperSpec(cfg);
 
-      // Kemas kini @page dinamik: mod 'free' tidak mengunci size supaya dialog print pelayar terbuka penuh
       const dynStyle = document.getElementById('dynamic-slip-print-style');
       if (dynStyle) {
         if (cfg.printMode === 'free') {
           dynStyle.textContent = `@media print { @page { margin: ${cfg.marginMm}mm; } }`;
         } else {
           dynStyle.textContent = `@media print { @page { size: ${spec.cssSize}; margin: ${cfg.marginMm}mm; } }`;
-        }
-      }
-
-      const toggleEl = (id, show) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.toggle('hidden', !show);
-      };
-      toggleEl('slip-logo-slot', cfg.showLogo);
-      toggleEl('slip-pahang-slot', cfg.showLogo);
-      toggleEl('slip-school-jawi', cfg.showJawiAddr);
-      toggleEl('slip-school-sub', cfg.showJawiAddr);
-      toggleEl('slip-cell-ic', cfg.showIc);
-      toggleEl('slip-cell-rank-class', cfg.showRank);
-      toggleEl('slip-cell-rank-year', cfg.showRank);
-      toggleEl('slip-ulasan-wrap', cfg.showUlasan);
-
-      const signEl = document.getElementById('slip-sign-wrap');
-      if (signEl) {
-        signEl.classList.toggle('print:grid', cfg.showSign);
-        if (!cfg.showSign) signEl.classList.add('hidden');
-      }
-
-      const tblWrap = document.getElementById('slip-table-wrap');
-      const sumWrap = document.getElementById('slip-summary-wrap');
-      if (tblWrap && sumWrap) {
-        if (cfg.sectionOrder === 'summary-first') {
-          sumWrap.classList.remove('order-2'); sumWrap.classList.add('order-1');
-          tblWrap.classList.remove('order-1'); tblWrap.classList.add('order-2');
-        } else {
-          tblWrap.classList.remove('order-2'); tblWrap.classList.add('order-1');
-          sumWrap.classList.remove('order-1'); sumWrap.classList.add('order-2');
         }
       }
     }
@@ -11049,18 +10978,12 @@
 
     function onSlipPrintConfigChange() {
       const cfg = {
+        ...DEFAULT_SLIP_PRINT_CFG,
         paperPreset: document.getElementById('cfg-paper-preset')?.value || 'a6-portrait',
         customW: Number(document.getElementById('cfg-custom-w')?.value || 105),
         customH: Number(document.getElementById('cfg-custom-h')?.value || 148),
         marginMm: Number(document.getElementById('cfg-margin-mm')?.value || 5),
-        printMode: document.getElementById('cfg-print-mode')?.value || 'free',
-        sectionOrder: document.getElementById('cfg-section-order')?.value || 'table-first',
-        showLogo: !!document.getElementById('cfg-show-logo')?.checked,
-        showJawiAddr: !!document.getElementById('cfg-show-jawi-addr')?.checked,
-        showIc: !!document.getElementById('cfg-show-ic')?.checked,
-        showRank: !!document.getElementById('cfg-show-rank')?.checked,
-        showUlasan: !!document.getElementById('cfg-show-ulasan')?.checked,
-        showSign: !!document.getElementById('cfg-show-sign')?.checked
+        printMode: document.getElementById('cfg-print-mode')?.value || 'free'
       };
       saveSlipPrintConfig(cfg);
       applySlipPrintSettings();
@@ -12211,7 +12134,7 @@
       const scrollBody = document.getElementById('teacher-scroll-body');
       if (scrollBody) scrollBody.scrollTop = 0;
       if (tabName === 'dashboard') renderTeacherDashboard();
-      if (tabName === 'manage') renderManageStudentList();
+      if (tabName === 'manage') { renderManageStudentList(); if (typeof applySlipPrintSettings === 'function') applySlipPrintSettings(); }
       if (tabName === 'school') {
         populateSchoolInfoForm();
         renderClassTeachersEditor();

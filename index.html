@@ -1350,10 +1350,15 @@
                   </button>
                 </div>
               </div>
-              <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-gold-300/60">
-                <select id="manage-move-target-class" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-royal-900"></select>
-                <button type="button" onclick="moveSelectedStudentsClass()" class="px-3 py-1.5 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition">
-                  Pindah Kelas
+              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-gold-300/60">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <select id="manage-move-target-class" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-bold text-royal-900"></select>
+                  <button type="button" onclick="moveSelectedStudentsClass()" class="px-3 py-1.5 rounded-lg bg-royal-900 hover:bg-royal-800 text-white font-extrabold text-xs shadow-sm transition">
+                    Pindah Kelas
+                  </button>
+                </div>
+                <button type="button" id="btn-delete-selected" onclick="deleteSelectedStudents()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow-sm transition" disabled>
+                  Padam Dipilih
                 </button>
               </div>
             </div>
@@ -12756,6 +12761,43 @@
       if (badge) badge.textContent = `${checked.length} dipilih`;
       const selAll = document.getElementById('manage-select-all');
       if (selAll) selAll.checked = all.length > 0 && checked.length === all.length;
+      const delBtn = document.getElementById('btn-delete-selected');
+      if (delBtn) {
+        delBtn.disabled = checked.length === 0;
+        delBtn.textContent = checked.length > 0 ? `Padam Dipilih (${checked.length})` : 'Padam Dipilih';
+      }
+    }
+
+    function deleteSelectedStudents() {
+      const checkedBoxes = Array.from(document.querySelectorAll('#manage-student-list .manage-stu-checkbox:checked'));
+      if (checkedBoxes.length === 0) {
+        showToast('Sila tanda sekurang-kurangnya satu nama pelajar untuk dipadam.', 'warning');
+        return;
+      }
+      const selectedIds = new Set(checkedBoxes.map(b => b.getAttribute('data-mykid')).filter(Boolean));
+      const remainingCount = studentsData.filter(s => !selectedIds.has(s.mykid)).length;
+      if (remainingCount < 1) {
+        showToast('Sekurang-kurangnya satu rekod pelajar mesti dikekalkan dalam sistem.', 'warning');
+        return;
+      }
+      const previewNames = studentsData
+        .filter(s => selectedIds.has(s.mykid))
+        .slice(0, 4)
+        .map(s => s.nama)
+        .join(', ');
+      const extraTxt = selectedIds.size > 4 ? ` dan ${selectedIds.size - 4} lagi` : '';
+      openSecureDeleteModal({
+        tier: 'standard',
+        confirmText: `Sahkan Padam (${selectedIds.size} Pelajar)`,
+        title: `Padam ${selectedIds.size} Rekod Pelajar Dipilih`,
+        desc: `Rekod pelajar berikut bersama markah mereka dalam peperiksaan aktif akan dipadam secara kekal: ${previewNames}${extraTxt}.`,
+        onConfirm: () => {
+          studentsData = studentsData.filter(s => !selectedIds.has(s.mykid));
+          saveStudentsToStorage();
+          renderManageStudentList();
+          showToast(`Berjaya memadam ${selectedIds.size} rekod pelajar yang dipilih.`, 'success');
+        }
+      });
     }
 
     function toggleSelectAllManage(checkbox) {
